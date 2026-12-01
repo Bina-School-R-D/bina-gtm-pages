@@ -49,6 +49,9 @@ const forYouIf = [
   footer={true}
   flushFooter={true}
 >
+  <!-- Campaign bar (above the nav) + its modal — only when ?utm_campaign= matches home-campaigns.json. -->
+  <CampaignModal />
+
   <!-- Nav: the main site's menu. Links inline from 1024px; below that a disclosure menu. -->
   <nav class="theme-black sticky top-0 z-50 flex h-20 items-center justify-between gap-6 px-5 sm:px-10" aria-label="Main">
     <a href={M} aria-label="bina — home" class="no-underline shrink-0">
@@ -133,7 +136,6 @@ const forYouIf = [
     </div>
   </section>
 
-  <CampaignModal />
 </BaseLayout>
 
 <style>

@@ -1,15 +1,28 @@
 ---
-// Campaign takeover modal: shows on load when the URL's utm_campaign matches a key in
-// src/data/home-campaigns.json, so the page repeats the promise the ad made.
-// Left (mint): live line, heading with one highlighted word, subheading, then the primary
-// "Talk to admissions" button and a lighter "Learn about the school" text link.
-// Right (lagoon): the plan, three points on a timeline that draws itself in.
+// Campaign bar + modal. When the URL's utm_campaign matches a key in
+// src/data/home-campaigns.json, a lemon bar appears above the nav (pulsing dot, one line aimed at
+// that campaign's families, a "See our plan" button). The button opens the modal, so the page
+// repeats the promise the ad made:
+// Left (mint): live line, heading with one highlighted word, subheading, how we handle the move
+// (check-lines), then the primary "Talk to admissions" button and a lighter text link.
+// Right (lagoon): the plan, three points on a timeline that builds 1 → 2 → 3 on every open.
 // Partial takeover (the page stays visible behind a dimmed backdrop); closes with the X, Escape,
-// a click on the backdrop or the text link; once per browser session per campaign.
+// a click on the backdrop or the text link. Place this component above the nav.
 import data from '../data/home-campaigns.json';
 
 const campaigns = data.campaigns;
 ---
+
+<!-- Campaign bar: hidden unless the campaign matches; scrolls away, the nav stays sticky. -->
+<div id="campaign-bar" class="theme-lemon" hidden>
+  <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 px-5 py-3 sm:px-10">
+    <p class="flex items-center gap-3 font-display text-body-lg font-semibold sm:text-body-xl">
+      <span class="campaign-modal-dot campaign-bar-dot relative h-3 w-3 shrink-0 rounded-full bg-poppy" aria-hidden="true"></span>
+      <span id="campaign-bar-text"></span>
+    </p>
+    <button type="button" id="campaign-bar-open" class="btn-bina-secondary btn-sm" aria-haspopup="dialog"></button>
+  </div>
+</div>
 
 <dialog id="campaign-modal" class="campaign-modal theme-mint" aria-labelledby="campaign-modal-title" aria-describedby="campaign-modal-sub">
   <form method="dialog">
@@ -32,6 +45,8 @@ const campaigns = data.campaigns;
       </p>
       <h2 id="campaign-modal-title" class="text-title-xl sm:text-title-4xl"></h2>
       <p id="campaign-modal-sub" class="mt-5 text-body-xl"></p>
+      <!-- How we handle the move: check-lines (deep ocean circle, mint check). -->
+      <ul id="campaign-modal-process" class="mt-6 grid gap-3" aria-label="How we handle the move" hidden></ul>
     </div>
 
     <!-- The plan: a lagoon panel, three points, nothing else. -->
@@ -55,12 +70,16 @@ const campaigns = data.campaigns;
     var dialog = document.getElementById('campaign-modal');
     if (!c || !dialog || typeof dialog.showModal !== 'function') return;
 
-    // Once per session in production; every load on localhost so copy edits are visible.
-    var seenKey = 'bina-campaign-modal:' + key;
-    var dev = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-    try { if (!dev && sessionStorage.getItem(seenKey)) return; } catch (e) {}
-
     function $(id) { return document.getElementById(id); }
+
+    // The bar: shown for every visit from the campaign; its button opens the modal.
+    var bar = c.bar || {};
+    $('campaign-bar-text').textContent = bar.text || c.heading;
+    var open = $('campaign-bar-open');
+    open.textContent = bar.cta || 'See our plan';
+    open.setAttribute('data-ph-capture-attribute-campaign-modal', key);
+    open.addEventListener('click', function () { dialog.showModal(); });
+    $('campaign-bar').hidden = false;
 
     if (c.eyebrow) {
       $('campaign-modal-eyebrow').textContent = c.eyebrow;
@@ -87,6 +106,20 @@ const campaigns = data.campaigns;
       title.append(c.heading.slice(0, at), hl, c.heading.slice(at + c.highlight.length));
     }
     $('campaign-modal-sub').textContent = c.subheading;
+
+    if (c.process && c.process.length) {
+      var ul = $('campaign-modal-process');
+      c.process.forEach(function (line) {
+        var li = document.createElement('li');
+        li.className = 'flex items-start gap-3 text-body-lg';
+        li.innerHTML = '<span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-deep-ocean text-mint" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>';
+        var t = document.createElement('span');
+        t.textContent = line;
+        li.appendChild(t);
+        ul.appendChild(li);
+      });
+      ul.hidden = false;
+    }
 
     if (c.plan && c.plan.length) {
       var ol = $('campaign-modal-steps');
@@ -118,14 +151,10 @@ const campaigns = data.campaigns;
     cta.setAttribute('data-ph-capture-attribute-campaign-modal', key);
     learn.setAttribute('data-ph-capture-attribute-campaign-modal', key);
 
-    dialog.addEventListener('close', function () {
-      try { sessionStorage.setItem(seenKey, '1'); } catch (e) {}
-    });
     // A click on the dimmed backdrop lands on the <dialog> itself, not its content.
     dialog.addEventListener('click', function (e) {
       if (e.target === dialog) dialog.close();
     });
-    dialog.showModal();
   })();
 </script>
 
@@ -262,6 +291,15 @@ const campaigns = data.campaigns;
   }
   @keyframes campaign-modal-fade-in {
     from { opacity: 0; }
+  }
+  /* Reduce Motion: the dots still say "live", as a slow fade instead of a growing ring. */
+  @media (prefers-reduced-motion: reduce) {
+    .campaign-modal-dot {
+      animation: campaign-modal-blink 1.6s ease-in-out infinite alternate;
+    }
+  }
+  @keyframes campaign-modal-blink {
+    to { opacity: 0.35; }
   }
   @keyframes campaign-modal-pulse {
     from { transform: scale(1); opacity: 0.7; }
