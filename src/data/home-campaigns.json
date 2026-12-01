@@ -1,0 +1,21 @@
+{
+  "_note": "Campaign takeover modal on /home. Key = the ad's utm_campaign value, lowercase. A visit whose utm_campaign matches a key shows that modal once per browser session; any other value (or none) shows the plain homepage. CTA links to form.thebinaschool.com / start.bina.school get the visitor's utm_* params appended by attribution.js. Optional eyebrow + updated (YYYY-MM-DD) add the 'live' line: pulsing dot, eyebrow, 'Updated Dec 1' — set updated to the day admissions last confirmed the copy, never auto-today. Optional plan (3 short points) shows the 'our plan' timeline on the right. Optional highlight = one word of the heading shown in deep ocean. learnLabel = the secondary text link (closes the modal, scrolls to #learn). Keep heading short (one line on desktop), subheading 1–2 sentences, one CTA.",
+  "_openQuestions": [
+    "school-closure-atlanta is sample copy (Akis's brief, 2026-12-01). Confirm every claim with admissions before the ad goes live: are we actually hearing from Atlanta families, and what are the 'arrangements'?",
+    "school-closure-atlanta plan steps are sample copy: confirm admissions will run an Atlanta session, does level/start-date mapping, and can start classmates from the same school together before launch.",
+    "CTA target: the standard form (form.thebinaschool.com/new, keeps attribution into Close) or the admissions discovery call (cal.com/team/the-bina-school/discovery-call, no UTM carry-over)?"
+  ],
+  "campaigns": {
+    "school-closure-atlanta": {
+      "eyebrow": "Live from Atlanta",
+      "updated": "2026-12-01",
+      "heading": "Is your child’s school closing in Atlanta?",
+      "highlight": "Atlanta",
+      "subheading": "We’re hearing from many Atlanta families in the same spot, and we’re making arrangements just for them. Talk to our admissions team to hear exactly what we’re planning for your child.",
+      "plan": ["bina meets Atlanta families", "Your school transition plan", "Classmates join bina together"],
+      "learnLabel": "Learn about the school",
+      "ctaLabel": "Talk to admissions",
+      "ctaHref": "https://form.thebinaschool.com/new"
+    }
+  }
+}
