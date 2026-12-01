@@ -13,7 +13,9 @@ import data from '../data/home-campaigns.json';
 const campaigns = data.campaigns;
 ---
 
-<!-- Campaign bar: hidden unless the campaign matches; scrolls away, the nav stays sticky. -->
+<!-- Campaign bar: hidden unless the campaign matches; scrolls away, the nav stays sticky. The
+     script that reveals it runs right after this markup, before the nav and hero are parsed, so
+     the bar is in place at first paint and nothing below it shifts. -->
 <div id="campaign-bar" class="theme-lemon" hidden>
   <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 px-5 py-3 sm:px-10">
     <p class="flex items-center gap-3 font-display text-body-lg font-semibold sm:text-body-xl">
@@ -65,6 +67,9 @@ const campaigns = data.campaigns;
 
 <script is:inline define:vars={{ campaigns }}>
   (function () {
+    // Zero auto-scroll: a reload of this landing page starts at the top (bar + hero in view),
+    // never at a restored scroll position.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var key = (new URLSearchParams(location.search).get('utm_campaign') || '').trim().toLowerCase();
     var c = key && Object.prototype.hasOwnProperty.call(campaigns, key) ? campaigns[key] : null;
     var dialog = document.getElementById('campaign-modal');
@@ -146,7 +151,12 @@ const campaigns = data.campaigns;
     var learn = $('campaign-modal-learn');
     if (c.learnLabel) learn.textContent = c.learnLabel + ' →';
     else learn.textContent += ' →';
-    learn.addEventListener('click', function () { dialog.close(); });
+    // Scrolls without writing #learn into the URL, so a reload never jumps down the page.
+    learn.addEventListener('click', function (e) {
+      e.preventDefault();
+      dialog.close();
+      $('learn').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
     // PostHog autocapture tags both clicks with the campaign.
     cta.setAttribute('data-ph-capture-attribute-campaign-modal', key);
     learn.setAttribute('data-ph-capture-attribute-campaign-modal', key);
