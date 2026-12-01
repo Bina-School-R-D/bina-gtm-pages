@@ -22,7 +22,7 @@ const campaigns = data.campaigns;
       <span class="campaign-modal-dot campaign-bar-dot relative h-3 w-3 shrink-0 rounded-full bg-poppy" aria-hidden="true"></span>
       <span id="campaign-bar-text"></span>
     </p>
-    <button type="button" id="campaign-bar-open" class="btn-bina-secondary btn-sm" aria-haspopup="dialog"></button>
+    <button type="button" id="campaign-bar-open" class="campaign-bar-cta btn-bina-secondary btn-sm" aria-haspopup="dialog"></button>
   </div>
 </div>
 
@@ -307,6 +307,36 @@ const campaigns = data.campaigns;
     .campaign-modal-dot {
       animation: campaign-modal-blink 1.6s ease-in-out infinite alternate;
     }
+  }
+  /* The bar must be seen: its dot pulses and its button sends out a ring every 2.4s for every
+     visitor (small, decorative, nothing on the page moves). With motion allowed, the button also
+     gives a short nudge. Both stop while the button is hovered or focused. */
+  .campaign-bar-dot {
+    animation: none;
+  }
+  .campaign-bar-dot::after {
+    animation: campaign-modal-pulse 1.6s ease-out infinite;
+  }
+  .campaign-bar-cta {
+    animation: campaign-bar-ring 2.4s ease-out infinite;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .campaign-bar-cta {
+      animation: campaign-bar-ring 2.4s ease-out infinite, campaign-bar-nudge 2.4s ease-in-out infinite;
+    }
+  }
+  .campaign-bar-cta:hover,
+  .campaign-bar-cta:focus-visible {
+    animation: none;
+  }
+  @keyframes campaign-bar-ring {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-black) 55%, transparent); }
+    50%, 100% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--color-black) 0%, transparent); }
+  }
+  @keyframes campaign-bar-nudge {
+    0%, 30%, 100% { transform: scale(1); }
+    10% { transform: scale(1.07); }
+    20% { transform: scale(0.98); }
   }
   @keyframes campaign-modal-blink {
     to { opacity: 0.35; }
