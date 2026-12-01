@@ -31,7 +31,7 @@ Nothing below is built yet — change queue, build only on "apply changes".
 
 **Open decisions (Akis)**
 - Canonical home for the merged ESA hub — recommended `thebinaschool.com/esa`, built from go's content
-  (go is being retired, decision #71). The other domain redirects.
+  (go stays for ad hoc test pages; permanent pages live on the main site). The other domain redirects.
 - Class size: main site says "8 kids max", go says "average 6–8, cap 12". One number everywhere.
 - Allow a secondary "Book an ESA call" CTA next to `Visit bina`? (Today: main-site CTA only.)
 - Source of our ClassWallet / Odyssey listing names, vendor IDs and Cognia ID.
