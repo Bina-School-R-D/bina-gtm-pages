@@ -225,6 +225,27 @@ section.act{padding:40px 0 24px;border-top:1px solid rgba(216,246,200,.18)}
 .playing .const,.drawn .const{animation:draw 2.4s ease-out forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 
+
+/* ---------- ending page ---------- */
+.end .bed{position:absolute;left:30px;top:200px;width:200px;height:150px;z-index:2}
+.end .head{position:absolute;left:12px;top:0;width:176px;height:96px;background:#000;border-radius:16px 16px 0 0}
+.end .sleepy{position:absolute;left:44px;top:14px;width:112px;transition:transform 1.8s cubic-bezier(.4,.1,.2,1)}
+.end .blanket{position:absolute;left:0;bottom:0;width:200px;height:86px;background:var(--sky);border-radius:16px;border-top:16px solid var(--mint);transition:transform 1.8s cubic-bezier(.4,.1,.2,1)}
+.end.slept .sleepy{transform:translateY(16px) rotate(-8deg)}
+.end.slept .blanket{transform:translateY(-10px)}
+.end .zzz{position:absolute;right:8px;top:-6px;font-weight:700;color:var(--mint);z-index:3}
+.end .zzz span{position:absolute;opacity:0}
+.end.slept .zzz span{animation:zz 3s ease-out infinite 1.2s}
+.end.slept .zzz span:nth-child(2){animation-delay:2.2s;font-size:20px}
+.end.slept .zzz span:nth-child(3){animation-delay:3.2s;font-size:26px}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(22px,-60px)}}
+.end .dim{position:absolute;inset:0;background:#000;opacity:0;transition:opacity 2.6s ease .6s;z-index:1;pointer-events:none}
+.end.slept .dim{opacity:.6}
+.end .txt{z-index:5}
+.end .learn{display:flex;align-items:center;justify-content:center;height:48px;margin-top:12px;border-radius:8px;border:2px solid #000;background:var(--lemon);color:#000;font-weight:700;font-size:16px;text-decoration:none;opacity:0;max-height:0;margin-top:0;overflow:hidden;transition:opacity .8s ease 2.6s,max-height .4s ease 2.4s,margin-top .4s ease 2.4s;pointer-events:none}
+.end .learn:hover{background:var(--dragon)}
+.end.slept .learn{opacity:1;max-height:48px;margin-top:12px;pointer-events:auto}
+.end.slept .hint{display:none}
 footer{padding:32px 0 56px;border-top:1px solid rgba(216,246,200,.18);font-size:14px}
 footer img{height:28px;margin-bottom:12px;display:block}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -471,7 +492,7 @@ footer img{height:28px;margin-bottom:12px;display:block}
           </svg>
           <div class="ct"><small>Tonight's story</small>Leo and the River That Sang</div>
         </div>
-        <div class="facts"><span>4 pages</span><span>With sounds</span><span>5 min read</span></div>
+        <div class="facts"><span>5 pages</span><span>With sounds</span><span>5 min read</span></div>
         <div class="btn" style="margin-top:6px">Start reading</div>
         <p class="note">Turn your sound on. <b>Tomorrow's story: 7:00pm.</b></p>
         <div class="tap" style="left:116px;top:420px"></div>
@@ -487,7 +508,7 @@ footer img{height:28px;margin-bottom:12px;display:block}
   <div class="act-head">
     <div class="label">Step 4 · the story</div>
     <h2>Mom reads, taps, and each page plays a sound.</h2>
-    <p>First 4 pages shown. Tap a screen to hear its sound: wind, water, a creaky door, the stars.</p>
+    <p>First 4 pages plus the ending. Tap a screen to hear its sound: wind, water, a creaky door, the stars, then a goodnight lullaby.</p>
   </div>
   <div class="row">
 
@@ -495,7 +516,7 @@ footer img{height:28px;margin-bottom:12px;display:block}
     <div class="shot">
       <div class="phone"><div class="screen"><div class="story" data-sound="wind">
         <div class="sbar"><span>19:30</span><span class="ic"><svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.3" y="5" width="3" height="6" rx="1"/><rect x="8.6" y="2.5" width="3" height="8.5" rx="1"/><rect x="13" y="0" width="3" height="11" rx="1"/></svg><svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x=".5" y=".5" width="20" height="11" rx="3" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="8" rx="1.6" fill="currentColor"/><rect x="21.6" y="4" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".5"/></svg></span></div>
-        <div class="pg"><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="pg"><i class="on"></i><i></i><i></i><i></i><i></i></div>
         <svg class="scene" viewBox="0 0 260 560" preserveAspectRatio="xMidYMid slice">
           <rect width="260" height="560" fill="#1c1c1c"/>
           <rect x="40" y="80" width="180" height="200" rx="14" fill="#632aa8"/>
@@ -528,7 +549,7 @@ footer img{height:28px;margin-bottom:12px;display:block}
     <div class="shot">
       <div class="phone"><div class="screen"><div class="story" data-sound="water">
         <div class="sbar"><span>19:31</span><span class="ic"><svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.3" y="5" width="3" height="6" rx="1"/><rect x="8.6" y="2.5" width="3" height="8.5" rx="1"/><rect x="13" y="0" width="3" height="11" rx="1"/></svg><svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x=".5" y=".5" width="20" height="11" rx="3" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="8" rx="1.6" fill="currentColor"/><rect x="21.6" y="4" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".5"/></svg></span></div>
-        <div class="pg"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+        <div class="pg"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
         <svg class="scene" viewBox="0 0 260 560" preserveAspectRatio="xMidYMid slice">
           <rect width="260" height="560" fill="#632aa8"/>
           <circle cx="150" cy="110" r="18" fill="#ffe916"/>
@@ -561,7 +582,7 @@ footer img{height:28px;margin-bottom:12px;display:block}
     <div class="shot">
       <div class="phone"><div class="screen"><div class="story" data-sound="door">
         <div class="sbar"><span>19:32</span><span class="ic"><svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.3" y="5" width="3" height="6" rx="1"/><rect x="8.6" y="2.5" width="3" height="8.5" rx="1"/><rect x="13" y="0" width="3" height="11" rx="1"/></svg><svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x=".5" y=".5" width="20" height="11" rx="3" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="8" rx="1.6" fill="currentColor"/><rect x="21.6" y="4" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".5"/></svg></span></div>
-        <div class="pg"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+        <div class="pg"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
         <svg class="scene" viewBox="0 0 260 560" preserveAspectRatio="xMidYMid slice">
           <rect width="260" height="560" fill="#025eb9"/>
           <g fill="#d8f6c8"><circle class="tw" cx="30" cy="70" r="2"/><circle class="tw d2" cx="230" cy="90" r="2.5"/><circle class="tw d1" cx="210" cy="40" r="2"/></g>
@@ -593,7 +614,7 @@ footer img{height:28px;margin-bottom:12px;display:block}
     <div class="shot">
       <div class="phone"><div class="screen"><div class="story" data-sound="stars">
         <div class="sbar"><span>19:33</span><span class="ic"><svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.3" y="5" width="3" height="6" rx="1"/><rect x="8.6" y="2.5" width="3" height="8.5" rx="1"/><rect x="13" y="0" width="3" height="11" rx="1"/></svg><svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x=".5" y=".5" width="20" height="11" rx="3" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="8" rx="1.6" fill="currentColor"/><rect x="21.6" y="4" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".5"/></svg></span></div>
-        <div class="pg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        <div class="pg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
         <svg class="scene" viewBox="0 0 260 560" preserveAspectRatio="xMidYMid slice">
           <rect width="260" height="560" fill="#000"/>
           <g fill="#d8f6c8"><circle class="tw" cx="20" cy="80" r="1.5"/><circle class="tw d1" cx="240" cy="70" r="1.5"/><circle class="tw d2" cx="30" cy="250" r="1.5"/><circle class="tw d3" cx="235" cy="240" r="1.5"/><circle class="tw d1" cx="120" cy="60" r="1.5"/><circle class="tw" cx="200" cy="300" r="1.5"/></g>
@@ -623,6 +644,34 @@ footer img{height:28px;margin-bottom:12px;display:block}
         </div>
       </div></div></div>
       <p class="cap"><b>Page 4 · the friend</b>An unexpected friend. Leo's own fear of the dark, flipped into courage.</p>
+    </div>
+
+    <!-- slide 5 · goodnight -->
+    <div class="shot">
+      <div class="phone"><div class="screen"><div class="story end" data-sound="lullaby">
+        <div class="sbar"><span>19:36</span><span class="ic"><svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.3" y="5" width="3" height="6" rx="1"/><rect x="8.6" y="2.5" width="3" height="8.5" rx="1"/><rect x="13" y="0" width="3" height="11" rx="1"/></svg><svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x=".5" y=".5" width="20" height="11" rx="3" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="8" rx="1.6" fill="currentColor"/><rect x="21.6" y="4" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".5"/></svg></span></div>
+        <div class="pg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        <svg class="scene" viewBox="0 0 260 560" preserveAspectRatio="xMidYMid slice">
+          <rect width="260" height="560" fill="#632aa8"/>
+          <circle cx="70" cy="125" r="30" fill="#ffe916"/><circle cx="84" cy="114" r="27" fill="#632aa8"/>
+          <g fill="#d8f6c8"><circle class="tw" cx="150" cy="90" r="2.5"/><circle class="tw d1" cx="210" cy="140" r="2"/><circle class="tw d2" cx="120" cy="180" r="2"/><circle class="tw d3" cx="230" cy="80" r="2.5"/><circle class="tw d1" cx="30" cy="210" r="2"/><circle class="tw" cx="185" cy="210" r="2"/></g>
+          <rect x="0" y="350" width="260" height="210" fill="#1c1c1c"/>
+        </svg>
+        <div class="bed">
+          <div class="head"></div>
+          <img class="sleepy" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQ3IiBoZWlnaHQ9IjYyIiB2aWV3Qm94PSIwIDAgMTQ3IDYyIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8Zz4KPHBhdGggZD0iTTEwMy4wNjYgNjEuNDIyNkg5Mi43Nzc2VjQxLjMwMTZDOTIuNzc3NiAzMy4wOTcyIDg3LjkyMjIgMzMuMDk3MiA4Ni4zMjcgMzMuMDk3MkM4Mi4wNDY4IDMzLjA5NzIgNzkuODc2OCAzNS44NTczIDc5Ljg3NjggNDEuMzAxNlY2MS40MjI2SDY5LjU4NzlWNDEuMzAxNkM2OS41ODc5IDM0LjE3NTUgNzIuMjExNSAyOS45MjY2IDc0LjQxMjYgMjcuNjE2NUM3Ny4zOTczIDI0LjQ4NDQgODEuNjI4MyAyMi43NTkzIDg2LjMyNyAyMi43NTkzQzkxLjEwODEgMjIuNzU5MyA5NS4yMTk5IDI0LjQwMDggOTguMjE4NCAyNy41MDZDMTAwLjQzIDI5Ljc5NzQgMTAzLjA2NiAzNC4wNDk4IDEwMy4wNjYgNDEuMzAxNlY2MS40MjI2WiIgZmlsbD0iIzY0RTI3QiIvPgo8cGF0aCBkPSJNNTQuNzI5MSAxMi4xMzAzQzU0LjcyOTEgOC44MzE3MSA1Mi4wNjc1IDYuMTU3NDcgNDguNzg0NiA2LjE1NzQ3QzQ1LjUwMTMgNi4xNTc0NyA0Mi44Mzk3IDguODMxNzEgNDIuODM5NyAxMi4xMzAzQzQyLjgzOTcgMTUuNDI4OSA0NS41MDEzIDE4LjEwMzEgNDguNzg0NiAxOC4xMDMxQzUyLjA2NzUgMTguMTAzMSA1NC43MjkxIDE1LjQyODkgNTQuNzI5MSAxMi4xMzAzWiIgZmlsbD0iI0ZFNDlDMSIvPgo8cGF0aCBkPSJNMTkuNDkzNCAzMi40MTk1QzE0LjQxNzUgMzIuNDE5NSAxMC4yODg0IDM2LjU2ODMgMTAuMjg4NCA0MS42Njc1QzEwLjI4ODQgNDYuNzY3OSAxNC40MTc1IDUwLjkxNjMgMTkuNDkzNCA1MC45MTYzQzI0LjU2ODggNTAuOTE2MyAyOC42OTc5IDQ2Ljc2NzkgMjguNjk3OSA0MS42Njc5QzI4LjY5NzkgMzYuNTY4MyAyNC41Njg4IDMyLjQxOTUgMTkuNDkzNCAzMi40MTk1Wk0xOS40OTM0IDYxLjI1NDNDOC43NDQ1MSA2MS4yNTQzIDAgNTIuNDY3NiAwIDQxLjY2NzlDMCAzMC44Njc4IDguNzQ0NTEgMjIuMDgxNSAxOS40OTM0IDIyLjA4MTVDMzAuMjQxOCAyMi4wODE1IDM4Ljk4NjMgMzAuODY4MiAzOC45ODYzIDQxLjY2NzlDMzguOTg2MyA1Mi40Njc2IDMwLjI0MTggNjEuMjU0MyAxOS40OTM0IDYxLjI1NDNaIiBmaWxsPSIjRkY4QTNEIi8+CjxwYXRoIGQ9Ik0xMjYuNTgzIDMyLjQxOTVDMTIxLjUwNyAzMi40MTk1IDExNy4zNzggMzYuNTY4MyAxMTcuMzc4IDQxLjY2NzVDMTE3LjM3OCA0Ni43Njc5IDEyMS41MDcgNTAuOTE2MyAxMjYuNTgzIDUwLjkxNjNDMTMxLjY1OCA1MC45MTYzIDEzNS43ODcgNDYuNzY3OSAxMzUuNzg3IDQxLjY2NzlDMTM1Ljc4NyAzNi41NjgzIDEzMS42NTggMzIuNDE5NSAxMjYuNTgzIDMyLjQxOTVaTTEyNi41ODMgNjEuMjU0M0MxMTUuODM0IDYxLjI1NDMgMTA3LjA4OSA1Mi40Njc2IDEwNy4wODkgNDEuNjY3OUMxMDcuMDg5IDMwLjg2NzggMTE1LjgzNCAyMi4wODE1IDEyNi41ODMgMjIuMDgxNUMxMzcuMzMxIDIyLjA4MTUgMTQ2LjA3NiAzMC44NjgyIDE0Ni4wNzYgNDEuNjY3OUMxNDYuMDc2IDUyLjQ2NzYgMTM3LjMzMSA2MS4yNTQzIDEyNi41ODMgNjEuMjU0M1oiIGZpbGw9IiM2MzJBQTgiLz4KPHBhdGggZD0iTTAgNjEuNzg4OUgxMC4yODg0VjBIMFY2MS43ODg5WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTEwLjI4ODQgNjEuNzg4OUgwVjBIMTAuMjg4NFY2MS43ODg5WiIgZmlsbD0iIzAyNUVCOSIvPgo8cGF0aCBkPSJNMTAuMjg4NCA1OC45Mjg3QzQuMTY5NjYgNTUuNjIxIDAgNDkuMTI0NCAwIDQxLjY2OEMwIDM0LjIxMDYgNC4xNjkyMyAyNy43MTQxIDEwLjI4ODQgMjQuNDA2NFY1OC45Mjg3WiIgZmlsbD0iIzc4QzBGRSIvPgo8cGF0aCBkPSJNNzUuMDI5MiAyNy41MDZDNzIuMDMxMSAyNC40MDA4IDY3LjkxODggMjIuNzU5MyA2My4xMzc3IDIyLjc1OTNWMzMuMDk3MkM2NC43MzM0IDMzLjA5NzIgNjkuNTg4NyAzMy4wOTcyIDY5LjU4ODcgNDEuMzAxMlY2MS40MjI2SDc5Ljg3NjhWNDEuMzAxMkM3OS44NzY4IDM0LjA0OTggNzcuMjQxMSAyOS43OTY5IDc1LjAyOTIgMjcuNTA2WiIgZmlsbD0iI0YyNDUwMCIvPgo8cGF0aCBkPSJNNzUuMDI5MyAyNy41MDU5Qzc3LjI0MTIgMjkuNzk2OSA3OS44NzY5IDM0LjA1MDIgNzkuODc2OSA0MS4zMDE2VjYxLjQyMjVINjkuNTg5M1Y0MS4zMDE2TDY5LjU4ODkgNDEuMjQ5NUM2OS42MDE0IDM0LjE1NDcgNzIuMjE3NiAyOS45MjA1IDc0LjQxMzEgMjcuNjE2MUM3NC41MzE4IDI3LjQ5MTYgNzQuNjUzIDI3LjM2OTggNzQuNzc1NiAyNy4yNTAxQzc0Ljg2MSAyNy4zMzQyIDc0Ljk0NTYgMjcuNDE5MiA3NS4wMjkzIDI3LjUwNTlaIiBmaWxsPSIjRkY3QTcxIi8+CjxwYXRoIGQ9Ik00OC41NjM0IDU2LjY3NTRDNTEuNTYxNSA1OS43ODA2IDU1LjY3MzggNjEuNDIyMSA2MC40NTQ5IDYxLjQyMjFWNTEuMDg0MUM1OC44NTkyIDUxLjA4NDEgNTQuMDAzOCA1MS4wODQxIDU0LjAwMzggNDIuODgwMlYyMi43NTg4SDQzLjcxNThWNDIuODgwNkM0My43MTU4IDUwLjEzMTYgNDYuMzUxNSA1NC4zODQ0IDQ4LjU2MzQgNTYuNjc1NFoiIGZpbGw9IiM1NUVFRDQiLz4KPHBhdGggZD0iTTE0Ni4wNzUgNjEuNzg4OEgxMzUuNzg2VjIyLjMxNTJIMTQ2LjA3NVY2MS43ODg4WiIgZmlsbD0iI0ZGRTkxNiIvPgo8cGF0aCBkPSJNMTM1Ljc4NiAyNC40MDY0QzE0MS45MDUgMjcuNzE0MSAxNDYuMDc1IDM0LjIxMDYgMTQ2LjA3NSA0MS42NjhDMTQ2LjA3NSA0OS4xMjQ5IDE0MS45MDUgNTUuNjIxNCAxMzUuNzg2IDU4LjkyOTFWMjQuNDA2NFoiIGZpbGw9IiNEOEY2QzgiLz4KPC9nPgoKPC9zdmc+Cg==" alt="bina">
+          <div class="blanket"></div>
+          <div class="zzz"><span>z</span><span>z</span><span>z</span></div>
+        </div>
+        <div class="dim"></div>
+        <div class="pulse"><svg width="28" height="28" viewBox="0 0 24 24" fill="#000"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7" stroke="#000" stroke-width="2" fill="none"/></svg></div>
+        <div class="txt">
+          <p>Pip counted forty stars and fell fast asleep. The river hummed. The wind went home. <strong>See you tomorrow, little hero!</strong></p>
+          <div class="hint"><span class="snd"><i><b></b><b></b><b></b></i>Lullaby</span><span>Tap to say goodnight ›</span></div>
+          <a class="learn" href="https://thebinaschool.com" target="_blank" rel="noopener">Learn more about bina</a>
+        </div>
+      </div></div></div>
+      <p class="cap"><b>Page 5 · goodnight</b>The bina logo goes to bed, the screen darkens, then one button. Tomorrow's story arrives 30 minutes before bedtime.</p>
     </div>
 
   </div>
@@ -690,14 +739,25 @@ var SOUNDS={
       g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.22,s+.01);g.gain.exponentialRampToValueAtTime(.001,s+1.2);
       o.connect(g);out(g);o.start(s);o.stop(s+1.25);
       var e=AC.createOscillator(),eg=AC.createGain();e.type='sine';e.frequency.value=f;eg.gain.setValueAtTime(0,s+.3);eg.gain.linearRampToValueAtTime(.06,s+.31);eg.gain.exponentialRampToValueAtTime(.001,s+1.5);
-      e.connect(eg);out(eg);e.start(s+.3);e.stop(s+1.55);});return 2.4;}
+      e.connect(eg);out(eg);e.start(s+.3);e.stop(s+1.55);});return 2.4;},
+  lullaby:function(){var t=AC.currentTime,
+    mel=[[784,0],[659,.45],[784,.9],[659,1.35],[587,1.8],[523,2.25],[587,2.7],[659,3.15],[523,3.6]];
+    mel.forEach(function(n){var s=t+n[1],o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain();
+      o.type='sine';o.frequency.value=n[0];o2.type='triangle';o2.frequency.value=n[0]*2;
+      g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.2,s+.01);g.gain.exponentialRampToValueAtTime(.001,s+1.4);
+      var g2=AC.createGain();g2.gain.value=.15;o.connect(g);o2.connect(g2);g2.connect(g);out(g);
+      o.start(s);o2.start(s);o.stop(s+1.45);o2.stop(s+1.45);});
+    [261.6,196,261.6].forEach(function(f,i){var s=t+i*1.8,o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;
+      g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.12,s+.3);g.gain.linearRampToValueAtTime(0,s+1.8);o.connect(g);out(g);o.start(s);o.stop(s+1.85);});
+    return 5;}
 };
 
+document.querySelectorAll('.story .learn').forEach(function(a){a.addEventListener('click',function(e){e.stopPropagation();});});
 document.querySelectorAll('.story').forEach(function(el){
   el.addEventListener('click',function(){
     ac();var dur=SOUNDS[el.dataset.sound]();
     el.classList.remove('playing','opened','drawn');void el.offsetWidth;
-    el.classList.add('playing','played');
+    el.classList.add('playing','played');if(el.dataset.sound==='lullaby')el.classList.add('slept');
     clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('playing');
       if(el.dataset.sound==='door')el.classList.add('opened');
       if(el.dataset.sound==='stars')el.classList.add('drawn');},dur*1000);
