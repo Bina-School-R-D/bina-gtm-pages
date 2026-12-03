@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>bina: the year we stopped guessing · 2026</title>
+<link rel="icon" href="/images/favicon.png">
+<style>
+@font-face{font-family:"Rund Display";src:url(/fonts/RundDisplay-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Rund Display";src:url(/fonts/RundDisplay-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Rund Display";src:url(/fonts/RundDisplay-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Rund Display";src:url(/fonts/RundDisplay-Black.woff2) format("woff2");font-weight:900;font-display:swap}
+
+:root{
+  --base:#1C1C1C; --black:#000; --mint:#D8F6C8; --lagoon:#55EED4; --lemon:#FFE916;
+  --grape:#632AA8; --ocean:#025EB9; --sky:#78C0FE; --tangerine:#FF8A3D;
+  --watermelon:#FF7A71; --dragon:#FE49C1; --clover:#64E27B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--black);overflow:hidden}
+body{font-family:"Rund Display",system-ui,sans-serif;color:var(--mint);-webkit-font-smoothing:antialiased}
+
+/* 16:9 stage, scaled to fit */
+#viewport{position:fixed;inset:0;display:grid;place-items:center}
+#stage{width:1920px;height:1080px;position:relative;transform-origin:center center;overflow:hidden;background:var(--base);border-radius:16px}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .6s ease}
+.slide.active{opacity:1;pointer-events:auto}
+.slide:not(.active) *{animation:none !important}
+
+/* film grain + flicker */
+.grain{position:absolute;inset:-50%;pointer-events:none;opacity:.07;z-index:50;
+  background-image:radial-gradient(var(--mint) 1px,transparent 1px);background-size:3px 3px;animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.vignette{position:absolute;inset:0;pointer-events:none;z-index:49;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.75) 100%)}
+
+.label{font-weight:700;font-size:28px;letter-spacing:.18em;text-transform:uppercase}
+.label .b{text-transform:none}
+
+/* ---------- SLIDE 1: OPENING TITLE ---------- */
+#s1{background:var(--black)}
+.studio{position:absolute;inset:0;display:grid;place-items:center;z-index:5;animation:studioOut .8s ease 3.2s forwards}
+.studio-inner{text-align:center;animation:studioIn 2.4s cubic-bezier(.2,.8,.2,1) .2s both}
+.studio-mark{width:180px;height:180px;margin:0 auto 32px;border-radius:50%;background:var(--lagoon);display:grid;place-items:center;
+  font-weight:900;font-size:130px;color:var(--black);line-height:1;padding-bottom:14px;animation:spin 2.4s cubic-bezier(.2,.8,.2,1) .2s both;box-shadow:0 0 120px rgba(85,238,212,.45)}
+.studio-text{font-size:34px;font-weight:600;letter-spacing:.3em;text-transform:uppercase}
+.studio-text .b{text-transform:none}
+@keyframes spin{from{transform:rotate(-540deg) scale(.2);opacity:0}to{transform:rotate(0) scale(1);opacity:1}}
+@keyframes studioIn{from{opacity:0;letter-spacing:.6em}to{opacity:1}}
+@keyframes studioOut{to{opacity:0;transform:scale(1.15);visibility:hidden}}
+
+.flash{position:absolute;inset:0;background:var(--mint);opacity:0;z-index:6;pointer-events:none;animation:flash .9s ease 3.4s both}
+@keyframes flash{0%{opacity:0}8%{opacity:.85}100%{opacity:0}}
+
+.trailer{position:absolute;left:0;right:0;top:300px;text-align:center;z-index:3;animation:trailerOut .6s ease 8.5s forwards}
+@keyframes trailerOut{to{opacity:0;transform:translateY(-40px);filter:blur(6px)}}
+.trailer p{font-size:52px;font-weight:600;opacity:0;line-height:1.25}
+.trailer .t1{animation:fadeUp .9s ease 3.8s both}
+.trailer .t2{animation:fadeUp .9s ease 5.0s both;color:var(--lagoon)}
+.trailer .t3{animation:fadeUp .9s ease 6.4s both;font-size:40px;margin-top:22px}
+.trailer .t4{animation:fadeUp .9s ease 7.4s both;font-style:italic;font-size:46px;color:var(--lemon)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+.title-wrap{position:absolute;left:0;right:0;top:130px;text-align:center;z-index:4}
+.title{font-weight:900;font-size:150px;line-height:.95;letter-spacing:-.02em;animation:slam .55s cubic-bezier(.2,1.4,.4,1) 9.0s both}
+.title .accent{color:var(--lagoon)}
+@keyframes slam{0%{opacity:0;transform:scale(3.2);filter:blur(12px)}70%{opacity:1;filter:none}100%{transform:scale(1)}}
+.shake{animation:shake .45s ease 9.5s both}
+@keyframes shake{0%,100%{transform:none}20%{transform:translate(-12px,6px)}40%{transform:translate(10px,-8px)}60%{transform:translate(-6px,4px)}80%{transform:translate(4px,-2px)}}
+.year{font-size:44px;font-weight:700;letter-spacing:.5em;color:var(--lemon);margin-top:26px;animation:fadeUp .8s ease 9.8s both}
+
+.cast{position:absolute;left:0;right:0;bottom:120px;display:flex;justify-content:center;gap:46px;z-index:4}
+.cast-head{position:absolute;left:0;right:0;bottom:390px;text-align:center;color:var(--lagoon);animation:fadeUp .7s ease 10.4s both}
+.star{width:200px;text-align:center;opacity:0;animation:starIn .7s cubic-bezier(.2,1.3,.4,1) both}
+.star img{width:150px;height:150px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 14px;border:6px solid var(--lagoon);box-shadow:0 0 0 6px var(--black),0 0 40px rgba(85,238,212,.35)}
+.star .n{font-size:30px;font-weight:700}
+.star .r{font-size:18px;font-weight:600;color:var(--lemon);text-transform:uppercase;letter-spacing:.08em;margin-top:4px;line-height:1.2}
+@keyframes starIn{from{opacity:0;transform:translateY(120px) rotate(-12deg) scale(.6)}to{opacity:1;transform:none}}
+.star:nth-child(1){animation-delay:10.7s}.star:nth-child(2){animation-delay:10.9s}.star:nth-child(3){animation-delay:11.1s}
+.star:nth-child(4){animation-delay:11.3s}.star:nth-child(5){animation-delay:11.5s}.star:nth-child(6){animation-delay:11.7s}
+.star:nth-child(odd) img{animation:bob 3s ease-in-out 12.6s infinite}
+.star:nth-child(even) img{animation:bob 3s ease-in-out 13.4s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+.rating{position:absolute;left:60px;bottom:40px;border:3px solid var(--mint);border-radius:8px;padding:10px 18px;font-size:18px;font-weight:600;max-width:520px;line-height:1.3;z-index:4;animation:fadeUp .7s ease 12.4s both}
+.rating b{display:block;font-size:22px;font-weight:900;letter-spacing:.06em}
+
+.spot{position:absolute;width:900px;height:900px;border-radius:50%;z-index:1;pointer-events:none;
+  background:radial-gradient(circle,rgba(85,238,212,.16),transparent 60%);animation:sweep 9s ease-in-out 3.6s infinite alternate}
+.spot.two{background:radial-gradient(circle,rgba(254,73,193,.12),transparent 60%);animation-duration:11s;animation-direction:alternate-reverse}
+@keyframes sweep{0%{left:-300px;top:-200px}50%{left:700px;top:100px}100%{left:1300px;top:-150px}}
+
+/* ---------- SLIDE 2: ACT I – THE DARK AGES ---------- */
+#s2{background:var(--base)}
+#s2 .dim{position:absolute;inset:0;background:var(--black);opacity:.35;z-index:0}
+.act{position:absolute;left:100px;top:80px;z-index:3}
+.act .label{color:var(--lagoon);animation:fadeUp .7s ease .2s both}
+.act h2{font-size:120px;font-weight:900;line-height:1;margin-top:10px;animation:fadeUp .9s ease .5s both}
+.act h2 .moon{display:inline-block;animation:moon 3s ease-in-out 1.4s infinite}
+@keyframes moon{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+
+/* calendar flip */
+.cal{position:absolute;right:120px;top:90px;width:260px;z-index:3;perspective:800px;animation:fadeUp .7s ease .8s both}
+.cal-top{background:var(--watermelon);color:var(--black);font-weight:900;font-size:30px;text-align:center;padding:12px 0;border-radius:16px 16px 0 0;letter-spacing:.1em}
+.cal-page{background:var(--mint);color:var(--black);text-align:center;border-radius:0 0 16px 16px;height:190px;position:relative}
+.cal-page .d{font-size:130px;font-weight:900;line-height:190px}
+.cal-page .y{position:absolute;bottom:10px;left:0;right:0;font-size:22px;font-weight:700}
+.flip{position:absolute;inset:0;background:var(--mint);border-radius:0 0 16px 16px;transform-origin:top;display:grid;place-items:center;font-size:130px;font-weight:900;color:var(--black);backface-visibility:hidden}
+.flip.f1{animation:flipAway .5s ease-in 1.4s both}.flip.f2{animation:flipAway .5s ease-in 1.75s both}.flip.f3{animation:flipAway .5s ease-in 2.1s both}
+@keyframes flipAway{to{transform:rotateX(-100deg);opacity:0}}
+
+/* empty repo + tumbleweed */
+.repo{position:absolute;left:100px;top:330px;width:560px;height:250px;border-radius:16px;background:var(--black);z-index:2;animation:fadeUp .8s ease 2.6s both;overflow:hidden}
+.repo .bar{height:52px;background:var(--grape);display:flex;align-items:center;gap:10px;padding:0 20px}
+.repo .dot{width:16px;height:16px;border-radius:50%;background:var(--mint);opacity:.6}
+.repo .path{margin-left:14px;font-size:20px;font-weight:600}
+.repo .empty{padding:34px 28px;font-size:30px;font-weight:600;color:var(--mint);opacity:.85}
+.repo .empty small{display:block;font-size:20px;font-weight:400;margin-top:10px;opacity:.75}
+.weed{position:absolute;bottom:14px;left:-120px;width:90px;height:90px;animation:roll 5s linear 3.4s infinite}
+@keyframes roll{0%{transform:translateX(0) rotate(0) translateY(0)}25%{transform:translateX(200px) rotate(260deg) translateY(-24px)}50%{transform:translateX(380px) rotate(520deg) translateY(0)}75%{transform:translateX(540px) rotate(780deg) translateY(-14px)}100%{transform:translateX(780px) rotate(1080deg) translateY(0)}}
+
+/* donut */
+.donut-wrap{position:absolute;left:760px;top:300px;width:420px;text-align:center;z-index:3;animation:fadeUp .8s ease 3.6s both}
+.donut{width:360px;height:360px;margin:0 auto;position:relative}
+.donut svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut .track{stroke:var(--grape);opacity:.55}
+.donut .known{stroke:var(--lagoon);stroke-dasharray:0 1000;animation:arc 1.6s cubic-bezier(.3,.8,.3,1) 4.2s forwards}
+@keyframes arc{to{stroke-dasharray:var(--len) 1000}}
+.donut .center{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.donut .pct{font-size:96px;font-weight:900;color:var(--lagoon);line-height:1}
+.donut .pct-l{font-size:22px;font-weight:600;margin-top:6px}
+.donut .q{position:absolute;font-size:46px;font-weight:900;color:var(--lemon);opacity:0;animation:qpop 2.4s ease-in-out infinite}
+.donut .q1{right:-6px;top:36px;animation-delay:5.6s}.donut .q2{left:-14px;top:150px;animation-delay:6.2s}.donut .q3{right:20px;bottom:10px;animation-delay:6.8s}
+@keyframes qpop{0%,100%{opacity:0;transform:scale(.4)}30%,70%{opacity:1;transform:scale(1) rotate(-10deg)}}
+.donut-cap{font-size:30px;font-weight:700;margin-top:22px}
+.donut-cap span{color:var(--lemon)}
+
+/* falling leads */
+.sky{position:absolute;left:740px;top:0;width:460px;height:300px;z-index:2;pointer-events:none}
+.drop{position:absolute;top:-80px;font-size:40px;animation:fall 3.2s linear infinite;opacity:0}
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(400px) rotate(220deg);opacity:0}}
+.legend-line{position:absolute;left:100px;top:620px;font-size:40px;font-weight:600;z-index:3;max-width:620px;line-height:1.25;animation:fadeUp .8s ease 6.0s both}
+.legend-line em{color:var(--lemon);font-style:normal}
+
+/* May mystery */
+.may{position:absolute;right:100px;top:370px;width:560px;height:400px;border-radius:16px;background:var(--grape);z-index:2;overflow:hidden;animation:fadeUp .8s ease 7.2s both}
+.mist{position:absolute;left:-40%;width:180%;height:120px;border-radius:50%;background:radial-gradient(ellipse,rgba(216,246,200,.35),transparent 70%);filter:blur(16px)}
+.mist.m1{top:220px;animation:drift 7s ease-in-out infinite alternate}
+.mist.m2{top:290px;animation:drift 9s ease-in-out infinite alternate-reverse}
+.mist.m3{top:150px;animation:drift 11s ease-in-out infinite alternate;opacity:.6}
+@keyframes drift{from{transform:translateX(-12%)}to{transform:translateX(12%)}}
+.may .label{position:absolute;left:40px;top:34px;color:var(--lemon)}
+.may .num{position:absolute;left:40px;top:80px;font-size:180px;font-weight:900;line-height:1;color:var(--mint)}
+.may .txt{position:absolute;left:40px;top:280px;right:40px;font-size:30px;font-weight:600;line-height:1.25}
+.may .magic{position:absolute;right:30px;top:170px;font-size:28px;font-weight:900;color:var(--black);background:var(--lemon);padding:10px 22px;border-radius:8px;transform:rotate(-4deg);animation:stamp .5s cubic-bezier(.2,1.6,.4,1) 9.6s both}
+@keyframes stamp{from{opacity:0;transform:scale(2.4) rotate(-14deg)}to{opacity:1;transform:scale(1) rotate(-4deg)}}
+.spark{position:absolute;font-size:30px;opacity:0;animation:twinkle 1.8s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.1)}}
+
+/* detective squad */
+.squad{position:absolute;left:100px;right:100px;bottom:46px;display:flex;align-items:flex-end;gap:26px;z-index:4}
+.squad-label{font-size:22px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lagoon);margin-right:16px;width:330px;align-self:center;line-height:1.25;animation:fadeUp .7s ease 10.6s both}
+.det{position:relative;width:118px;opacity:0;animation:peek .7s cubic-bezier(.2,1.3,.4,1) both}
+.det img{width:118px;height:118px;border-radius:50%;object-fit:cover;border:5px solid var(--mint);filter:grayscale(.85) contrast(1.05);display:block}
+.det .hat{position:absolute;left:50%;top:-34px;transform:translateX(-50%);font-size:52px}
+.det .glass{position:absolute;right:-26px;bottom:-6px;font-size:58px;transform-origin:20% 80%;animation:search 1.6s ease-in-out infinite}
+.det .nm{font-size:20px;font-weight:700;text-align:center;margin-top:8px}
+@keyframes peek{from{opacity:0;transform:translateY(160px)}to{opacity:1;transform:none}}
+@keyframes search{0%,100%{transform:rotate(-14deg) translate(0,0)}50%{transform:rotate(12deg) translate(-8px,-10px)}}
+.det:nth-of-type(1){animation-delay:10.9s}.det:nth-of-type(2){animation-delay:11.05s}.det:nth-of-type(3){animation-delay:11.2s}
+.det:nth-of-type(4){animation-delay:11.35s}.det:nth-of-type(5){animation-delay:11.5s}.det:nth-of-type(6){animation-delay:11.65s}
+.det:nth-of-type(2) .glass{animation-delay:.3s}.det:nth-of-type(3) .glass{animation-delay:.6s}.det:nth-of-type(4) .glass{animation-delay:.2s}.det:nth-of-type(5) .glass{animation-delay:.5s}.det:nth-of-type(6) .glass{animation-delay:.8s}
+.clue{font-size:26px;font-weight:600;color:var(--mint);opacity:.9;margin-left:auto;max-width:400px;text-align:right;line-height:1.3;align-self:center;animation:fadeUp .7s ease 12.2s both}
+
+/* subtitles (narration) */
+.sub{position:absolute;left:50%;transform:translateX(-50%);bottom:-80px;z-index:60;background:rgba(0,0,0,.78);color:var(--mint);font-size:30px;font-weight:600;padding:12px 26px;border-radius:8px;white-space:nowrap;transition:bottom .4s ease}
+body.subs .slide.active .sub{bottom:22px}
+
+/* controls */
+#ui{position:fixed;right:20px;bottom:16px;display:flex;gap:10px;z-index:100;font-family:"Rund Display",sans-serif}
+#ui button{font:inherit;font-size:16px;font-weight:700;background:var(--base);color:var(--mint);border:2px solid var(--mint);border-radius:8px;padding:8px 14px;cursor:pointer;opacity:.55;transition:opacity .2s}
+#ui button:hover{opacity:1}
+body.idle #ui,body.idle #counter{opacity:0;transition:opacity .6s}
+#ui,#counter{transition:opacity .3s}
+#counter{position:fixed;left:20px;bottom:20px;z-index:100;font-size:16px;font-weight:700;color:var(--mint);opacity:.55}
+
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01s !important;animation-delay:0s !important;animation-iteration-count:1 !important}}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+  <!-- ===================== SLIDE 1 ===================== -->
+  <section class="slide active" id="s1" data-sub="In a world… where 84% of leads came from nowhere…">
+    <div class="spot"></div><div class="spot two"></div>
+    <div class="studio"><div class="studio-inner">
+      <div class="studio-mark">b</div>
+      <div class="studio-text"><span class="b">bina</span> growth pictures presents</div>
+    </div></div>
+    <div class="flash"></div>
+
+    <div class="trailer">
+      <p class="t1">In a world… where 84% of leads came from nowhere…</p>
+      <p class="t2">one team dared to ask:</p>
+      <p class="t4">“But where did they actually come from?”</p>
+    </div>
+
+    <div class="title-wrap shake">
+      <h1 class="title">bina: the year we<br><span class="accent">stopped guessing</span></h1>
+      <div class="year">2026</div>
+    </div>
+
+    <div class="cast-head label">Starring</div>
+    <div class="cast">
+      <div class="star"><img src="team/lorraine.jpg" alt="Lorraine"><div class="n">Lorraine</div><div class="r">The Ultrabrain</div></div>
+      <div class="star"><img src="team/lorena.jpg" alt="Lorena"><div class="n">Lorena</div><div class="r">The Speedrunner</div></div>
+      <div class="star"><img src="team/meisie.jpg" alt="Meisie"><div class="n">Meisie</div><div class="r">The Guru</div></div>
+      <div class="star"><img src="team/tica.jpg" alt="Tica"><div class="n">Tica</div><div class="r">The Adventurer</div></div>
+      <div class="star"><img src="team/anthonia.jpg" alt="Anthonia"><div class="n">Anthonia</div><div class="r">The Crafter</div></div>
+      <div class="star"><img src="team/colleen.jpg" alt="Colleen"><div class="n">Colleen</div><div class="r">The Tuition Warrior</div></div>
+    </div>
+
+    <div class="rating"><b>RATED E FOR EVERYONE</b>Contains scenes of intense spreadsheet action.</div>
+    <div class="vignette"></div><div class="grain"></div>
+    <div class="sub">In a world… where 84% of leads came from nowhere…</div>
+  </section>
+
+  <!-- ===================== SLIDE 2 ===================== -->
+  <section class="slide" id="s2" data-sub="Spring, 2026. Legend says the leads fell from the sky.">
+    <div class="dim"></div>
+
+    <div class="act">
+      <div class="label">Act I</div>
+      <h2>The dark ages <span class="moon">🌑</span></h2>
+    </div>
+
+    <div class="cal">
+      <div class="cal-top">APRIL</div>
+      <div class="cal-page">
+        <div class="d">7</div><div class="y">2026</div>
+        <div class="flip f3">4</div><div class="flip f2">2</div><div class="flip f1">1</div>
+      </div>
+    </div>
+
+    <div class="repo">
+      <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="path">bina-gtm / automations</span></div>
+      <div class="empty">0 automations. 0 dashboards.<small>Lead source: ¯\_(ツ)_/¯<br>Strategy: just vibes.</small></div>
+      <svg class="weed" viewBox="0 0 100 100" aria-hidden="true">
+        <g fill="none" stroke="#FF8A3D" stroke-width="4" stroke-linecap="round">
+          <circle cx="50" cy="50" r="38"/><path d="M18 40c20-14 44-12 64 6M20 62c18 8 40 10 60-8M36 16c-6 22-2 48 12 70M64 14c8 24 4 50-12 72M14 52c24-4 48 4 72 0"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="sky" aria-hidden="true">
+      <span class="drop" style="left:20px;animation-delay:4.6s">👪</span>
+      <span class="drop" style="left:140px;animation-delay:5.4s">❓</span>
+      <span class="drop" style="left:260px;animation-delay:6.0s">👪</span>
+      <span class="drop" style="left:380px;animation-delay:6.8s">❓</span>
+      <span class="drop" style="left:80px;animation-delay:7.6s">❓</span>
+      <span class="drop" style="left:320px;animation-delay:8.3s">👪</span>
+    </div>
+
+    <div class="donut-wrap">
+      <div class="donut">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="track" cx="100" cy="100" r="80" fill="none" stroke-width="34"/>
+          <circle class="known" cx="100" cy="100" r="80" fill="none" stroke-width="34" style="--len:80.4"/>
+        </svg>
+        <div class="center"><div><div class="pct" data-count="16">0%</div><div class="pct-l">of leads tracked</div></div></div>
+        <span class="q q1">?</span><span class="q q2">?</span><span class="q q3">?</span>
+      </div>
+      <div class="donut-cap">The other <span>84%</span>? No idea.</div>
+    </div>
+
+    <div class="legend-line">Legend says they <em>fell from the sky.</em></div>
+
+    <div class="may">
+      <div class="mist m3"></div><div class="mist m1"></div><div class="mist m2"></div>
+      <div class="label">Then, in May…</div>
+      <div class="num" data-count="182">0</div>
+      <div class="txt">families appeared from the mist. Nobody knows why. Scholars still debate it.</div>
+      <span class="spark" style="left:420px;top:60px;animation-delay:9.2s">✨</span>
+      <span class="spark" style="left:480px;top:150px;animation-delay:9.8s">✨</span>
+      <span class="spark" style="left:360px;top:120px;animation-delay:10.3s">✨</span>
+      <div class="magic">brand magic ✨</div>
+    </div>
+
+    <div class="squad">
+      <div class="squad-label">The detective squad<br>(pre-tracking)</div>
+      <div class="det"><img src="team/lorraine.jpg" alt="Lorraine"><span class="glass">🔍</span><div class="nm">Lorraine</div></div>
+      <div class="det"><img src="team/lorena.jpg" alt="Lorena"><span class="glass">🔍</span><div class="nm">Lorena</div></div>
+      <div class="det"><img src="team/meisie.jpg" alt="Meisie"><span class="glass">🔍</span><div class="nm">Meisie</div></div>
+      <div class="det"><img src="team/tica.jpg" alt="Tica"><span class="glass">🔍</span><div class="nm">Tica</div></div>
+      <div class="det"><img src="team/anthonia.jpg" alt="Anthonia"><span class="glass">🔍</span><div class="nm">Anthonia</div></div>
+      <div class="det"><img src="team/colleen.jpg" alt="Colleen"><span class="glass">🔍</span><div class="nm">Colleen</div></div>
+      <div class="clue">Clues found: 54 of 348.<br>Case status: very open.</div>
+    </div>
+
+    <div class="vignette"></div><div class="grain"></div>
+    <div class="sub">Spring, 2026. Legend says the leads fell from the sky.</div>
+  </section>
+
+</div></div>
+
+<div id="counter">1 / 2</div>
+<div id="ui">
+  <button id="prev" aria-label="Previous slide">←</button>
+  <button id="replay" aria-label="Replay slide">↻ Replay</button>
+  <button id="subs" aria-label="Toggle subtitles">CC</button>
+  <button id="next" aria-label="Next slide">→</button>
+</div>
+
+<script>
+(() => {
+  const stage = document.getElementById('stage');
+  const slides = [...document.querySelectorAll('.slide')];
+  const counter = document.getElementById('counter');
+  let i = 0, timers = [];
+
+  function fit() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `scale(${s})`;
+  }
+  addEventListener('resize', fit); fit();
+
+  // count-up numbers, timed to match each element's CSS entrance
+  const countPlan = { s2: [['.pct', 4200, 1600, '%'], ['.may .num', 7900, 1700, '']] };
+  function runCounts(slide) {
+    timers.forEach(clearTimeout); timers = [];
+    slide.querySelectorAll('[data-count]').forEach(el => el.textContent = '0' + (el.classList.contains('pct') ? '%' : ''));
+    (countPlan[slide.id] || []).forEach(([sel, delay, dur, suffix]) => {
+      const el = slide.querySelector(sel); const target = +el.dataset.count;
+      timers.push(setTimeout(() => {
+        const t0 = performance.now();
+        const tick = t => {
+          const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * e) + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }, delay));
+    });
+  }
+
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    restart(slides[i]);
+    counter.textContent = `${i + 1} / ${slides.length}`;
+    history.replaceState(null, '', `#${i + 1}`);
+  }
+  function restart(slide) {
+    slide.classList.remove('active'); void slide.offsetWidth; slide.classList.add('active');
+    runCounts(slide);
+  }
+
+  document.getElementById('next').onclick = () => show(i + 1);
+  document.getElementById('prev').onclick = () => show(i - 1);
+  document.getElementById('replay').onclick = () => restart(slides[i]);
+  document.getElementById('subs').onclick = () => document.body.classList.toggle('subs');
+  addEventListener('keydown', e => {
+    if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) show(i - 1);
+    if (e.key.toLowerCase() === 'r') restart(slides[i]);
+    if (e.key.toLowerCase() === 'c') document.body.classList.toggle('subs');
+  });
+  stage.addEventListener('click', () => show(i + 1));
+
+  let idleT; const wake = () => { document.body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => document.body.classList.add('idle'), 2500); };
+  addEventListener('mousemove', wake); wake();
+
+  const start = parseInt(location.hash.slice(1), 10);
+  show(Number.isFinite(start) ? start - 1 : 0);
+})();
+</script>
+</body>
+</html>
