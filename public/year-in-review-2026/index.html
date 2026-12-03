@@ -139,7 +139,7 @@ body{font-family:"Rund Display",system-ui,sans-serif;color:var(--mint);-webkit-f
 #act1.b3 .fams{animation:up 2s ease 1.2s forwards}
 #act1 .fams svg{animation:bobs 3s ease-in-out infinite}
 #act1 .magic{position:absolute;right:200px;top:330px;background:var(--lemon);color:var(--black);font-size:52px;font-weight:900;padding:14px 34px;border-radius:16px;opacity:0}
-#act1.b4 .magic{animation:stamp .6s cubic-bezier(.2,1.6,.4,1) .9s forwards}
+#act1 .magic.cue{animation:stamp .6s cubic-bezier(.2,1.6,.4,1) forwards}
 
 /* ---------- act II : beacons ---------- */
 #act2 .head{position:absolute;left:120px;top:130px;opacity:0}
@@ -155,11 +155,10 @@ body{font-family:"Rund Display",system-ui,sans-serif;color:var(--mint);-webkit-f
 #act2 .stats .row{background:rgba(0,0,0,.6);border-radius:16px;padding:20px 30px;opacity:0}
 #act2 .stats .n{font-size:110px;font-weight:900;line-height:1;color:var(--lemon)}
 #act2 .stats .l{font-size:30px;font-weight:600;margin-top:4px}
-#act2.b2 .stats .r1{animation:up .9s ease forwards}
-#act2.b2 .stats .r2{animation:up .9s ease 1.6s forwards}
+#act2 .stats .row.cue{animation:up .9s ease forwards}
 #act2 .banner{position:absolute;left:50%;top:650px;width:820px;margin-left:-410px;text-align:center;background:var(--lagoon);color:var(--black);
   border-radius:16px;padding:26px 0;font-size:84px;font-weight:900;transform:scaleX(0);transform-origin:center}
-#act2.b3 .banner{animation:unfurl .9s cubic-bezier(.2,1.2,.4,1) 4.2s forwards}
+#act2 .banner.cue{animation:unfurl .7s cubic-bezier(.2,1.2,.4,1) forwards}
 @keyframes unfurl{to{transform:scaleX(1)}}
 
 /* ---------- heroes intro ---------- */
@@ -171,7 +170,7 @@ body{font-family:"Rund Display",system-ui,sans-serif;color:var(--mint);-webkit-f
 #heroes .sh img{width:200px;height:200px;border-radius:50%;object-fit:cover;border:8px solid var(--lemon);filter:grayscale(1);display:block;margin:0 auto}
 #heroes .sh div{font-size:30px;font-weight:700;margin-top:14px}
 #heroes.b1 .sh{animation:pop .7s cubic-bezier(.2,1.4,.4,1) forwards}
-#heroes.b1 .sh img{animation:color 1s ease 3.6s forwards}
+#heroes .shields.cue .sh img{animation:color .8s ease forwards}
 @keyframes color{to{filter:none}}
 
 /* ---------- hero scenes ---------- */
@@ -191,10 +190,7 @@ body{font-family:"Rund Display",system-ui,sans-serif;color:var(--mint);-webkit-f
 .chip{background:var(--mint);color:var(--black);border-radius:16px;padding:16px 24px;opacity:0;min-width:200px}
 .chip b{display:block;font-size:64px;font-weight:900;line-height:1;color:var(--ocean)}
 .chip span{font-size:24px;font-weight:600}
-.hero.b2 .chip.c1{animation:pop .6s cubic-bezier(.2,1.4,.4,1) .2s forwards}
-.hero.b2 .chip.c2{animation:pop .6s cubic-bezier(.2,1.4,.4,1) 1.6s forwards}
-.hero.b2 .chip.c3{animation:pop .6s cubic-bezier(.2,1.4,.4,1) 3.0s forwards}
-.hero.b3 .chip.c4{animation:pop .6s cubic-bezier(.2,1.4,.4,1) .2s forwards}
+.chip.cue{animation:pop .6s cubic-bezier(.2,1.4,.4,1) forwards}
 .hero .quip{font-size:34px;font-weight:600;margin-top:30px;opacity:0;line-height:1.25}
 .hero.b3 .quip{animation:up .8s ease forwards}
 .hero .quip em{font-style:normal;color:var(--lagoon)}
@@ -246,7 +242,7 @@ body{font-family:"Rund Display",system-ui,sans-serif;color:var(--mint);-webkit-f
 #lorena.b3 .ph{animation:none;opacity:0}
 @keyframes ring{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.1)}}
 #lorena .insta{position:absolute;left:590px;top:190px;width:300px;height:420px;border-radius:16px;background:var(--dragon);color:var(--black);padding:22px;opacity:0}
-#lorena.b3 .insta{animation:stamp .6s cubic-bezier(.2,1.5,.4,1) .3s forwards}
+#lorena .insta.cue{animation:stamp .6s cubic-bezier(.2,1.5,.4,1) forwards}
 #lorena .insta .play{width:120px;height:120px;border-radius:50%;background:var(--black);margin:70px auto 26px;display:grid;place-items:center}
 #lorena .insta .play i{width:0;height:0;border-left:44px solid var(--dragon);border-top:28px solid transparent;border-bottom:28px solid transparent;margin-left:12px}
 #lorena .insta b{display:block;font-size:56px;font-weight:900;text-align:center;line-height:1}
@@ -277,7 +273,7 @@ body{font-family:"Rund Display",system-ui,sans-serif;color:var(--mint);-webkit-f
 .lantern{animation:swing 2.2s ease-in-out infinite;transform-origin:128px 470px}
 @keyframes swing{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
 #tica .pct{position:absolute;left:1470px;top:300px;background:var(--lemon);color:var(--black);font-size:110px;font-weight:900;padding:6px 30px;border-radius:16px;opacity:0;z-index:3}
-#tica.b3 .pct{animation:stamp .6s cubic-bezier(.2,1.6,.4,1) forwards}
+#tica .pct.cue{animation:stamp .6s cubic-bezier(.2,1.6,.4,1) forwards}
 
 /* Anthonia — crafter */
 #anthonia .armR{animation:hammer .9s cubic-bezier(.5,0,.6,1) infinite}
@@ -419,7 +415,7 @@ body.idle #ui{opacity:0}
       <g fill="none" stroke="#000" stroke-width="3"><circle cx="1130" cy="540" r="44"/><path d="M1130 486 L1130 594 M1076 540 L1184 540"/></g>
       <text x="1130" y="478" text-anchor="middle" font-family="Rund Display,sans-serif" font-size="24" font-weight="900" fill="#000">N</text>
     </svg>
-    <div class="may"><div class="n" data-to="182" data-beat="3" data-delay="700">0</div><div class="c">families emerged from the mist</div></div>
+    <div class="may"><div class="n" data-to="182">0</div><div class="c">families emerged from the mist</div></div>
     <div class="fams"></div>
     <div class="magic">brand magic ✨</div>
   </section>
@@ -427,8 +423,8 @@ body.idle #ui{opacity:0}
   <section class="scene" id="act2" data-land="#000,#025EB9,#1C1C1C,#632AA8,#000">
     <div class="head"><div class="eyebrow">Act II</div><div class="big">The awakening</div></div>
     <div class="stats">
-      <div class="row r1"><div class="n" data-to="237" data-from="87" data-beat="2" data-delay="200">87</div><div class="l">enquiries in July (June: 87)</div></div>
-      <div class="row r2"><div class="n" data-to="33" data-beat="2" data-delay="1700">0</div><div class="l">families signed in one month</div></div>
+      <div class="row r1"><div class="n" data-to="237" data-from="87">87</div><div class="l">enquiries in July (June: 87)</div></div>
+      <div class="row r2"><div class="n" data-to="33">0</div><div class="l">families signed in one month</div></div>
     </div>
     <div class="banner">100% tracked</div>
   </section>
@@ -447,9 +443,9 @@ body.idle #ui{opacity:0}
       <div class="nm">Lorraine</div>
       <div class="ti">The Ultrabrain behind all automations</div>
       <div class="chips">
-        <div class="chip c1"><b data-to="433" data-beat="2" data-delay="200">0</b><span>spells (code changes)</span></div>
-        <div class="chip c2"><b data-to="130" data-beat="2" data-delay="1600">0</b><span>automations raised</span></div>
-        <div class="chip c3"><b data-to="75" data-beat="2" data-delay="3000">0</b><span>running right now</span></div>
+        <div class="chip c1"><b data-to="433">0</b><span>spells (code changes)</span></div>
+        <div class="chip c2"><b data-to="130">0</b><span>automations raised</span></div>
+        <div class="chip c3"><b data-to="75">0</b><span>running right now</span></div>
       </div>
       <div class="quip">Scholars believe she may be <em>at least three people.</em></div>
     </div>
@@ -465,8 +461,8 @@ body.idle #ui{opacity:0}
       <div class="nm">Lorena</div>
       <div class="ti">The Americas Admissions Speedrunner</div>
       <div class="chips">
-        <div class="chip c1"><b data-to="1913" data-beat="2" data-delay="200">0</b><span>calls answered · #1 on the team</span></div>
-        <div class="chip c2"><b data-to="182" data-beat="2" data-delay="1600">0</b><span>recorded sales calls</span></div>
+        <div class="chip c1"><b data-to="1913">0</b><span>calls answered · #1 on the team</span></div>
+        <div class="chip c2"><b data-to="182">0</b><span>recorded sales calls</span></div>
       </div>
       <div class="quip">Admissions by day. <em>Influencer by night.</em></div>
     </div>
@@ -480,7 +476,7 @@ body.idle #ui{opacity:0}
       <div class="nm">Meisie</div>
       <div class="ti">The EMEA Admissions Guru</div>
       <div class="chips">
-        <div class="chip c1"><b data-to="1494" data-beat="2" data-delay="200">0</b><span>calls answered</span></div>
+        <div class="chip c1"><b data-to="1494">0</b><span>calls answered</span></div>
         <div class="chip c2"><b>∞</b><span>time zones (approx.)</span></div>
       </div>
       <div class="quip">Calm. Wise. <em>Always awake on the right continent.</em></div>
@@ -503,8 +499,8 @@ body.idle #ui{opacity:0}
       <div class="nm">Tica</div>
       <div class="ti">The Admissions and <span class="bn">bina</span> Adventurer</div>
       <div class="chips">
-        <div class="chip c1"><b data-to="145" data-beat="2" data-delay="200">0</b><span><span class="bn">bina</span> Adventures</span></div>
-        <div class="chip c2"><b data-to="60" data-beat="2" data-delay="1600">0</b><span>families joined after</span></div>
+        <div class="chip c1"><b data-to="145">0</b><span><span class="bn">bina</span> Adventures</span></div>
+        <div class="chip c2"><b data-to="60">0</b><span>families joined after</span></div>
       </div>
       <div class="quip"><em>41%</em> never turned back.</div>
     </div>
@@ -519,9 +515,9 @@ body.idle #ui{opacity:0}
       <div class="nm">Anthonia</div>
       <div class="ti">The Marketing Crafter</div>
       <div class="chips">
-        <div class="chip c1"><b data-to="85" data-beat="2" data-delay="200">0</b><span>Instagram posts</span></div>
-        <div class="chip c2"><b data-to="36" data-beat="2" data-delay="1600">0</b><span>Reels</span></div>
-        <div class="chip c3"><b data-to="55616" data-beat="2" data-delay="3000">0</b><span>views</span></div>
+        <div class="chip c1"><b data-to="85">0</b><span>Instagram posts</span></div>
+        <div class="chip c2"><b data-to="36">0</b><span>Reels</span></div>
+        <div class="chip c3"><b data-to="55616">0</b><span>views</span></div>
         <div class="chip c4"><b>9</b><span>newsletters → 1,582 families</span></div>
       </div>
     </div>
@@ -541,8 +537,8 @@ body.idle #ui{opacity:0}
       <div class="nm">Colleen</div>
       <div class="ti">The Tuition Warrior</div>
       <div class="chips">
-        <div class="chip c1"><b data-to="831" data-beat="2" data-delay="200">0</b><span>emails sent from tuition@</span></div>
-        <div class="chip c2"><b data-to="238" data-beat="2" data-delay="1600">0</b><span>family requests answered</span></div>
+        <div class="chip c1"><b data-to="831">0</b><span>emails sent from tuition@</span></div>
+        <div class="chip c2"><b data-to="238">0</b><span>family requests answered</span></div>
       </div>
     </div>
   </section>
@@ -617,7 +613,9 @@ body.idle #ui{opacity:0}
 <script>
 (() => {
 /* ================= data ================= */
-const DUR = {"act1-1":2.66,"act1-2":5.16,"act1-3":3.51,"act1-4":2.9,"act2-1":2.39,"act2-2":3.95,"act2-3":4.4,"anthonia-1":2.1,"anthonia-2":4.17,"anthonia-3":4.09,"colleen-1":1.89,"colleen-2":4.23,"colleen-3":1.16,"colleen-4":2.03,"end-1":2.24,"finale-1":2.05,"finale-2":2.89,"finale-3":1.89,"finale-4":2.57,"heroes-1":3.64,"lorena-1":2.39,"lorena-2":3.85,"lorena-3":2.78,"lorraine-1":1.76,"lorraine-2":4.9,"lorraine-3":3.0,"meisie-1":2.5,"meisie-2":4.54,"meisie-3":3.18,"post-1":2.22,"reps-1":2.87,"studio-1":2.03,"tica-1":2.26,"tica-2":2.49,"tica-3":2.21,"title-1":1.84,"world-1":3.04,"world-2":1.66,"world-3":1.92};
+const DUR = {"studio-1":1.96,"world-1":3.67,"world-2":1.94,"world-3":1.97,"title-1":1.96,"act1-1":3.01,"act1-2":5.94,"act1-3":4.33,"act1-4":3.43,"act2-1":2.14,"act2-2":3.24,"act2-3":4.38,"heroes-1":3.77,"lorraine-1":1.32,"lorraine-2":6.37,"lorraine-3":2.86,"lorena-1":2.35,"lorena-2":3.42,"lorena-3":3.03,"meisie-1":2.66,"meisie-2":4.63,"meisie-3":3.57,"tica-1":2.93,"tica-2":2.8,"tica-3":2.96,"anthonia-1":2.19,"anthonia-2":5.37,"anthonia-3":3.94,"colleen-1":1.43,"colleen-2":4.65,"colleen-3":1.21,"colleen-4":0.75,"reps-1":2.88,"finale-1":1.9,"finale-2":2.37,"finale-3":1.53,"finale-4":2.13,"end-1":1.85,"post-1":2.24};
+// word-level cues from the narration: [selector, ms into clip]
+const CUES = {"act1-3":[["#act1 .may .n",2183]],"act1-4":[["#act1 .magic",2374]],"act2-2":[["#act2 .stats .r1",0],["#act2 .stats .r2",1113]],"act2-3":[["#act2 .banner",2418]],"heroes-1":[["#heroes .shields",3435]],"lorraine-2":[["#lorraine .chip.c1",1809],["#lorraine .chip.c2",3600],["#lorraine .chip.c3",5548]],"lorena-2":[["#lorena .chip.c1",44],["#lorena .chip.c2",2044]],"lorena-3":[["#lorena .insta",1183]],"meisie-2":[["#meisie .chip.c1",44],["#meisie .chip.c2",2687]],"tica-2":[["#tica .chip.c1",44],["#tica .chip.c2",2166]],"tica-3":[["#tica .pct",0]],"anthonia-2":[["#anthonia .chip.c1",1218],["#anthonia .chip.c2",2226],["#anthonia .chip.c3",3931]],"anthonia-3":[["#anthonia .chip.c4",435]],"colleen-2":[["#colleen .chip.c1",1461],["#colleen .chip.c2",2992]]};
 const SUBS = {
   studio:["bina growth pictures presents"],
   world:["In a world… where 84% of leads came from nowhere…","one team dared to ask…","“But where did they actually come from?”"],
@@ -716,27 +714,27 @@ function warrior(key, opts = {}){
 const PROPS = {
   lorraine:{
     propR:`<g class="staff"><rect x="264" y="200" width="16" height="472" rx="8" fill="#FF8A3D"/><circle class="orb" cx="272" cy="196" r="62" fill="#55EED4" opacity=".25"/><circle class="orb" cx="272" cy="196" r="40" fill="#55EED4"/><circle cx="260" cy="184" r="10" fill="#D8F6C8"/></g>`,
-    headgear:`<path d="M96 96 Q200 76 304 96 L282 110 Q200 96 118 110Z" fill="#632AA8"/><path d="M128 100 L210 -110 L272 100Z" fill="#632AA8"/><path d="M210 -110 L250 -60 L232 -54Z" fill="#632AA8"/><circle cx="196" cy="20" r="9" fill="#FFE916"/><circle cx="226" cy="-30" r="6" fill="#FFE916"/><circle cx="180" cy="70" r="6" fill="#FFE916"/>`
+    headgear:`<path d="M134 56 L208 -84 L266 56Z" fill="#632AA8"/><path d="M208 -84 L246 -44 L229 -40Z" fill="#632AA8"/><path d="M88 58 Q200 26 312 58 L292 70 Q200 46 108 70Z" fill="#632AA8"/><circle cx="198" cy="-6" r="9" fill="#FFE916"/><circle cx="222" cy="-44" r="6" fill="#FFE916"/><circle cx="176" cy="30" r="6" fill="#FFE916"/>`
   },
   lorena:{
     boots:`<path d="M140 640 L96 610 L126 650 L92 652 L138 664Z" fill="#D8F6C8"/><path d="M200 640 L156 610 L186 650 L152 652 L198 664Z" fill="#D8F6C8"/>`,
     propR:`<rect x="250" y="470" width="44" height="76" rx="10" fill="#000"/><rect x="256" y="478" width="32" height="56" rx="6" fill="#55EED4"/>`,
-    headgear:`<rect x="104" y="96" width="192" height="22" rx="11" fill="#FF7A71"/><path d="M104 108 L40 92 L48 120Z" fill="#FF7A71"/>`
+    headgear:`<path d="M113 90 A100 100 0 0 1 287 90" fill="none" stroke="#FF7A71" stroke-width="18" stroke-linecap="round"/><path d="M114 92 L62 70 L68 108Z" fill="#FF7A71"/>`
   },
   meisie:{
-    headgear:`<ellipse class="halo" cx="200" cy="30" rx="104" ry="20" fill="none" stroke="#FFE916" stroke-width="10"/>`
+    headgear:`<ellipse class="halo" cx="200" cy="12" rx="104" ry="20" fill="none" stroke="#FFE916" stroke-width="10"/>`
   },
   tica:{
     propL:`<g class="lantern"><path d="M128 470 L128 520" stroke="#000" stroke-width="5"/><rect x="100" y="520" width="56" height="74" rx="14" fill="#000"/><rect x="108" y="530" width="40" height="54" rx="10" fill="#FFE916"/><circle cx="128" cy="557" r="60" fill="#FFE916" opacity=".22"/></g>`,
-    headgear:`<ellipse cx="200" cy="70" rx="140" ry="26" fill="#025EB9"/><path d="M128 72 Q134 6 200 4 Q266 6 272 72Z" fill="#025EB9"/><rect x="130" y="52" width="140" height="16" rx="6" fill="#FFE916"/>`
+    headgear:`<path d="M136 42 Q142 -22 200 -26 Q258 -22 264 42Z" fill="#025EB9"/><rect x="138" y="20" width="124" height="14" rx="6" fill="#FFE916"/><ellipse cx="200" cy="40" rx="132" ry="16" fill="#025EB9"/>`
   },
   anthonia:{
     propR:`<rect x="264" y="440" width="16" height="190" rx="8" fill="#FF8A3D"/><rect x="226" y="600" width="92" height="56" rx="12" fill="#1C1C1C"/><rect x="226" y="600" width="92" height="14" rx="6" fill="#D8F6C8" opacity=".35"/>`,
-    headgear:`<rect x="104" y="92" width="192" height="24" rx="12" fill="#FFE916"/><circle cx="160" cy="104" r="18" fill="#55EED4" stroke="#000" stroke-width="5"/><circle cx="240" cy="104" r="18" fill="#55EED4" stroke="#000" stroke-width="5"/>`
+    headgear:`<path d="M113 90 A100 100 0 0 1 287 90" fill="none" stroke="#FFE916" stroke-width="18" stroke-linecap="round"/><circle cx="155" cy="46" r="20" fill="#55EED4" stroke="#000" stroke-width="5"/><circle cx="245" cy="46" r="20" fill="#55EED4" stroke="#000" stroke-width="5"/>`
   },
   colleen:{
     propR:`<g class="sword"><rect x="262" y="476" width="20" height="300" rx="6" fill="#78C0FE"/><path d="M262 776 L272 816 L282 776Z" fill="#78C0FE"/><rect x="268" y="486" width="8" height="280" rx="4" fill="#D8F6C8" opacity=".6"/><rect x="226" y="462" width="92" height="20" rx="8" fill="#FFE916"/><rect x="264" y="428" width="16" height="38" rx="6" fill="#000"/><circle cx="272" cy="424" r="12" fill="#FFE916"/></g>`,
-    headgear:`<path d="M104 120 Q104 30 200 26 Q296 30 296 120 L280 120 Q276 50 200 46 Q124 50 120 120Z" fill="#78C0FE"/><path d="M190 26 Q200 -60 290 -40 Q236 -20 214 30Z" fill="#FF7A71"/>`
+    headgear:`<path d="M190 0 Q200 -80 290 -62 Q236 -40 214 2Z" fill="#FF7A71"/><path d="M106 70 Q108 0 200 -4 Q292 0 294 70 Q200 40 106 70Z" fill="#78C0FE"/>`
   }
 };
 const ANVIL = `<g transform="translate(360 540)"><path d="M0 40 L160 40 L150 70 L110 76 L120 150 L40 150 L50 76 L10 70Z" fill="#000"/><rect x="0" y="22" width="170" height="26" rx="8" fill="#1C1C1C"/></g>`;
@@ -907,15 +905,16 @@ function playClip(name, g){
   });
 }
 
-function countUps(scene, beat){
-  scene.querySelectorAll(`[data-beat="${beat}"]`).forEach(el => {
-    const to = +el.dataset.to, from = +(el.dataset.from || 0), delay = +(el.dataset.delay || 0) / SPEED, dur = 1400 / SPEED;
-    setTimeout(() => { const t0 = performance.now(); (function f(t){ const p = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-p,3); el.textContent = Math.round(from + (to-from)*e).toLocaleString('en-US'); if (p<1) { snd('tick'); requestAnimationFrame(f); } })(t0); }, delay);
-  });
+function countEl(el){
+  const to = +el.dataset.to, from = +(el.dataset.from || 0), dur = 1400 / SPEED, t0 = performance.now();
+  (function f(t){ const p = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-p,3); el.textContent = Math.round(from + (to-from)*e).toLocaleString('en-US'); if (p<1) { snd('tick'); requestAnimationFrame(f); } })(t0);
 }
+// a cue lands an element exactly on the narrator's word (see CUES)
+function cue(el){ el.classList.add('cue'); [el, ...el.querySelectorAll('[data-to]')].forEach(x => { if (x.dataset.to) countEl(x); }); }
 function resetScene(s){
   s.classList.remove('on','b1','b2','b3','b4','done');
   s.querySelectorAll('[data-to]').forEach(el => el.textContent = (+(el.dataset.from || 0)).toLocaleString('en-US'));
+  s.querySelectorAll('.cue').forEach(el => el.classList.remove('cue'));
 }
 function retrigger(el, cls){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
 
@@ -929,7 +928,8 @@ async function playScene(i, g){
   for (let b = 1; b <= subs.length; b++) {
     if (plan.hush && plan.hush[b]) hush(true);
     if (plan.gap && plan.gap[b]) { sub.classList.remove('show'); if (!(await wait(plan.gap[b], g))) return; }
-    s.classList.add('b' + b); countUps(s, b);
+    s.classList.add('b' + b);
+    (CUES[`${id}-${b}`] || []).forEach(([sel, ms]) => later(ms * SPEED, g, () => { const el = $(sel); if (el) cue(el); }));
     if (plan.hush && plan.hush[b-1]) later(200, g, () => hush(false));
     if (plan.fx && plan.fx[b]) later(plan.fx[b][1], g, () => sfx(plan.fx[b][0]));
     if (plan.shake && plan.shake[b] != null) later(plan.shake[b], g, () => retrigger(shaker, 'shake'));
@@ -995,7 +995,7 @@ if (q.get('scene') && document.getElementById(q.get('scene'))) {
   start.classList.add('gone'); muted = true;
   const s = document.getElementById(q.get('scene')), n = +(q.get('beat') || 1);
   idx = ORDER.indexOf(s.id); s.classList.add('on');
-  for (let b = 1; b <= n; b++) { s.classList.add('b' + b); countUps(s, b); }
+  for (let b = 1; b <= n; b++) { s.classList.add('b' + b); (CUES[`${s.id}-${b}`] || []).forEach(([sel]) => { const el = $(sel); if (el) cue(el); }); }
   sub.textContent = SUBS[s.id][n-1] || ''; sub.classList.add('show');
   if (s.id === 'post') s.classList.add('done');
 }
