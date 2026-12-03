@@ -28,8 +28,8 @@ body{font-family:"Rund Display",system-ui,sans-serif;color:var(--mint);-webkit-f
 @keyframes shake{10%,90%{transform:translate(-6px,3px)}20%,80%{transform:translate(10px,-6px)}30%,50%,70%{transform:translate(-14px,8px)}40%,60%{transform:translate(14px,-8px)}}
 
 /* ---------- scenes ---------- */
-.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 0s linear 1s}
-.scene.on{opacity:1;visibility:visible;transition:opacity 1s ease}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
+.scene.on{opacity:1;visibility:visible;transition:opacity .6s ease}
 .scene:not(.on) *{animation-play-state:paused !important}
 .land{position:absolute;inset:0;width:100%;height:100%}
 .mt{animation:pan 40s linear infinite alternate}
@@ -287,7 +287,7 @@ body{font-family:"Rund Display",system-ui,sans-serif;color:var(--mint);-webkit-f
 @keyframes craft{0%{opacity:0;transform:translate(0,0) scale(.3) rotate(0)}15%{opacity:1}70%{opacity:1;transform:translate(var(--x),var(--y)) scale(1) rotate(var(--r))}100%{opacity:0;transform:translate(var(--x),calc(var(--y) - 60px)) scale(1) rotate(var(--r))}}
 #anthonia .mails{position:absolute;left:740px;top:720px;z-index:5}
 #anthonia .mail{position:absolute;font-size:64px;opacity:0}
-#anthonia.b3 .mail{animation:mail 2.2s ease-in infinite}
+#anthonia .mails.cue .mail{animation:mail 2.2s ease-in infinite}
 @keyframes mail{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(1200px,var(--y)) rotate(20deg)}}
 
 /* Colleen — tuition warrior */
@@ -324,7 +324,7 @@ body{font-family:"Rund Display",system-ui,sans-serif;color:var(--mint);-webkit-f
 #reps .t span{color:var(--lemon)}
 #reps.b1 .t{animation:up 1.2s ease forwards}
 #reps .riders{position:absolute;left:0;bottom:240px;opacity:0}
-#reps.b1 .riders{animation:ride 9s linear forwards}
+#reps.b1 .riders{animation:ride 5s linear forwards}
 @keyframes ride{0%{opacity:0;transform:translateX(-900px)}10%{opacity:1}100%{opacity:1;transform:translateX(1500px)}}
 #reps .riders svg{animation:bobs .45s ease-in-out infinite}
 
@@ -362,11 +362,105 @@ body{font-family:"Rund Display",system-ui,sans-serif;color:var(--mint);-webkit-f
 #post .t{position:absolute;left:0;right:0;top:380px;text-align:center;font-size:110px;opacity:0}
 #post .t span{color:var(--lemon)}
 #post .t span.bn{color:inherit}
-#post.b1 .t{animation:up 1.4s ease 3.2s forwards}
+#post.b1 .t{animation:up 1.2s ease .6s forwards}
 #post .replay{position:absolute;left:50%;top:680px;transform:translateX(-50%);background:var(--lemon);color:var(--black);border:0;font:inherit;font-size:30px;font-weight:700;
   padding:16px 34px;border-radius:16px;cursor:pointer;opacity:0;pointer-events:none}
 #post.done .replay{opacity:1;pointer-events:auto;transition:opacity .8s}
 #post .replay:hover{background:var(--dragon)}
+
+
+/* ---------- the great rush ---------- */
+#rush .head{position:absolute;left:120px;top:130px;opacity:0}
+#rush .head .big{font-size:120px;margin-top:8px}
+#rush.b1 .head{animation:up 1s ease forwards}
+#rush .cal{position:absolute;left:150px;top:420px;width:260px;border-radius:16px;background:var(--mint);color:var(--black);text-align:center;opacity:0;overflow:hidden}
+#rush .cal .m{background:var(--poppy);color:var(--mint);font-size:56px;font-weight:900;padding:12px 0}
+#rush .cal .d{font-size:150px;font-weight:900;line-height:1.25}
+#rush.b1 .cal{animation:pop .6s cubic-bezier(.2,1.4,.4,1) .3s forwards}
+#rush.b2 .cal .d{animation:rattle .16s linear infinite}
+@keyframes rattle{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+#rush .phones{position:absolute;left:300px;top:520px}
+#rush .ph{position:absolute;font-size:54px;opacity:0}
+#rush.b2 .ph{animation:ring 1.3s ease-out infinite}
+#rush .big431{position:absolute;right:140px;top:150px;text-align:right;opacity:0}
+#rush .big431 b{display:block;font-size:300px;font-weight:900;line-height:1;color:var(--lemon);text-shadow:0 0 60px rgba(255,233,22,.35)}
+#rush .big431 span{font-size:44px;font-weight:700}
+#rush .big431.cue{animation:slam .55s cubic-bezier(.2,1.4,.4,1) forwards}
+#rush .hours{position:absolute;left:520px;top:540px;background:var(--black);border-radius:16px;padding:24px 34px;opacity:0}
+#rush .hours b{display:block;font-size:110px;font-weight:900;line-height:1;color:var(--lagoon)}
+#rush .hours span{font-size:30px;font-weight:600}
+#rush .hours.cue{animation:pop .6s cubic-bezier(.2,1.4,.4,1) forwards}
+#rush .reels{position:absolute;right:140px;top:650px;text-align:right}
+#rush .reels .row{display:flex;gap:8px;justify-content:flex-end}
+#rush .reels i{font-style:normal;font-size:64px;opacity:0}
+#rush .reels.cue i{animation:pop .4s cubic-bezier(.2,1.4,.4,1) forwards}
+#rush .reels span{display:inline-block;font-size:44px;font-weight:900;background:var(--lemon);color:var(--black);padding:8px 22px;border-radius:12px;margin-top:14px;opacity:0}
+#rush .reels.cue span{animation:stamp .5s cubic-bezier(.2,1.6,.4,1) 1s forwards}
+
+/* ---------- the internet finds us ---------- */
+#internet .kraken{position:absolute;left:260px;top:140px;width:1400px;height:300px;opacity:0}
+#internet.b1 .kraken{animation:rise 1.4s cubic-bezier(.2,1,.3,1) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(520px)}to{opacity:1;transform:none}}
+#internet .tent{position:absolute;left:0;top:60px;width:1400px;height:400px;overflow:visible}
+#internet .tent path{animation:wig 2.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes wig{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+#internet .bar{position:absolute;left:150px;top:40px;width:1100px;height:130px;border-radius:65px;background:var(--mint);color:var(--black);display:flex;align-items:center;padding:0 50px;font-size:60px;font-weight:700;box-shadow:0 0 80px rgba(85,238,212,.4)}
+#internet .caret{display:inline-block;width:5px;height:64px;background:var(--black);margin-left:10px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#internet .watcher{position:absolute;left:160px;bottom:84px;width:260px;height:360px;opacity:0}
+#internet.b1 .watcher{animation:up 1s ease .6s forwards}
+#internet .eyes2{animation:blink 3s steps(1) infinite}
+#internet .pin{position:absolute;left:120px;top:560px;background:var(--watermelon);color:var(--black);font-size:34px;font-weight:900;padding:10px 22px;border-radius:12px;opacity:0;z-index:2}
+#internet .pin.cue{animation:stamp .5s cubic-bezier(.2,1.6,.4,1) forwards}
+#internet .eyes{position:absolute;left:560px;top:560px;opacity:0}
+#internet .eyes.cue{opacity:1}
+#internet .eyes .row{display:flex;gap:14px}
+#internet .eyes i{font-style:normal;font-size:76px;opacity:0}
+#internet .eyes.cue i{animation:pop .4s cubic-bezier(.2,1.4,.4,1) forwards}
+#internet .eyes span{display:block;font-size:40px;font-weight:900;color:var(--lemon);margin-top:10px}
+#internet .form{position:absolute;right:160px;top:540px;width:520px;background:var(--mint);color:var(--black);border-radius:16px;padding:30px;opacity:0;z-index:2}
+#internet .form .ft{font-size:36px;font-weight:900}
+#internet .form i{display:block;height:24px;border-radius:8px;background:var(--black);opacity:.15;margin-top:16px}
+#internet .form i.s{width:60%}
+#internet .form .btn{display:inline-block;margin-top:22px;background:var(--lemon);font-size:34px;font-weight:900;padding:12px 26px;border-radius:12px;animation:pulse 1.2s ease-in-out infinite}
+#internet .form.cue{animation:pop .6s cubic-bezier(.2,1.4,.4,1) forwards}
+#internet .there{position:absolute;right:200px;top:460px;font-size:46px;font-weight:900;color:var(--lemon);opacity:0;z-index:3}
+#internet.b3 .there{animation:stamp .5s cubic-bezier(.2,1.6,.4,1) .9s forwards}
+
+/* ---------- blooper reel ---------- */
+#blooper .sky{position:absolute;left:0;top:0;width:1920px;height:620px;overflow:hidden}
+#blooper .sunwrap{position:absolute;left:960px;top:820px;width:0;height:0}
+#blooper .sun{position:absolute;left:-70px;top:-690px;width:140px;height:140px;border-radius:50%;background:var(--lemon);box-shadow:0 0 80px var(--lemon)}
+#blooper.b1 .sunwrap{animation:rot 3s linear infinite}
+#blooper .night{position:absolute;inset:0;background:var(--black);opacity:0;pointer-events:none}
+#blooper.b1 .night{animation:night 3s linear infinite}
+@keyframes night{0%,100%{opacity:0}25%,75%{opacity:.35}50%{opacity:.8}}
+#blooper .head{position:absolute;left:120px;top:120px;opacity:0}
+#blooper.b1 .head{animation:up .8s ease forwards}
+#blooper .rec{position:absolute;left:50%;top:200px;width:900px;margin-left:-450px;background:var(--black);border-radius:16px;padding:26px 40px;text-align:center;opacity:0}
+#blooper.b1 .rec{animation:pop .6s cubic-bezier(.2,1.4,.4,1) forwards}
+#blooper .rec .lbl{font-size:32px;font-weight:900;color:var(--poppy);letter-spacing:.1em}
+#blooper .rec .lbl i{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--poppy);vertical-align:middle;animation:blink 1s steps(1) infinite}
+#blooper .rec .clock{font-size:150px;font-weight:900;line-height:1.05;color:var(--mint);font-variant-numeric:tabular-nums}
+#blooper .fam{position:absolute;left:300px;bottom:84px;opacity:0}
+#blooper.b1 .fam{animation:fadein .6s ease forwards}
+#blooper.b2 .fam{animation:exitR 2.2s ease-in forwards}
+@keyframes exitR{from{opacity:1;transform:none}to{opacity:0;transform:translateX(1100px)}}
+#blooper .left{position:absolute;left:300px;top:690px;background:var(--watermelon);color:var(--black);font-size:36px;font-weight:900;padding:10px 22px;border-radius:12px;opacity:0}
+#blooper .left.cue{animation:stamp .5s cubic-bezier(.2,1.6,.4,1) forwards}
+#blooper .stayed{position:absolute;left:0;right:0;top:520px;text-align:center;font-size:110px;font-weight:900;color:var(--lemon);opacity:0;text-shadow:0 0 40px rgba(0,0,0,.6)}
+#blooper .stayed.cue{animation:slam .55s cubic-bezier(.2,1.4,.4,1) forwards}
+#blooper .rooster{position:absolute;right:220px;bottom:120px;font-size:190px;opacity:0;transform-origin:bottom center}
+#blooper .rooster.cue{animation:pop .5s cubic-bezier(.2,1.4,.4,1) forwards,crow .5s ease-in-out .5s 3 alternate}
+@keyframes crow{to{transform:rotate(-12deg) scale(1.08)}}
+
+/* ---------- anthonia: baby photos ---------- */
+#anthonia .polaroid{position:absolute;left:620px;top:460px;width:300px;background:var(--mint);color:var(--black);padding:16px 16px 18px;border-radius:8px;opacity:0;z-index:4}
+#anthonia .polaroid .ph{height:200px;background:var(--sky);border-radius:4px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+#anthonia .polaroid svg{width:240px;height:190px}
+#anthonia .polaroid b{display:block;font-size:24px;font-weight:900;margin-top:10px}
+#anthonia .polaroid span{font-size:20px;font-weight:700}
+#anthonia .polaroid.cue{animation:stamp .6s cubic-bezier(.2,1.6,.4,1) forwards}
 
 /* controls */
 #ui{position:fixed;right:18px;bottom:14px;display:flex;gap:8px;z-index:100;transition:opacity .4s}
@@ -429,6 +523,15 @@ body.idle #ui{opacity:0}
     <div class="banner">100% tracked</div>
   </section>
 
+  <section class="scene" id="rush" data-land="#FF8A3D,#632AA8,#1C1C1C,#000,#000">
+    <div class="head"><div class="eyebrow">September</div><div class="big">The great rush</div></div>
+    <div class="cal"><div class="m">SEP</div><div class="d">30</div></div>
+    <div class="phones"></div>
+    <div class="big431"><b data-to="431">0</b><span>families in one month</span></div>
+    <div class="hours"><b data-to="101">0</b><span>hours on the phone</span></div>
+    <div class="reels"><div class="row"></div><span>extended edition × 9</span></div>
+  </section>
+
   <section class="scene" id="heroes" data-land="#025EB9,#000,#1C1C1C,#632AA8,#000">
     <div class="t">Every age needs its <span>heroes</span></div>
     <div class="shields"></div>
@@ -443,9 +546,9 @@ body.idle #ui{opacity:0}
       <div class="nm">Lorraine</div>
       <div class="ti">The Ultrabrain behind all automations</div>
       <div class="chips">
-        <div class="chip c1"><b data-to="433">0</b><span>spells (code changes)</span></div>
-        <div class="chip c2"><b data-to="130">0</b><span>automations raised</span></div>
-        <div class="chip c3"><b data-to="75">0</b><span>running right now</span></div>
+        <div class="chip c1"><b data-to="130">0</b><span>automations raised</span></div>
+        <div class="chip c2"><b data-to="75">0</b><span>running right now</span></div>
+        <div class="chip c3"><b data-to="433">0</b><span>spells (code changes)</span></div>
       </div>
       <div class="quip">Scholars believe she may be <em>at least three people.</em></div>
     </div>
@@ -500,7 +603,7 @@ body.idle #ui{opacity:0}
       <div class="ti">The Admissions and <span class="bn">bina</span> Adventurer</div>
       <div class="chips">
         <div class="chip c1"><b data-to="145">0</b><span><span class="bn">bina</span> Adventures</span></div>
-        <div class="chip c2"><b data-to="60">0</b><span>families joined after</span></div>
+        <div class="chip c2"><b data-to="89">0</b><span>min · longest sales call</span></div>
       </div>
       <div class="quip"><em>41%</em> never turned back.</div>
     </div>
@@ -515,12 +618,11 @@ body.idle #ui{opacity:0}
       <div class="nm">Anthonia</div>
       <div class="ti">The Marketing Crafter</div>
       <div class="chips">
-        <div class="chip c1"><b data-to="85">0</b><span>Instagram posts</span></div>
-        <div class="chip c2"><b data-to="36">0</b><span>Reels</span></div>
-        <div class="chip c3"><b data-to="55616">0</b><span>views</span></div>
-        <div class="chip c4"><b>9</b><span>newsletters → 1,582 families</span></div>
+        <div class="chip c1"><b data-to="55616">0</b><span>Instagram views</span></div>
+        <div class="chip c2"><b data-to="9">0</b><span>newsletters → 1,582 families</span></div>
       </div>
     </div>
+    <div class="polaroid"><div class="ph"><svg viewBox="0 0 200 160" aria-hidden="true"><g fill="#025EB9"><circle cx="70" cy="70" r="30"/><rect x="40" y="100" width="60" height="70" rx="28"/><circle cx="140" cy="84" r="24"/><rect x="116" y="108" width="48" height="60" rx="22"/></g></svg></div><b>Baby photos of the team</b><span>❤️ 87 · most-liked post</span></div>
     <div class="mails"></div>
   </section>
 
@@ -546,6 +648,35 @@ body.idle #ui{opacity:0}
   <section class="scene" id="reps" data-land="#1C1C1C,#000,#1C1C1C,#632AA8,#000">
     <div class="t">And to the other reps<br>who <span>rode beside them</span>…</div>
     <div class="riders"></div>
+  </section>
+
+  <section class="scene" id="internet" data-land="#025EB9,#000,#1C1C1C,#632AA8,#000">
+    <div class="kraken">
+      <svg class="tent" viewBox="0 0 1400 400" aria-hidden="true">
+        <path d="M260 400 C200 300 60 260 90 140 C110 60 200 70 190 130" stroke="#632AA8" stroke-width="46" fill="none" stroke-linecap="round"/>
+        <path d="M260 400 C200 300 60 260 90 140 C110 60 200 70 190 130" stroke="#55EED4" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="1 34" opacity=".8"/>
+        <path d="M1140 400 C1200 300 1340 260 1310 140 C1290 60 1200 70 1210 130" stroke="#632AA8" stroke-width="46" fill="none" stroke-linecap="round"/>
+        <path d="M1140 400 C1200 300 1340 260 1310 140 C1290 60 1200 70 1210 130" stroke="#55EED4" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="1 34" opacity=".8"/>
+        <path d="M720 400 C700 330 780 300 740 220" stroke="#632AA8" stroke-width="34" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="bar"><span>🔍 <span class="bn">bina</span> school</span><i class="caret"></i></div>
+    </div>
+    <div class="watcher"><svg viewBox="0 0 260 360" aria-hidden="true"><path d="M30 360 C30 250 70 200 130 200 C190 200 230 250 230 360Z" fill="#000"/><path d="M130 20 C70 20 40 70 40 130 L40 170 C40 190 60 200 70 200 L190 200 C200 200 220 190 220 170 L220 130 C220 70 190 20 130 20Z" fill="#000"/><ellipse cx="130" cy="140" rx="60" ry="52" fill="#1C1C1C"/><g class="eyes2"><circle cx="108" cy="140" r="8" fill="#FFE916"/><circle cx="152" cy="140" r="8" fill="#FFE916"/></g></svg></div>
+    <div class="pin">📍 Somerville, MA</div>
+    <div class="eyes"><div class="row"></div><span>5 visits · 3 weeks</span></div>
+    <div class="there">It’s right there.</div>
+    <div class="form"><div class="ft">Enquiry form</div><i></i><i></i><i class="s"></i><div class="btn">Enquire →</div></div>
+  </section>
+
+  <section class="scene" id="blooper" data-land="#78C0FE,#025EB9,#1C1C1C,#632AA8,#000">
+    <div class="sky"><div class="sunwrap"><i class="sun"></i></div></div>
+    <div class="night"></div>
+    <div class="head"><div class="eyebrow">🎬 Blooper reel</div></div>
+    <div class="rec"><div class="lbl"><i></i> REC · Fathom</div><div class="clock" data-to="66600" data-fmt="hms" data-dur="2600">00:00:00</div></div>
+    <div class="fam"></div>
+    <div class="left">left after 4 min 🚪</div>
+    <div class="stayed">Fathom stayed.</div>
+    <div class="rooster">🐓</div>
   </section>
 
   <section class="scene" id="finale" data-land="#000,#632AA8,#1C1C1C,#025EB9,#000">
@@ -613,47 +744,9 @@ body.idle #ui{opacity:0}
 <script>
 (() => {
 /* ================= data ================= */
-const DUR = {"studio-1":1.96,"world-1":3.67,"world-2":1.94,"world-3":1.97,"title-1":1.96,"act1-1":3.01,"act1-2":5.94,"act1-3":4.33,"act1-4":3.43,"act2-1":2.14,"act2-2":3.24,"act2-3":4.38,"heroes-1":3.77,"lorraine-1":1.32,"lorraine-2":6.37,"lorraine-3":2.86,"lorena-1":2.35,"lorena-2":3.42,"lorena-3":3.03,"meisie-1":2.66,"meisie-2":4.63,"meisie-3":3.57,"tica-1":2.93,"tica-2":2.8,"tica-3":2.96,"anthonia-1":2.19,"anthonia-2":5.37,"anthonia-3":3.94,"colleen-1":1.43,"colleen-2":4.65,"colleen-3":1.21,"colleen-4":0.75,"reps-1":2.88,"finale-1":1.9,"finale-2":2.37,"finale-3":1.53,"finale-4":2.13,"end-1":1.85,"post-1":2.24};
-// word-level cues from the narration: [selector, ms into clip]
-const CUES = {"act1-3":[["#act1 .may .n",2183]],"act1-4":[["#act1 .magic",2374]],"act2-2":[["#act2 .stats .r1",0],["#act2 .stats .r2",1113]],"act2-3":[["#act2 .banner",2418]],"heroes-1":[["#heroes .shields",3435]],"lorraine-2":[["#lorraine .chip.c1",1809],["#lorraine .chip.c2",3600],["#lorraine .chip.c3",5548]],"lorena-2":[["#lorena .chip.c1",44],["#lorena .chip.c2",2044]],"lorena-3":[["#lorena .insta",1183]],"meisie-2":[["#meisie .chip.c1",44],["#meisie .chip.c2",2687]],"tica-2":[["#tica .chip.c1",44],["#tica .chip.c2",2166]],"tica-3":[["#tica .pct",0]],"anthonia-2":[["#anthonia .chip.c1",1218],["#anthonia .chip.c2",2226],["#anthonia .chip.c3",3931]],"anthonia-3":[["#anthonia .chip.c4",435]],"colleen-2":[["#colleen .chip.c1",1461],["#colleen .chip.c2",2992]]};
-const SUBS = {
-  studio:["bina growth pictures presents"],
-  world:["In a world… where 84% of leads came from nowhere…","one team dared to ask…","“But where did they actually come from?”"],
-  title:["bina: the year we stopped guessing"],
-  act1:["Spring, 2026. The dark ages.","Only 16% of the land was charted. The rest? Legend says the leads fell from the sky.","Then, in May… 182 families emerged from the mist.","No one knows why. Scholars call it… brand magic."],
-  act2:["July. The beacons were lit.","Enquiries nearly tripled. 33 families signed in a single month.","By September, every lead had a name. 100% tracked."],
-  heroes:["But no legend is won alone. Every age needs its heroes."],
-  lorraine:["Lorraine. The Ultrabrain.","Keeper of the machines. With 433 spells she raised 130 automations that never sleep.","Scholars believe she may be at least three people."],
-  lorena:["Lorena. The Americas Admissions Speedrunner.","1,913 calls answered. More than anyone in the realm.","And by night… the most-watched star on our Instagram."],
-  meisie:["Meisie. The EMEA Admissions Guru.","1,494 calls, across more time zones than most mortals can pronounce.","Calm. Wise. Always awake on the right continent."],
-  tica:["Tica. The Admissions and bina Adventurer.","145 families followed her into the bina Adventure.","41% never turned back."],
-  anthonia:["Anthonia. The Marketing Crafter.","From her forge came 85 posts, 36 reels and 55,616 views.","And 9 newsletters, sent across the land to 1,582 families."],
-  colleen:["Colleen. The Tuition Warrior.","Guardian of the tuition gates. 831 emails. 238 requests answered.","And refund requests?","They fear her name."],
-  reps:["And to the other reps who rode beside them… the realm thanks you."],
-  finale:["$2.46M collected.","1,887 families enquired.","119 signed.","And zero leads fell from the sky."],
-  end:["2026. The year we stopped guessing."],
-  post:["The sequel is already in production."]
-};
-// pre/tail = ms before first / after last beat · fx/shake/flash = per beat [name or delay ms] · gap = silent pause before a beat
-const PLAN = {
-  studio:{pre:600,tail:600,mus:'main'},
-  world:{pre:600,tail:300,mus:'main'},
-  title:{pre:200,tail:1400,mus:'main',shake:{1:300}},
-  act1:{pre:400,tail:1000,mus:'main'},
-  act2:{pre:300,tail:1200,mus:'main',fx:{1:['fire',0]}},
-  heroes:{pre:300,tail:900,mus:'main'},
-  lorraine:{pre:300,tail:800,mus:'main',fx:{2:['magic',0]}},
-  lorena:{pre:300,tail:800,mus:'main'},
-  meisie:{pre:300,tail:800,mus:'main',fx:{2:['magic',0]}},
-  tica:{pre:300,tail:800,mus:'main'},
-  anthonia:{pre:300,tail:800,mus:'main'},
-  colleen:{pre:300,tail:1800,mus:'main',fx:{4:['chop',190]},shake:{4:190},flash:{4:190},gap:{3:900,4:500},hush:{3:1}},
-  reps:{pre:400,tail:1600,mus:'main'},
-  finale:{pre:300,tail:1000,mus:'finale'},
-  end:{pre:400,tail:3600,mus:'finale'},
-  post:{pre:1000,tail:3000,mus:'fade'}
-};
-const ORDER = Object.keys(PLAN);
+// timeline generated from word timestamps of the narration (seconds into soundtrack.mp3)
+const TL = {"scenes":[{"id":"studio","t":0},{"id":"world","t":2.432},{"id":"title","t":9.668},{"id":"act1","t":12.195},{"id":"act2","t":20.395},{"id":"rush","t":28.268},{"id":"heroes","t":38.777},{"id":"lorraine","t":40.959},{"id":"lorena","t":47.759},{"id":"meisie","t":55.977},{"id":"tica","t":62.414},{"id":"anthonia","t":70.741},{"id":"colleen","t":79.323},{"id":"reps","t":86.05},{"id":"internet","t":89.795},{"id":"blooper","t":95.505},{"id":"finale","t":103.395},{"id":"end","t":110.232},{"id":"post","t":115.605}],"events":[{"t":0.2,"k":"beat","s":"studio","c":"b1","sub":"bina growth pictures presents"},{"t":2.782,"k":"beat","s":"world","c":"b1","sub":"In a world where 84% of leads came from nowhere…"},{"t":6.873,"k":"beat","s":"world","c":"b2","sub":"one team asked…"},{"t":8.036,"k":"beat","s":"world","c":"b3","sub":"“Where did they actually come from?”"},{"t":10.018,"k":"beat","s":"title","c":"b1","sub":"bina. The year we stopped guessing."},{"t":10.318,"k":"fx","fx":"shake"},{"t":12.545,"k":"beat","s":"act1","c":"b1 b2","sub":"Only 16% of the land was charted."},{"t":15.309,"k":"beat","s":"act1","c":"b3","sub":"Then, in May, 182 families emerged from the mist."},{"t":16.241,"k":"cue","sel":"#act1 .may .n"},{"t":18.655,"k":"beat","s":"act1","c":"b4","sub":"Scholars call it… brand magic."},{"t":19.368,"k":"cue","sel":"#act1 .magic"},{"t":20.745,"k":"beat","s":"act2","c":"b1","sub":"July. The beacons were lit."},{"t":20.745,"k":"fx","fx":"fire"},{"t":22.982,"k":"beat","s":"act2","c":"b2","sub":"Enquiries nearly tripled. 33 signed in one month."},{"t":22.982,"k":"cue","sel":"#act2 .stats .r1"},{"t":24.041,"k":"cue","sel":"#act2 .stats .r2"},{"t":25.473,"k":"beat","s":"act2","c":"b3","sub":"By September, every lead had a name."},{"t":27.986,"k":"cue","sel":"#act2 .banner"},{"t":28.618,"k":"beat","s":"rush","c":"b1","sub":"And then… the great rush."},{"t":30.964,"k":"beat","s":"rush","c":"b2","sub":"431 families in one month."},{"t":30.964,"k":"cue","sel":"#rush .big431"},{"t":33.309,"k":"beat","s":"rush","c":"b3","sub":"101 hours on the phone."},{"t":33.309,"k":"cue","sel":"#rush .hours"},{"t":35.309,"k":"beat","s":"rush","c":"b4","sub":"That’s Lord of the Rings, extended edition… nine times."},{"t":37.714,"k":"cue","sel":"#rush .reels"},{"t":39.127,"k":"beat","s":"heroes","c":"b1","sub":"But no legend is won alone."},{"t":40.241,"k":"cue","sel":"#heroes .shields"},{"t":41.309,"k":"beat","s":"lorraine","c":"b1","sub":"Lorraine. The Ultrabrain."},{"t":43.782,"k":"beat","s":"lorraine","c":"b2","sub":"130 automations that never sleep."},{"t":43.782,"k":"cue","sel":"#lorraine .chip.c1"},{"t":43.782,"k":"fx","fx":"magic"},{"t":45.205,"k":"cue","sel":"#lorraine .chip.c2"},{"t":45.368,"k":"cue","sel":"#lorraine .chip.c3"},{"t":46.2,"k":"beat","s":"lorraine","c":"b3","sub":"She may be at least three people."},{"t":48.109,"k":"beat","s":"lorena","c":"b1","sub":"Lorena. The Americas Speedrunner."},{"t":48.109,"k":"fx","fx":"whoosh"},{"t":50.164,"k":"beat","s":"lorena","c":"b2","sub":"1,913 calls."},{"t":50.877,"k":"cue","sel":"#lorena .chip.c1"},{"t":52.75,"k":"cue","sel":"#lorena .chip.c2"},{"t":53.764,"k":"beat","s":"lorena","c":"b3","sub":"And by night… our Instagram star."},{"t":55.077,"k":"cue","sel":"#lorena .insta"},{"t":56.327,"k":"beat","s":"meisie","c":"b1","sub":"Meisie. The EMEA Guru."},{"t":58.855,"k":"beat","s":"meisie","c":"b2","sub":"1,494 calls."},{"t":58.855,"k":"fx","fx":"magic"},{"t":59.532,"k":"cue","sel":"#meisie .chip.c1"},{"t":61.164,"k":"beat","s":"meisie","c":"b3","sub":"Always awake on the right continent."},{"t":61.968,"k":"cue","sel":"#meisie .chip.c2"},{"t":62.764,"k":"beat","s":"tica","c":"b1","sub":"Tica. The bina Adventurer."},{"t":65.345,"k":"beat","s":"tica","c":"b2","sub":"145 Adventures."},{"t":65.345,"k":"cue","sel":"#tica .chip.c1"},{"t":67.127,"k":"beat","s":"tica","c":"b3","sub":"Longest sales call: 89 minutes."},{"t":68.223,"k":"cue","sel":"#tica .chip.c2"},{"t":69.6,"k":"beat","s":"tica","c":"b4","sub":"Nobody leaves early."},{"t":69.6,"k":"cue","sel":"#tica .pct"},{"t":71.091,"k":"beat","s":"anthonia","c":"b1","sub":"Anthonia. The Marketing Crafter."},{"t":73.382,"k":"beat","s":"anthonia","c":"b2","sub":"55,000 views, 9 newsletters…"},{"t":73.382,"k":"cue","sel":"#anthonia .chip.c1"},{"t":74.914,"k":"cue","sel":"#anthonia .chip.c2"},{"t":75.241,"k":"cue","sel":"#anthonia .mails"},{"t":75.764,"k":"beat","s":"anthonia","c":"b3","sub":"…and her biggest hit? Baby photos of the team."},{"t":78.023,"k":"cue","sel":"#anthonia .polaroid"},{"t":79.673,"k":"beat","s":"colleen","c":"b1","sub":"Colleen. The Tuition Warrior."},{"t":81.764,"k":"beat","s":"colleen","c":"b2","sub":"831 emails."},{"t":81.764,"k":"cue","sel":"#colleen .chip.c1"},{"t":82.259,"k":"cue","sel":"#colleen .chip.c2"},{"t":83.436,"k":"beat","s":"colleen","c":"b3","sub":"And refund requests?"},{"t":84.982,"k":"beat","s":"colleen","c":"b4","sub":"They fear her name."},{"t":85.172,"k":"fx","fx":"chop"},{"t":85.172,"k":"fx","fx":"shake"},{"t":85.172,"k":"fx","fx":"flash"},{"t":86.4,"k":"beat","s":"reps","c":"b1","sub":"And to the other reps who rode beside them… the realm thanks you."},{"t":90.145,"k":"beat","s":"internet","c":"b1","sub":"Online, a stranger from Somerville, Massachusetts…"},{"t":91.35,"k":"cue","sel":"#internet .pin"},{"t":92.473,"k":"beat","s":"internet","c":"b2","sub":"…visited five times in three weeks."},{"t":92.473,"k":"cue","sel":"#internet .eyes"},{"t":94.2,"k":"beat","s":"internet","c":"b3","sub":"The enquiry form is right there."},{"t":94.532,"k":"cue","sel":"#internet .form"},{"t":95.855,"k":"beat","s":"blooper","c":"b1","sub":"Our longest recording this year: 18 and a half hours."},{"t":97.332,"k":"cue","sel":"#blooper .rec .clock"},{"t":98.764,"k":"beat","s":"blooper","c":"b2","sub":"The family left after four minutes."},{"t":99.786,"k":"cue","sel":"#blooper .left"},{"t":100.945,"k":"beat","s":"blooper","c":"b3","sub":"Fathom stayed."},{"t":100.95,"k":"cue","sel":"#blooper .stayed"},{"t":101.509,"k":"beat","s":"blooper","c":"b4","sub":"Fathom always stays."},{"t":102.223,"k":"cue","sel":"#blooper .rooster"},{"t":103.745,"k":"beat","s":"finale","c":"b1","sub":"$2.46M."},{"t":106.345,"k":"beat","s":"finale","c":"b2 b3","sub":"119 families signed."},{"t":108.218,"k":"beat","s":"finale","c":"b4","sub":"And zero leads fell from the sky."},{"t":110.582,"k":"beat","s":"end","c":"b1","sub":"2026. The year we stopped guessing."},{"t":115.955,"k":"beat","s":"post","c":"b1","sub":"The sequel is already in production."}]};
+const ORDER = TL.scenes.map(s => s.id);
 const TEAM = {
   lorraine:{img:'team/lorraine.jpg',tunic:'#632AA8',trim:'#55EED4',cape:'#025EB9'},
   lorena:{img:'team/lorena.jpg',tunic:'#025EB9',trim:'#FFE916',cape:'#FF7A71'},
@@ -764,7 +857,7 @@ for (let i = 0; i < 9; i++) add('#act1 .falls', `<i class="fall" style="left:${r
     <path d="M${x} ${y-86} C${x+22} ${y-56} ${x+20} ${y-26} ${x} ${y-26} C${x-20} ${y-26} ${x-22} ${y-56} ${x} ${y-86}Z" fill="#FFE916"/></g>`);
 });
 
-Object.keys(TEAM).forEach((k,i) => add('#heroes .shields', `<div class="sh" style="animation-delay:${(.4+i*.45).toFixed(2)}s"><img src="${TEAM[k].img}" alt="${k}"><div>${k[0].toUpperCase()+k.slice(1)}</div></div>`));
+Object.keys(TEAM).forEach((k,i) => add('#heroes .shields', `<div class="sh" style="animation-delay:${(.1+i*.12).toFixed(2)}s"><img src="${TEAM[k].img}" alt="${k}"><div>${k[0].toUpperCase()+k.slice(1)}</div></div>`));
 
 // hero figures
 $('#lorraine .fig').innerHTML = warrior('lorraine', PROPS.lorraine);
@@ -792,63 +885,34 @@ for (let i = 0; i < 5; i++) add('#anthonia .mails', `<span class="mail" style="-
 
 for (let i = 0; i < 16; i++) add('#colleen .chipwood', `<i class="cw" style="--x:${rnd(-250,250).toFixed(0)}px;--y:${rnd(-360,-40).toFixed(0)}px;--r:${rnd(0,720).toFixed(0)}deg"></i>`);
 
+
+for (let i = 0; i < 7; i++) add('#rush .phones', `<span class="ph" style="--x:${rnd(-120,260).toFixed(0)}px;--y:${rnd(-300,-40).toFixed(0)}px;animation-delay:${(i*.18).toFixed(2)}s">📞</span>`);
+for (let i = 0; i < 9; i++) add('#rush .reels .row', `<i style="animation-delay:${(i*.09).toFixed(2)}s">🎞️</i>`);
+for (let i = 0; i < 5; i++) add('#internet .eyes .row', `<i style="animation-delay:${(i*.14).toFixed(2)}s">👁️</i>`);
+$('#blooper .fam').innerHTML = famSVG(200);
 $('#reps .riders').innerHTML = `<div style="display:flex;gap:30px">${riderSVG().repeat(5)}</div>`;
 
 Object.keys(TEAM).forEach(k => add('#end .fellow', warrior(k, {...PROPS[k], w:211, h:380})));
 
 add('#finale', `<svg class="nostar" viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="80" fill="none" stroke="#FF7A71" stroke-width="14"/><path d="M90 40 L102 76 L140 76 L110 98 L121 134 L90 112 L59 134 L70 98 L40 76 L78 76Z" fill="#FFE916"/><path d="M34 146 L146 34" stroke="#FF7A71" stroke-width="14"/></svg>`);
 
-/* ================= audio ================= */
-const SPEED = 2; // animations + pauses run 2x; the narration files are pre-rendered at 1.75x
-let AC, master, sfxBus, musHush, musLevel, musDuck, muted = false;
-const MUS_VOL = .38;
+/* ================= audio: ONE soundtrack (narration + ducked music, pre-mixed) is the master clock ================= */
+const TRACK = new Audio('soundtrack.mp3'); TRACK.preload = 'auto';
+let AC, master, sfxBus, muted = false, paused = true, quietUntil = 0;
 function ac(){
   if (AC) return AC;
   AC = new (window.AudioContext||window.webkitAudioContext)();
   master = AC.createGain(); master.gain.value = .9; master.connect(AC.destination);
-  sfxBus = AC.createGain(); sfxBus.gain.value = .7; sfxBus.connect(master);
-  musDuck = AC.createGain(); musDuck.gain.value = MUS_VOL; musDuck.connect(master);
-  musHush = AC.createGain(); musHush.connect(musDuck);
-  musLevel = AC.createGain(); musLevel.connect(musHush);
+  sfxBus = AC.createGain(); sfxBus.gain.value = .55; sfxBus.connect(master);
   return AC;
 }
 function noise(dur){ const b = AC.createBuffer(1, Math.ceil(AC.sampleRate*dur), AC.sampleRate), d = b.getChannelData(0); for (let i=0;i<d.length;i++) d[i] = Math.random()*2-1; const s = AC.createBufferSource(); s.buffer = b; return s; }
 function env(g,t,a,peak,d){ g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(peak,t+a); g.gain.exponentialRampToValueAtTime(.0001,t+a+d); }
 function filt(type,f,dest,q=.7){ const x = AC.createBiquadFilter(); x.type = type; x.frequency.value = f; x.Q.value = q; x.connect(dest); return x; }
 function gain(dest){ const g = AC.createGain(); g.connect(dest); return g; }
-function voice(type,f,t,dur,dest,o={}){ const a = o.a||.01, osc = AC.createOscillator(), g = gain(dest); osc.type = type; osc.frequency.setValueAtTime(f,t); osc.detune.value = o.detune||0; env(g,t,a,o.peak||.1,dur); osc.connect(g); osc.start(t); osc.stop(t+a+dur+.05); return osc; }
+function voice(type,f,t,dur,dest,o={}){ const a = o.a||.01, osc = AC.createOscillator(), g = gain(dest); osc.type = type; osc.frequency.setValueAtTime(f,t); env(g,t,a,o.peak||.1,dur); osc.connect(g); osc.start(t); osc.stop(t+a+dur+.05); return osc; }
 function burst(t,dur,type,f,peak,dest){ const n = noise(dur+.05), g = gain(dest); env(g,t,.005,peak,dur); n.connect(filt(type,f,g)); n.start(t); n.stop(t+dur+.05); }
-function ramp(param,to,sec){ const t = AC.currentTime; param.cancelScheduledValues(t); param.setValueAtTime(param.value,t); param.linearRampToValueAtTime(to,t+sec); }
 
-/* --- music: "Conquer" by Shane Ivers (silvermansound.com, CC BY 4.0) — main cue + the closing climax --- */
-const TRACKS = {main:'music/conquer-main.mp3', finale:'music/conquer-finale.mp3'};
-const tracks = {}, trackGain = {};
-let curTrack = null;
-function track(name){
-  if (!tracks[name]) { const a = new Audio(TRACKS[name]); a.preload = 'auto'; const g = gain(musLevel); g.gain.value = 0; AC.createMediaElementSource(a).connect(g); tracks[name] = a; trackGain[name] = g; }
-  return tracks[name];
-}
-function setMusic(m){
-  if (!AC) return;
-  if (m === 'fade') { ramp(musLevel.gain, .3, 3); return; }
-  ramp(musLevel.gain, 1, .5);
-  if (curTrack === m) return;
-  Object.keys(trackGain).forEach(k => { if (k !== m) { ramp(trackGain[k].gain, 0, 1.2); setTimeout(() => { if (curTrack !== k) tracks[k].pause(); }, 1400); } });
-  const a = track(m); a.currentTime = 0; a.play().catch(() => {}); ramp(trackGain[m].gain, 1, .5); curTrack = m;
-}
-function hush(on){ if (!AC) return; const t = AC.currentTime; musHush.gain.cancelScheduledValues(t); musHush.gain.setTargetAtTime(on ? .04 : 1, t, on ? .12 : .05); }
-function duck(on){ if (!AC) return; const t = AC.currentTime; musDuck.gain.cancelScheduledValues(t); musDuck.gain.setTargetAtTime(on ? MUS_VOL*.5 : MUS_VOL, t, .2); }
-
-/* --- one-shot effects --- */
-const FX = {
-  boom(){ const t = AC.currentTime, o = voice('sine',90,t,1.8,sfxBus,{a:.02,peak:.9}); o.frequency.exponentialRampToValueAtTime(32,t+1.2); burst(t,.5,'lowpass',600,.35,sfxBus); },
-  chop(){ const t = AC.currentTime; FX.boom(); burst(t,.25,'highpass',1800,.8,sfxBus); const o = voice('triangle',1400,t,.35,sfxBus,{a:.003,peak:.25}); o.frequency.exponentialRampToValueAtTime(300,t+.3); },
-  fire(){ for (let i=0;i<5;i++) setTimeout(() => { if (AC) burst(AC.currentTime,.9,'lowpass',900,.35,sfxBus); }, i*550/SPEED); },
-  magic(){ const t = AC.currentTime; [523,659,784,1047,1319].forEach((f,i) => voice('sine',f,t+i*.08,1.2,sfxBus,{a:.02,peak:.12})); }
-};
-function sfx(name){ if (!muted && AC && FX[name]) try { FX[name](); } catch(e){} }
-
-// entry / exit sounds, fired by the CSS animations themselves
 const SND = {
   whoosh(t,o={}){ const dur = o.dur||.42, n = noise(dur+.05), g = gain(sfxBus), x = AC.createBiquadFilter();
     g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(o.peak||.09,t+dur*.55); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
@@ -862,104 +926,89 @@ const SND = {
   shimmer(t){ [1047,1319,1568,2093].forEach((f,i) => voice('sine',f,t+i*.06,.7,sfxBus,{a:.01,peak:.035})); },
   ping(t){ const P = [1175,1319,1568,1760,2093]; voice('sine',P[Math.floor(Math.random()*P.length)],t,.5,sfxBus,{a:.005,peak:.05}); },
   roll(t){ burst(t,1,'lowpass',220,.3,sfxBus); voice('triangle',55,t,.9,sfxBus,{a:.05,peak:.12}); },
-  gallop(t){ for (let i=0;i<12;i++) [0,.08,.15].forEach((d,j) => { const tt = t+i*.3+d; voice('sine',95-j*10,tt,.08,sfxBus,{a:.003,peak:.12}).frequency.exponentialRampToValueAtTime(45,tt+.07); }); },
+  gallop(t){ for (let i=0;i<10;i++) [0,.08,.15].forEach((d,j) => { const tt = t+i*.3+d; voice('sine',95-j*10,tt,.08,sfxBus,{a:.003,peak:.12}).frequency.exponentialRampToValueAtTime(45,tt+.07); }); },
   ring(t){ for (let i=0;i<6;i++) voice('square',i%2?1480:1180,t+i*.045,.035,sfxBus,{a:.002,peak:.025}); },
-  tick(t){ voice('square',2600,t,.012,sfxBus,{a:.001,peak:.018}); }
+  tick(t){ voice('square',2600,t,.012,sfxBus,{a:.001,peak:.018}); },
+  crow(t){ const o = voice('sawtooth',520,t,.9,filt('bandpass',1400,sfxBus,3),{a:.03,peak:.25}); o.frequency.setValueAtTime(520,t); o.frequency.linearRampToValueAtTime(820,t+.25); o.frequency.linearRampToValueAtTime(700,t+.6); o.frequency.linearRampToValueAtTime(420,t+.9); }
+};
+const FX = {
+  chop(t){ SND.impact(t); burst(t,.25,'highpass',1800,.8,sfxBus); voice('triangle',1400,t,.35,sfxBus,{a:.003,peak:.25}).frequency.exponentialRampToValueAtTime(300,t+.3); },
+  fire(t){ for (let i=0;i<5;i++) burst(t+i*.55,.9,'lowpass',900,.35,sfxBus); },
+  magic(t){ [523,659,784,1047,1319].forEach((f,i) => voice('sine',f,t+i*.08,1.2,sfxBus,{a:.02,peak:.12})); },
+  whoosh(t){ SND.whooshBig(t); }
 };
 const SGAP = {gallop:4000, ring:220, impact:150, tick:45, whooshBig:200};
 const lastSnd = {};
 function snd(name){
-  if (muted || !AC || paused) return;
+  if (muted || !AC || paused || performance.now() < quietUntil) return;
   const now = performance.now(); if (now - (lastSnd[name]||0) < (SGAP[name]||70)) return; lastSnd[name] = now;
   try { SND[name](AC.currentTime); } catch(e){}
 }
+function sfx(name){ if (!muted && AC && !paused && FX[name]) try { FX[name](AC.currentTime); } catch(e){} }
+// entry / exit sounds come from the CSS animations themselves (silenced while seeking)
 const ANIM_SND = {up:'whoosh', heroIn:'whooshBig', slam:'impact', spin:'impact', pop:'pop', stamp:'stamp', unfurl:'whooshBig', fadeout:'whooshOut',
   logIn:'roll', ride:'gallop', clone1:'shimmer', grow:'shimmer', color:'shimmer', staffArm:'shimmer', fadein:'ping', walk:'whooshSoft',
-  craft:'pop', mail:'whooshSoft', ring:'ring', windArm:'whooshBig'};
+  craft:'pop', mail:'whooshSoft', ring:'ring', windArm:'whooshBig', rise:'whooshBig', exitR:'whooshOut', crow:'crow'};
 document.addEventListener('animationstart', e => {
   const n = ANIM_SND[e.animationName]; if (!n) return;
   const sc = e.target.closest && e.target.closest('.scene'); if (sc && sc.classList.contains('on')) snd(n);
 });
 
-const clips = {};
-function clip(name){ if (!clips[name]) { clips[name] = new Audio('vo/' + name + '.mp3'); clips[name].preload = 'auto'; } return clips[name]; }
-
-/* ================= engine ================= */
+/* ================= engine: everything fires off TRACK.currentTime ================= */
 const sub = $('#sub'), shaker = $('#shaker'), flash = $('#flash');
-let gen = 0, idx = -1, paused = false, current = null;
+const EV = [...TL.scenes.map(s => ({t:s.t, k:'scene', s:s.id})), ...TL.events].sort((a,b) => a.t - b.t || (a.k === 'scene' ? -1 : b.k === 'scene' ? 1 : 0));
+let ei = 0, cur = null, lastT = 0;
 
-// pausable clock drives all waits
-let clockMs = 0, last = performance.now();
-// every CSS animation/transition runs at SPEED
-(function tick(now){ if (!paused) clockMs += now - last; last = now; for (const a of document.getAnimations()) if (a.playbackRate !== SPEED) a.playbackRate = SPEED; requestAnimationFrame(tick); })(last);
-function wait(ms, g){ const end = clockMs + ms / SPEED; return new Promise(res => { (function chk(){ if (g !== gen) return res(false); if (clockMs >= end) return res(true); requestAnimationFrame(chk); })(); }); }
-function later(ms, g, fn){ wait(ms, g).then(ok => ok && fn()); }
-
-function playClip(name, g){
-  return new Promise(res => {
-    const a = clip(name); current = a; a.currentTime = 0; a.muted = muted; duck(true);
-    let done = false; const fin = () => { if (!done) { done = true; duck(false); res(); } };
-    a.onended = fin;
-    const p = a.play(); if (p) p.catch(() => {});
-    wait(((DUR[name] || 4) * 1000 + 600) * SPEED, g).then(fin); // fallback if audio is blocked
-  });
-}
-
+const fmt = (el, v) => el.dataset.fmt === 'hms'
+  ? [3600,60,1].map(d => String(Math.floor(v/d) % (d === 3600 ? 100 : 60)).padStart(2,'0')).join(':')
+  : Math.round(v).toLocaleString('en-US');
 function countEl(el){
-  const to = +el.dataset.to, from = +(el.dataset.from || 0), dur = 1400 / SPEED, t0 = performance.now();
-  (function f(t){ const p = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-p,3); el.textContent = Math.round(from + (to-from)*e).toLocaleString('en-US'); if (p<1) { snd('tick'); requestAnimationFrame(f); } })(t0);
+  const to = +el.dataset.to, from = +(el.dataset.from || 0), dur = +(el.dataset.dur || 1100), t0 = performance.now();
+  (function f(t){ const p = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-p,3); el.textContent = fmt(el, from + (to-from)*e); if (p<1) { snd('tick'); requestAnimationFrame(f); } })(t0);
 }
-// a cue lands an element exactly on the narrator's word (see CUES)
-function cue(el){ el.classList.add('cue'); [el, ...el.querySelectorAll('[data-to]')].forEach(x => { if (x.dataset.to) countEl(x); }); }
+// a cue lands an element exactly on the narrator's word
+function cue(el, live){ el.classList.add('cue'); [el, ...el.querySelectorAll('[data-to]')].forEach(x => { if (x.dataset.to) live ? countEl(x) : (x.textContent = fmt(x, +x.dataset.to)); }); }
 function resetScene(s){
   s.classList.remove('on','b1','b2','b3','b4','done');
-  s.querySelectorAll('[data-to]').forEach(el => el.textContent = (+(el.dataset.from || 0)).toLocaleString('en-US'));
+  s.querySelectorAll('[data-to]').forEach(el => el.textContent = fmt(el, +(el.dataset.from || 0)));
   s.querySelectorAll('.cue').forEach(el => el.classList.remove('cue'));
 }
 function retrigger(el, cls){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
-
-async function playScene(i, g){
-  const id = ORDER[i], s = document.getElementById(id), plan = PLAN[id];
-  document.querySelectorAll('.scene.on').forEach(x => { if (x !== s) { x.classList.remove('on'); setTimeout(() => { if (!x.classList.contains('on')) resetScene(x); }, 1100 / SPEED); } });
-  setMusic(plan.mus); if (i > 0) snd('whooshOut');
-  resetScene(s); void s.offsetWidth; s.classList.add('on');
-  if (!(await wait(plan.pre, g))) return;
-  const subs = SUBS[id];
-  for (let b = 1; b <= subs.length; b++) {
-    if (plan.hush && plan.hush[b]) hush(true);
-    if (plan.gap && plan.gap[b]) { sub.classList.remove('show'); if (!(await wait(plan.gap[b], g))) return; }
-    s.classList.add('b' + b);
-    (CUES[`${id}-${b}`] || []).forEach(([sel, ms]) => later(ms * SPEED, g, () => { const el = $(sel); if (el) cue(el); }));
-    if (plan.hush && plan.hush[b-1]) later(200, g, () => hush(false));
-    if (plan.fx && plan.fx[b]) later(plan.fx[b][1], g, () => sfx(plan.fx[b][0]));
-    if (plan.shake && plan.shake[b] != null) later(plan.shake[b], g, () => retrigger(shaker, 'shake'));
-    if (plan.flash && plan.flash[b] != null) later(plan.flash[b], g, () => retrigger(flash, 'go'));
-    sub.textContent = subs[b-1]; sub.classList.add('show');
-    await playClip(`${id}-${b}`, g); if (g !== gen) return;
-    if (!(await wait(160, g))) return;
+function show(id, instant){
+  document.querySelectorAll('.scene.on').forEach(x => { if (x.id === id) return; x.classList.remove('on'); if (instant) resetScene(x); else setTimeout(() => { if (!x.classList.contains('on')) resetScene(x); }, 700); });
+  const s = document.getElementById(id);
+  if (!s.classList.contains('on')) { resetScene(s); void s.offsetWidth; s.classList.add('on'); }
+  cur = id;
+}
+function fire(e, live){
+  if (e.k === 'scene') { show(e.s, !live); sub.classList.remove('show'); }
+  else if (e.k === 'beat') { if (cur !== e.s) show(e.s, !live); const s = document.getElementById(e.s); e.c.split(' ').forEach(c => s.classList.add(c)); sub.textContent = e.sub; sub.classList.add('show'); }
+  else if (e.k === 'cue') { const el = $(e.sel); if (el) cue(el, live); }
+  else if (e.k === 'fx' && live) { if (e.fx === 'shake') retrigger(shaker,'shake'); else if (e.fx === 'flash') retrigger(flash,'go'); else sfx(e.fx); }
+}
+// rebuild the state for time t silently (start, skip, replay, scrubbing)
+function seek(t){
+  quietUntil = performance.now() + 450;
+  document.querySelectorAll('.scene').forEach(resetScene); cur = null; sub.classList.remove('show');
+  ei = 0; while (ei < EV.length && EV[ei].t <= t) fire(EV[ei++], false);
+  if (!cur) show(ORDER[0], true);
+  TRACK.currentTime = t; lastT = t;
+}
+(function loop(){
+  if (!paused) {
+    const t = TRACK.currentTime;
+    if (t + .3 < lastT) seek(t);
+    while (ei < EV.length && EV[ei].t <= t) fire(EV[ei++], true);
+    lastT = t;
   }
-  sub.classList.remove('show');
-  if (id === 'post') s.classList.add('done');
-  if (!(await wait(plan.tail, g))) return;
-  if (i + 1 < ORDER.length) go(i + 1);
-}
-function go(i){
-  if (i < 0 || i >= ORDER.length) return;
-  gen++; idx = i;
-  if (current) { current.onended = null; current.pause(); current = null; }
-  hush(false); duck(false);
-  sub.classList.remove('show');
-  if (paused) togglePause();
-  playScene(i, gen);
-}
-function togglePause(){
-  paused = !paused;
-  $('#bPause').textContent = paused ? '▶' : '⏸';
-  document.querySelectorAll('.scene.on, .scene.on *').forEach(el => el.style.animationPlayState = paused ? 'paused' : '');
-  if (current) paused ? current.pause() : current.play().catch(()=>{});
-  if (curTrack) paused ? tracks[curTrack].pause() : tracks[curTrack].play().catch(()=>{});
-  if (AC) paused ? AC.suspend() : AC.resume();
-}
+  requestAnimationFrame(loop);
+})();
+function setAnim(p){ document.querySelectorAll('.scene.on, .scene.on *').forEach(el => el.style.animationPlayState = p ? 'paused' : ''); }
+function play(){ ac(); if (AC.state === 'suspended') AC.resume(); paused = false; setAnim(false); TRACK.play().catch(() => {}); $('#bPause').textContent = '⏸'; }
+function pause(){ paused = true; TRACK.pause(); setAnim(true); $('#bPause').textContent = '▶'; }
+TRACK.addEventListener('ended', () => { paused = true; sub.classList.remove('show'); $('#post').classList.add('done'); $('#bPause').textContent = '▶'; });
+const sceneIdx = () => Math.max(0, ORDER.indexOf(cur));
+function go(i){ i = Math.max(0, Math.min(ORDER.length - 1, i)); seek(TL.scenes[i].t + .01); if (paused) play(); }
 
 /* ================= wiring ================= */
 const stage = $('#stage');
@@ -967,39 +1016,37 @@ function fit(){ stage.style.transform = `scale(${Math.min(innerWidth/1920, inner
 addEventListener('resize', fit); fit();
 
 const start = $('#start');
-function begin(){
-  if (start.classList.contains('gone')) return;
-  start.classList.add('gone'); ac(); if (AC.state === 'suspended') AC.resume(); track('main'); track('finale');
-  ORDER.forEach(id => SUBS[id].forEach((_,b) => clip(`${id}-${b+1}`)));
-  go(0);
-}
+function begin(){ if (start.classList.contains('gone')) return; start.classList.add('gone'); seek(0); play(); }
 start.addEventListener('click', begin);
-$('#post .replay').addEventListener('click', e => { e.stopPropagation(); go(0); });
-$('#bNext').onclick = () => go(idx + 1);
-$('#bPrev').onclick = () => go(Math.max(0, idx - 1));
-$('#bPause').onclick = togglePause;
-$('#bMute').onclick = () => { muted = !muted; $('#bMute').textContent = muted ? '🔇' : '🔊'; if (current) current.muted = muted; if (master) master.gain.value = muted ? 0 : .9; };
+$('#post .replay').addEventListener('click', e => { e.stopPropagation(); seek(0); play(); });
+$('#bNext').onclick = () => go(sceneIdx() + 1);
+$('#bPrev').onclick = () => go(sceneIdx() - 1);
+$('#bPause').onclick = () => paused ? play() : pause();
+$('#bMute').onclick = () => { muted = !muted; $('#bMute').textContent = muted ? '🔇' : '🔊'; TRACK.muted = muted; };
 addEventListener('keydown', e => {
   if (!start.classList.contains('gone')) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); begin(); } return; }
-  if (e.key === 'ArrowRight') go(idx + 1);
-  if (e.key === 'ArrowLeft') go(Math.max(0, idx - 1));
-  if (e.key === ' ') { e.preventDefault(); togglePause(); }
+  if (e.key === 'ArrowRight') go(sceneIdx() + 1);
+  if (e.key === 'ArrowLeft') go(sceneIdx() - 1);
+  if (e.key === ' ') { e.preventDefault(); paused ? play() : pause(); }
   if (e.key.toLowerCase() === 'm') $('#bMute').click();
 });
 let idleT; const wake = () => { document.body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => document.body.classList.add('idle'), 2500); };
 addEventListener('mousemove', wake); wake();
 
-// preview: ?scene=colleen&beat=4 shows one scene's state, silent (for checks)
+// preview for checks: ?scene=colleen&beat=4 (state at the end of that beat) or ?t=83.5 — silent, paused
 const q = new URLSearchParams(location.search);
-if (q.get('scene') && document.getElementById(q.get('scene'))) {
-  start.classList.add('gone'); muted = true;
-  const s = document.getElementById(q.get('scene')), n = +(q.get('beat') || 1);
-  idx = ORDER.indexOf(s.id); s.classList.add('on');
-  for (let b = 1; b <= n; b++) { s.classList.add('b' + b); (CUES[`${s.id}-${b}`] || []).forEach(([sel]) => { const el = $(sel); if (el) cue(el); }); }
-  sub.textContent = SUBS[s.id][n-1] || ''; sub.classList.add('show');
-  if (s.id === 'post') s.classList.add('done');
+if (q.get('scene') || q.get('t')) {
+  start.classList.add('gone');
+  let t = +q.get('t') || 0;
+  if (q.get('scene')) {
+    const beats = EV.filter(e => e.k === 'beat' && e.s === q.get('scene'));
+    const b = beats[Math.min(beats.length, +(q.get('beat') || 1)) - 1], nxt = EV.find(e => e.k !== 'cue' && e.k !== 'fx' && e.t > b.t + .01);
+    t = nxt ? nxt.t - .02 : b.t + 2;
+  }
+  seek(t);
 }
 })();
+
 </script>
 </body>
 </html>
