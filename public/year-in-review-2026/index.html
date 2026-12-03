@@ -12,366 +12,926 @@
 @font-face{font-family:"Rund Display";src:url(/fonts/RundDisplay-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Rund Display";src:url(/fonts/RundDisplay-Black.woff2) format("woff2");font-weight:900;font-display:swap}
 
+/* bina Foundation tokens only */
 :root{
   --base:#1C1C1C; --black:#000; --mint:#D8F6C8; --lagoon:#55EED4; --lemon:#FFE916;
   --grape:#632AA8; --ocean:#025EB9; --sky:#78C0FE; --tangerine:#FF8A3D;
-  --watermelon:#FF7A71; --dragon:#FE49C1; --clover:#64E27B;
+  --watermelon:#FF7A71; --dragon:#FE49C1; --clover:#64E27B; --poppy:#F24500;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--black);overflow:hidden}
 body{font-family:"Rund Display",system-ui,sans-serif;color:var(--mint);-webkit-font-smoothing:antialiased}
-
-/* 16:9 stage, scaled to fit */
 #viewport{position:fixed;inset:0;display:grid;place-items:center}
-#stage{width:1920px;height:1080px;position:relative;transform-origin:center center;overflow:hidden;background:var(--base);border-radius:16px}
-.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .6s ease}
-.slide.active{opacity:1;pointer-events:auto}
-.slide:not(.active) *{animation:none !important}
+#stage{width:1920px;height:1080px;position:relative;overflow:hidden;background:var(--black);transform-origin:center;flex:none}
+#shaker{position:absolute;inset:0}
+#shaker.shake{animation:shake .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translate(-6px,3px)}20%,80%{transform:translate(10px,-6px)}30%,50%,70%{transform:translate(-14px,8px)}40%,60%{transform:translate(14px,-8px)}}
 
-/* film grain + flicker */
-.grain{position:absolute;inset:-50%;pointer-events:none;opacity:.07;z-index:50;
+/* ---------- scenes ---------- */
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 0s linear 1s}
+.scene.on{opacity:1;visibility:visible;transition:opacity 1s ease}
+.scene:not(.on) *{animation-play-state:paused !important}
+.land{position:absolute;inset:0;width:100%;height:100%}
+.mt{animation:pan 40s linear infinite alternate}
+.mt.m2{animation-duration:30s}.mt.m1{animation-duration:22s}
+@keyframes pan{from{transform:translateX(0)}to{transform:translateX(-60px)}}
+.scene.on .land{animation:push 30s ease-out both}
+@keyframes push{from{transform:scale(1.12)}to{transform:scale(1)}}
+.mist{position:absolute;left:-30%;width:160%;height:260px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse,rgba(216,246,200,.18),transparent 68%);filter:blur(20px)}
+.mist.a{bottom:120px;animation:drift 14s ease-in-out infinite alternate}
+.mist.b{bottom:40px;animation:drift 19s ease-in-out infinite alternate-reverse;opacity:.7}
+@keyframes drift{from{transform:translateX(-8%)}to{transform:translateX(8%)}}
+.star{animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.9}50%{opacity:.2}}
+
+/* letterbox + subtitles */
+.bar{position:absolute;left:0;right:0;height:84px;background:var(--black);z-index:40}
+.bar.top{top:0}.bar.bot{bottom:0;display:grid;place-items:center}
+#sub{font-size:32px;font-weight:600;color:var(--mint);text-align:center;padding:0 80px;opacity:0;transition:opacity .35s}
+#sub.show{opacity:1}
+.grain{position:absolute;inset:-50%;pointer-events:none;opacity:.06;z-index:39;
   background-image:radial-gradient(var(--mint) 1px,transparent 1px);background-size:3px 3px;animation:grain 1s steps(6) infinite}
-@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
-.vignette{position:absolute;inset:0;pointer-events:none;z-index:49;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.75) 100%)}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+.vig{position:absolute;inset:0;pointer-events:none;z-index:38;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.7) 100%)}
+#flash{position:absolute;inset:0;background:var(--mint);opacity:0;pointer-events:none;z-index:37}
+#flash.go{animation:flash .7s ease-out}
+@keyframes flash{0%{opacity:.85}100%{opacity:0}}
 
-.label{font-weight:700;font-size:28px;letter-spacing:.18em;text-transform:uppercase}
-.label .b{text-transform:none}
+/* shared type + motion */
+.eyebrow{font-size:28px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--lagoon)}
+.bn{text-transform:none}
+.big{font-weight:900;letter-spacing:-.02em;line-height:.95}
+@keyframes up{from{opacity:0;transform:translateY(40px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes slam{0%{opacity:0;transform:scale(3);filter:blur(14px)}60%{opacity:1;filter:none}100%{opacity:1;transform:scale(1)}}
+@keyframes stamp{from{opacity:0;transform:scale(2.6) rotate(-16deg)}to{opacity:1;transform:scale(1) rotate(-5deg)}}
+@keyframes fadeout{to{opacity:0}}
+@keyframes fadein{to{opacity:1}}
+@keyframes rot{to{transform:rotate(360deg)}}
+@keyframes bobs{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes orbit{from{transform:rotate(var(--a)) translateX(var(--r)) rotate(calc(-1 * var(--a)))}to{transform:rotate(calc(var(--a) + 360deg)) translateX(var(--r)) rotate(calc(-1 * var(--a) - 360deg))}}
 
-/* ---------- SLIDE 1: OPENING TITLE ---------- */
-#s1{background:var(--black)}
-.studio{position:absolute;inset:0;display:grid;place-items:center;z-index:5;animation:studioOut .8s ease 3.2s forwards}
-.studio-inner{text-align:center;animation:studioIn 2.4s cubic-bezier(.2,.8,.2,1) .2s both}
-.studio-mark{width:180px;height:180px;margin:0 auto 32px;border-radius:50%;background:var(--lagoon);display:grid;place-items:center;
-  font-weight:900;font-size:130px;color:var(--black);line-height:1;padding-bottom:14px;animation:spin 2.4s cubic-bezier(.2,.8,.2,1) .2s both;box-shadow:0 0 120px rgba(85,238,212,.45)}
-.studio-text{font-size:34px;font-weight:600;letter-spacing:.3em;text-transform:uppercase}
-.studio-text .b{text-transform:none}
-@keyframes spin{from{transform:rotate(-540deg) scale(.2);opacity:0}to{transform:rotate(0) scale(1);opacity:1}}
-@keyframes studioIn{from{opacity:0;letter-spacing:.6em}to{opacity:1}}
-@keyframes studioOut{to{opacity:0;transform:scale(1.15);visibility:hidden}}
+/* ---------- start screen ---------- */
+#start{position:absolute;inset:0;z-index:60;background:var(--black);display:grid;place-items:center;text-align:center;cursor:pointer}
+#start .mark{width:150px;height:150px;border-radius:50%;background:var(--lagoon);color:var(--black);display:grid;place-items:center;margin:0 auto 34px;
+  font-size:110px;font-weight:900;line-height:1;padding-bottom:12px;box-shadow:0 0 90px rgba(85,238,212,.45)}
+#start h1{font-size:84px;font-weight:900;line-height:1}
+#start h1 span{color:var(--lagoon)}
+#start p{font-size:28px;margin-top:20px;opacity:.85}
+#start .play{display:inline-flex;align-items:center;gap:16px;margin-top:46px;background:var(--lemon);color:var(--black);font-size:34px;font-weight:700;
+  padding:22px 46px;border-radius:16px;border:0;font-family:inherit;cursor:pointer;animation:pulse 1.8s ease-in-out infinite}
+#start .play:hover{background:var(--dragon)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,233,22,.5)}50%{box-shadow:0 0 0 22px rgba(255,233,22,0)}}
+#start.gone{animation:fadeout .8s ease forwards;pointer-events:none}
 
-.flash{position:absolute;inset:0;background:var(--mint);opacity:0;z-index:6;pointer-events:none;animation:flash .9s ease 3.4s both}
-@keyframes flash{0%{opacity:0}8%{opacity:.85}100%{opacity:0}}
+/* ---------- studio ---------- */
+#studio .mark{position:absolute;left:50%;top:50%;width:220px;height:220px;margin:-190px 0 0 -110px;border-radius:50%;background:var(--lagoon);color:var(--black);
+  display:grid;place-items:center;font-size:160px;font-weight:900;line-height:1;padding-bottom:16px;opacity:0}
+#studio.b1 .mark{animation:spin 2.6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes spin{from{transform:rotate(-540deg) scale(.1);opacity:0}to{transform:none;opacity:1}}
+#studio .rays{position:absolute;left:50%;top:50%;width:1600px;height:1600px;margin:-880px 0 0 -800px;opacity:0;
+  background:repeating-conic-gradient(from 0deg,rgba(85,238,212,.12) 0 6deg,transparent 6deg 18deg);border-radius:50%;
+  -webkit-mask:radial-gradient(circle,#000 10%,transparent 62%);mask:radial-gradient(circle,#000 10%,transparent 62%)}
+#studio.b1 .rays{animation:fadein 1.5s ease .8s forwards,rot 40s linear infinite}
+#studio .txt{position:absolute;left:0;right:0;top:640px;text-align:center;font-size:40px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;opacity:0}
+#studio.b1 .txt{animation:up 1.2s ease 1.4s forwards}
 
-.trailer{position:absolute;left:0;right:0;top:300px;text-align:center;z-index:3;animation:trailerOut .6s ease 8.5s forwards}
-@keyframes trailerOut{to{opacity:0;transform:translateY(-40px);filter:blur(6px)}}
-.trailer p{font-size:52px;font-weight:600;opacity:0;line-height:1.25}
-.trailer .t1{animation:fadeUp .9s ease 3.8s both}
-.trailer .t2{animation:fadeUp .9s ease 5.0s both;color:var(--lagoon)}
-.trailer .t3{animation:fadeUp .9s ease 6.4s both;font-size:40px;margin-top:22px}
-.trailer .t4{animation:fadeUp .9s ease 7.4s both;font-style:italic;font-size:46px;color:var(--lemon)}
-@keyframes fadeUp{from{opacity:0;transform:translateY(30px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+/* ---------- world ---------- */
+#world .line{position:absolute;left:0;right:0;text-align:center;font-weight:700;opacity:0}
+#world .l1{top:300px;font-size:58px}
+#world .l2{top:420px;font-size:56px;color:var(--lagoon)}
+#world .l3{top:520px;font-size:66px;color:var(--lemon);font-style:italic}
+#world.b1 .l1,#world.b2 .l2,#world.b3 .l3{animation:up 1.4s ease forwards}
 
-.title-wrap{position:absolute;left:0;right:0;top:130px;text-align:center;z-index:4}
-.title{font-weight:900;font-size:150px;line-height:.95;letter-spacing:-.02em;animation:slam .55s cubic-bezier(.2,1.4,.4,1) 9.0s both}
-.title .accent{color:var(--lagoon)}
-@keyframes slam{0%{opacity:0;transform:scale(3.2);filter:blur(12px)}70%{opacity:1;filter:none}100%{transform:scale(1)}}
-.shake{animation:shake .45s ease 9.5s both}
-@keyframes shake{0%,100%{transform:none}20%{transform:translate(-12px,6px)}40%{transform:translate(10px,-8px)}60%{transform:translate(-6px,4px)}80%{transform:translate(4px,-2px)}}
-.year{font-size:44px;font-weight:700;letter-spacing:.5em;color:var(--lemon);margin-top:26px;animation:fadeUp .8s ease 9.8s both}
+/* ---------- title ---------- */
+#title .t{position:absolute;left:0;right:0;top:250px;text-align:center;font-size:170px;opacity:0}
+#title .t .a{color:var(--lagoon);text-shadow:0 0 60px rgba(85,238,212,.45)}
+#title .t span{display:block}
+#title.b1 .t{animation:slam .6s cubic-bezier(.2,1.4,.4,1) forwards}
+#title .yr{position:absolute;left:0;right:0;top:690px;text-align:center;font-size:48px;font-weight:700;letter-spacing:.6em;color:var(--lemon);opacity:0}
+#title.b1 .yr{animation:up 1s ease .9s forwards}
+.ember{position:absolute;bottom:60px;width:8px;height:8px;border-radius:50%;background:var(--tangerine);box-shadow:0 0 12px var(--tangerine);opacity:0;animation:ember linear infinite}
+@keyframes ember{0%{opacity:0;transform:translate(0,0)}10%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-900px)}}
 
-.cast{position:absolute;left:0;right:0;bottom:120px;display:flex;justify-content:center;gap:46px;z-index:4}
-.cast-head{position:absolute;left:0;right:0;bottom:390px;text-align:center;color:var(--lagoon);animation:fadeUp .7s ease 10.4s both}
-.star{width:200px;text-align:center;opacity:0;animation:starIn .7s cubic-bezier(.2,1.3,.4,1) both}
-.star img{width:150px;height:150px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 14px;border:6px solid var(--lagoon);box-shadow:0 0 0 6px var(--black),0 0 40px rgba(85,238,212,.35)}
-.star .n{font-size:30px;font-weight:700}
-.star .r{font-size:18px;font-weight:600;color:var(--lemon);text-transform:uppercase;letter-spacing:.08em;margin-top:4px;line-height:1.2}
-@keyframes starIn{from{opacity:0;transform:translateY(120px) rotate(-12deg) scale(.6)}to{opacity:1;transform:none}}
-.star:nth-child(1){animation-delay:10.7s}.star:nth-child(2){animation-delay:10.9s}.star:nth-child(3){animation-delay:11.1s}
-.star:nth-child(4){animation-delay:11.3s}.star:nth-child(5){animation-delay:11.5s}.star:nth-child(6){animation-delay:11.7s}
-.star:nth-child(odd) img{animation:bob 3s ease-in-out 12.6s infinite}
-.star:nth-child(even) img{animation:bob 3s ease-in-out 13.4s infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+/* ---------- act I : the map ---------- */
+#act1 .head{position:absolute;left:120px;top:130px;opacity:0}
+#act1 .head .big{font-size:120px;margin-top:8px}
+#act1.b1 .head{animation:up 1s ease forwards}
+#act1 .map{position:absolute;left:620px;top:320px;width:1180px;height:610px;opacity:0}
+#act1.b2 .map{animation:up 1.2s ease forwards}
+#act1.b3 .map{animation:fadeout 1s ease forwards}
+.charted{transform-origin:290px 330px;transform:scale(0)}
+#act1.b2 .charted{animation:grow 1.4s cubic-bezier(.2,1.2,.4,1) .9s forwards}
+@keyframes grow{to{transform:scale(1)}}
+.dragon{animation:fly 4s ease-in-out infinite}
+@keyframes fly{0%,100%{transform:translate(930px,420px)}50%{transform:translate(900px,402px)}}
+.fall{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--lemon);box-shadow:0 0 18px var(--lemon);opacity:0}
+.fall::after{content:"";position:absolute;right:6px;bottom:6px;width:140px;height:3px;background:linear-gradient(90deg,transparent,var(--lemon));transform:rotate(-35deg);transform-origin:right center}
+#act1.b2 .fall{animation:fall 2.6s linear infinite}
+#act1.b3 .fall{animation:none;opacity:0}
+@keyframes fall{0%{opacity:0;transform:translate(0,0)}10%{opacity:1}100%{opacity:0;transform:translate(-420px,620px)}}
+#act1 .may{position:absolute;left:0;right:0;top:300px;text-align:center;opacity:0}
+#act1.b3 .may{animation:up 1.4s ease .6s forwards}
+#act1 .may .n{font-size:300px;font-weight:900;line-height:1;color:var(--mint);text-shadow:0 0 80px rgba(216,246,200,.35)}
+#act1 .may .c{font-size:48px;font-weight:700}
+#act1 .fams{position:absolute;left:0;right:0;bottom:110px;height:220px;opacity:0}
+#act1.b3 .fams{animation:up 2s ease 1.2s forwards}
+#act1 .fams svg{animation:bobs 3s ease-in-out infinite}
+#act1 .magic{position:absolute;right:200px;top:330px;background:var(--lemon);color:var(--black);font-size:52px;font-weight:900;padding:14px 34px;border-radius:16px;opacity:0}
+#act1.b4 .magic{animation:stamp .6s cubic-bezier(.2,1.6,.4,1) .9s forwards}
 
-.rating{position:absolute;left:60px;bottom:40px;border:3px solid var(--mint);border-radius:8px;padding:10px 18px;font-size:18px;font-weight:600;max-width:520px;line-height:1.3;z-index:4;animation:fadeUp .7s ease 12.4s both}
-.rating b{display:block;font-size:22px;font-weight:900;letter-spacing:.06em}
+/* ---------- act II : beacons ---------- */
+#act2 .head{position:absolute;left:120px;top:130px;opacity:0}
+#act2 .head .big{font-size:120px;margin-top:8px}
+#act2.b1 .head{animation:up 1s ease forwards}
+.flame{transform-box:fill-box;transform-origin:center bottom;transform:scale(0)}
+#act2.b1 .flame{animation:ignite .7s cubic-bezier(.2,1.5,.4,1) forwards,flick .35s ease-in-out infinite alternate}
+@keyframes ignite{to{transform:scale(1)}}
+@keyframes flick{from{filter:brightness(1)}to{filter:brightness(1.35)}}
+.beam{opacity:0}
+#act2.b1 .beam{animation:fadein .8s ease forwards}
+#act2 .stats{position:absolute;right:120px;top:150px;display:grid;gap:22px;justify-items:end;text-align:right}
+#act2 .stats .row{background:rgba(0,0,0,.6);border-radius:16px;padding:20px 30px;opacity:0}
+#act2 .stats .n{font-size:110px;font-weight:900;line-height:1;color:var(--lemon)}
+#act2 .stats .l{font-size:30px;font-weight:600;margin-top:4px}
+#act2.b2 .stats .r1{animation:up .9s ease forwards}
+#act2.b2 .stats .r2{animation:up .9s ease 1.6s forwards}
+#act2 .banner{position:absolute;left:50%;top:650px;width:820px;margin-left:-410px;text-align:center;background:var(--lagoon);color:var(--black);
+  border-radius:16px;padding:26px 0;font-size:84px;font-weight:900;transform:scaleX(0);transform-origin:center}
+#act2.b3 .banner{animation:unfurl .9s cubic-bezier(.2,1.2,.4,1) 4.2s forwards}
+@keyframes unfurl{to{transform:scaleX(1)}}
 
-.spot{position:absolute;width:900px;height:900px;border-radius:50%;z-index:1;pointer-events:none;
-  background:radial-gradient(circle,rgba(85,238,212,.16),transparent 60%);animation:sweep 9s ease-in-out 3.6s infinite alternate}
-.spot.two{background:radial-gradient(circle,rgba(254,73,193,.12),transparent 60%);animation-duration:11s;animation-direction:alternate-reverse}
-@keyframes sweep{0%{left:-300px;top:-200px}50%{left:700px;top:100px}100%{left:1300px;top:-150px}}
+/* ---------- heroes intro ---------- */
+#heroes .t{position:absolute;left:0;right:0;top:170px;text-align:center;font-size:84px;font-weight:900;opacity:0}
+#heroes.b1 .t{animation:up 1.2s ease forwards}
+#heroes .t span{color:var(--lemon)}
+#heroes .shields{position:absolute;left:0;right:0;top:430px;display:flex;justify-content:center;gap:40px}
+#heroes .sh{width:220px;text-align:center;opacity:0}
+#heroes .sh img{width:200px;height:200px;border-radius:50%;object-fit:cover;border:8px solid var(--lemon);filter:grayscale(1);display:block;margin:0 auto}
+#heroes .sh div{font-size:30px;font-weight:700;margin-top:14px}
+#heroes.b1 .sh{animation:pop .7s cubic-bezier(.2,1.4,.4,1) forwards}
+#heroes.b1 .sh img{animation:color 1s ease 3.6s forwards}
+@keyframes color{to{filter:none}}
 
-/* ---------- SLIDE 2: ACT I – THE DARK AGES ---------- */
-#s2{background:var(--base)}
-#s2 .dim{position:absolute;inset:0;background:var(--black);opacity:.35;z-index:0}
-.act{position:absolute;left:100px;top:80px;z-index:3}
-.act .label{color:var(--lagoon);animation:fadeUp .7s ease .2s both}
-.act h2{font-size:120px;font-weight:900;line-height:1;margin-top:10px;animation:fadeUp .9s ease .5s both}
-.act h2 .moon{display:inline-block;animation:moon 3s ease-in-out 1.4s infinite}
-@keyframes moon{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+/* ---------- hero scenes ---------- */
+.hero .fig{position:absolute;left:150px;bottom:84px;width:456px;height:820px;opacity:0}
+.hero .fig > svg{width:456px;height:820px}
+.hero.b1 .fig{animation:heroIn 1.2s cubic-bezier(.2,1,.3,1) forwards}
+@keyframes heroIn{from{opacity:0;transform:translateX(-120px)}to{opacity:1;transform:none}}
+.hero .card{position:absolute;right:110px;top:150px;width:900px;background:var(--black);border-radius:16px;padding:44px 52px;opacity:0}
+.hero.b1 .card{animation:up .6s ease forwards}
+.hero .card .eyebrow{opacity:0}
+.hero .card .nm{font-size:150px;font-weight:900;line-height:.95;margin-top:10px;opacity:0}
+.hero .card .ti{font-size:44px;font-weight:700;color:var(--lemon);margin-top:16px;opacity:0;line-height:1.1}
+.hero.b1 .card .eyebrow{animation:up .8s ease .3s forwards}
+.hero.b1 .card .nm{animation:slam .55s cubic-bezier(.2,1.4,.4,1) .5s forwards}
+.hero.b1 .card .ti{animation:up .8s ease 1.1s forwards}
+.chips{display:flex;flex-wrap:wrap;gap:18px;margin-top:34px}
+.chip{background:var(--mint);color:var(--black);border-radius:16px;padding:16px 24px;opacity:0;min-width:200px}
+.chip b{display:block;font-size:64px;font-weight:900;line-height:1;color:var(--ocean)}
+.chip span{font-size:24px;font-weight:600}
+.hero.b2 .chip.c1{animation:pop .6s cubic-bezier(.2,1.4,.4,1) .2s forwards}
+.hero.b2 .chip.c2{animation:pop .6s cubic-bezier(.2,1.4,.4,1) 1.6s forwards}
+.hero.b2 .chip.c3{animation:pop .6s cubic-bezier(.2,1.4,.4,1) 3.0s forwards}
+.hero.b3 .chip.c4{animation:pop .6s cubic-bezier(.2,1.4,.4,1) .2s forwards}
+.hero .quip{font-size:34px;font-weight:600;margin-top:30px;opacity:0;line-height:1.25}
+.hero.b3 .quip{animation:up .8s ease forwards}
+.hero .quip em{font-style:normal;color:var(--lagoon)}
 
-/* calendar flip */
-.cal{position:absolute;right:120px;top:90px;width:260px;z-index:3;perspective:800px;animation:fadeUp .7s ease .8s both}
-.cal-top{background:var(--watermelon);color:var(--black);font-weight:900;font-size:30px;text-align:center;padding:12px 0;border-radius:16px 16px 0 0;letter-spacing:.1em}
-.cal-page{background:var(--mint);color:var(--black);text-align:center;border-radius:0 0 16px 16px;height:190px;position:relative}
-.cal-page .d{font-size:130px;font-weight:900;line-height:190px}
-.cal-page .y{position:absolute;bottom:10px;left:0;right:0;font-size:22px;font-weight:700}
-.flip{position:absolute;inset:0;background:var(--mint);border-radius:0 0 16px 16px;transform-origin:top;display:grid;place-items:center;font-size:130px;font-weight:900;color:var(--black);backface-visibility:hidden}
-.flip.f1{animation:flipAway .5s ease-in 1.4s both}.flip.f2{animation:flipAway .5s ease-in 1.75s both}.flip.f3{animation:flipAway .5s ease-in 2.1s both}
-@keyframes flipAway{to{transform:rotateX(-100deg);opacity:0}}
+/* warrior parts (svg user units) */
+.cape{transform-origin:200px 250px;animation:cape 3s ease-in-out infinite}
+@keyframes cape{0%,100%{transform:skewX(-3deg)}50%{transform:skewX(4deg)}}
+.breath{animation:breath 3.2s ease-in-out infinite;transform-origin:200px 700px}
+@keyframes breath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.012)}}
+.armL{transform-origin:128px 272px}.armR{transform-origin:272px 272px}
+.staff{transform-origin:272px 452px;transform:rotate(14deg)}
+.sword{transform-origin:272px 452px;transform:rotate(-150deg)}
 
-/* empty repo + tumbleweed */
-.repo{position:absolute;left:100px;top:330px;width:560px;height:250px;border-radius:16px;background:var(--black);z-index:2;animation:fadeUp .8s ease 2.6s both;overflow:hidden}
-.repo .bar{height:52px;background:var(--grape);display:flex;align-items:center;gap:10px;padding:0 20px}
-.repo .dot{width:16px;height:16px;border-radius:50%;background:var(--mint);opacity:.6}
-.repo .path{margin-left:14px;font-size:20px;font-weight:600}
-.repo .empty{padding:34px 28px;font-size:30px;font-weight:600;color:var(--mint);opacity:.85}
-.repo .empty small{display:block;font-size:20px;font-weight:400;margin-top:10px;opacity:.75}
-.weed{position:absolute;bottom:14px;left:-120px;width:90px;height:90px;animation:roll 5s linear 3.4s infinite}
-@keyframes roll{0%{transform:translateX(0) rotate(0) translateY(0)}25%{transform:translateX(200px) rotate(260deg) translateY(-24px)}50%{transform:translateX(380px) rotate(520deg) translateY(0)}75%{transform:translateX(540px) rotate(780deg) translateY(-14px)}100%{transform:translateX(780px) rotate(1080deg) translateY(0)}}
+/* Lorraine — wizard */
+#lorraine .armR{transform:rotate(-12deg)}
+#lorraine .staff{transform:rotate(22deg)}
+#lorraine.b1 .armR{animation:staffArm 1.2s cubic-bezier(.3,1.4,.5,1) 1s forwards}
+#lorraine.b1 .staff{animation:staffTilt 1.2s cubic-bezier(.3,1.4,.5,1) 1s forwards}
+@keyframes staffArm{to{transform:rotate(-38deg)}}
+@keyframes staffTilt{to{transform:rotate(48deg)}}
+.orb{animation:orb 1.6s ease-in-out infinite}
+@keyframes orb{0%,100%{opacity:.75}50%{opacity:1}}
+#lorraine .runes{position:absolute;left:637px;top:365px;width:0;height:0}
+#lorraine .rune{position:absolute;left:-46px;top:-46px;width:92px;height:92px;border-radius:50%;background:var(--grape);border:5px solid var(--lagoon);
+  display:grid;place-items:center;font-size:44px;opacity:0;box-shadow:0 0 30px rgba(85,238,212,.5)}
+#lorraine.b2 .rune{animation:fadein 1s ease forwards,orbit 9s linear infinite}
+#lorraine .clones{position:absolute;left:150px;bottom:84px;width:456px;height:820px;pointer-events:none}
+#lorraine .clones svg{width:456px;height:820px}
+#lorraine .clones > div{position:absolute;inset:0;opacity:0}
+#lorraine.b3 .clones .k1{animation:clone1 1s ease forwards}
+#lorraine.b3 .clones .k2{animation:clone2 1s ease .3s forwards}
+@keyframes clone1{from{opacity:0;transform:none}to{opacity:.5;transform:translateX(-130px) scale(.85)}}
+@keyframes clone2{from{opacity:0;transform:none}to{opacity:.5;transform:translateX(150px) scale(.85)}}
 
-/* donut */
-.donut-wrap{position:absolute;left:760px;top:300px;width:420px;text-align:center;z-index:3;animation:fadeUp .8s ease 3.6s both}
-.donut{width:360px;height:360px;margin:0 auto;position:relative}
-.donut svg{width:100%;height:100%;transform:rotate(-90deg)}
-.donut .track{stroke:var(--grape);opacity:.55}
-.donut .known{stroke:var(--lagoon);stroke-dasharray:0 1000;animation:arc 1.6s cubic-bezier(.3,.8,.3,1) 4.2s forwards}
-@keyframes arc{to{stroke-dasharray:var(--len) 1000}}
-.donut .center{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
-.donut .pct{font-size:96px;font-weight:900;color:var(--lagoon);line-height:1}
-.donut .pct-l{font-size:22px;font-weight:600;margin-top:6px}
-.donut .q{position:absolute;font-size:46px;font-weight:900;color:var(--lemon);opacity:0;animation:qpop 2.4s ease-in-out infinite}
-.donut .q1{right:-6px;top:36px;animation-delay:5.6s}.donut .q2{left:-14px;top:150px;animation-delay:6.2s}.donut .q3{right:20px;bottom:10px;animation-delay:6.8s}
-@keyframes qpop{0%,100%{opacity:0;transform:scale(.4)}30%,70%{opacity:1;transform:scale(1) rotate(-10deg)}}
-.donut-cap{font-size:30px;font-weight:700;margin-top:22px}
-.donut-cap span{color:var(--lemon)}
+/* Lorena — speedrunner */
+#lorena .lines{position:absolute;inset:0;overflow:hidden}
+#lorena .lines i{position:absolute;height:6px;border-radius:3px;background:var(--mint);opacity:.35;animation:zoom .7s linear infinite}
+@keyframes zoom{from{transform:translateX(2000px)}to{transform:translateX(-600px)}}
+#lorena .runner{transform-origin:200px 700px;animation:run .36s ease-in-out infinite alternate}
+@keyframes run{from{transform:translateY(0) rotate(4deg)}to{transform:translateY(-16px) rotate(6deg)}}
+#lorena .legL{transform-origin:172px 480px;animation:legA .36s ease-in-out infinite alternate}
+#lorena .legR{transform-origin:228px 480px;animation:legA .36s ease-in-out infinite alternate-reverse}
+@keyframes legA{from{transform:rotate(28deg)}to{transform:rotate(-28deg)}}
+#lorena .armL{animation:legA .36s ease-in-out infinite alternate-reverse}
+#lorena .armR{animation:legA .36s ease-in-out infinite alternate}
+#lorena .phones{position:absolute;left:520px;top:220px}
+#lorena .ph{position:absolute;font-size:54px;opacity:0}
+#lorena.b2 .ph{animation:ring 1.4s ease-out infinite}
+#lorena.b3 .ph{animation:none;opacity:0}
+@keyframes ring{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.1)}}
+#lorena .insta{position:absolute;left:590px;top:190px;width:300px;height:420px;border-radius:16px;background:var(--dragon);color:var(--black);padding:22px;opacity:0}
+#lorena.b3 .insta{animation:stamp .6s cubic-bezier(.2,1.5,.4,1) .3s forwards}
+#lorena .insta .play{width:120px;height:120px;border-radius:50%;background:var(--black);margin:70px auto 26px;display:grid;place-items:center}
+#lorena .insta .play i{width:0;height:0;border-left:44px solid var(--dragon);border-top:28px solid transparent;border-bottom:28px solid transparent;margin-left:12px}
+#lorena .insta b{display:block;font-size:56px;font-weight:900;text-align:center;line-height:1}
+#lorena .insta span{display:block;text-align:center;font-size:24px;font-weight:700;margin-top:8px}
 
-/* falling leads */
-.sky{position:absolute;left:740px;top:0;width:460px;height:300px;z-index:2;pointer-events:none}
-.drop{position:absolute;top:-80px;font-size:40px;animation:fall 3.2s linear infinite;opacity:0}
-@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(400px) rotate(220deg);opacity:0}}
-.legend-line{position:absolute;left:100px;top:620px;font-size:40px;font-weight:600;z-index:3;max-width:620px;line-height:1.25;animation:fadeUp .8s ease 6.0s both}
-.legend-line em{color:var(--lemon);font-style:normal}
+/* Meisie — guru */
+#meisie .float{animation:lev 3.4s ease-in-out infinite}
+@keyframes lev{0%,100%{transform:translateY(0)}50%{transform:translateY(-34px)}}
+#meisie .armL{transform:rotate(38deg)}#meisie .armR{transform:rotate(-38deg)}
+#meisie .orbits{position:absolute;left:378px;top:440px;width:0;height:0}
+#meisie .ring{position:absolute;border:4px dashed rgba(216,246,200,.45);border-radius:50%;opacity:0}
+#meisie.b1 .ring{animation:fadein 1s ease 1s forwards,rot 14s linear infinite}
+#meisie.b1 .ring.r2{animation:fadein 1s ease 1s forwards,rot 20s linear infinite reverse}
+#meisie .tz{position:absolute;left:0;top:0;background:var(--lemon);color:var(--black);font-size:26px;font-weight:900;padding:8px 14px;border-radius:8px;opacity:0;white-space:nowrap}
+#meisie.b2 .tz{animation:fadein .6s ease forwards,orbit 12s linear infinite}
+.halo{animation:halo 2.4s ease-in-out infinite}
+@keyframes halo{0%,100%{opacity:.6}50%{opacity:1}}
 
-/* May mystery */
-.may{position:absolute;right:100px;top:370px;width:560px;height:400px;border-radius:16px;background:var(--grape);z-index:2;overflow:hidden;animation:fadeUp .8s ease 7.2s both}
-.mist{position:absolute;left:-40%;width:180%;height:120px;border-radius:50%;background:radial-gradient(ellipse,rgba(216,246,200,.35),transparent 70%);filter:blur(16px)}
-.mist.m1{top:220px;animation:drift 7s ease-in-out infinite alternate}
-.mist.m2{top:290px;animation:drift 9s ease-in-out infinite alternate-reverse}
-.mist.m3{top:150px;animation:drift 11s ease-in-out infinite alternate;opacity:.6}
-@keyframes drift{from{transform:translateX(-12%)}to{transform:translateX(12%)}}
-.may .label{position:absolute;left:40px;top:34px;color:var(--lemon)}
-.may .num{position:absolute;left:40px;top:80px;font-size:180px;font-weight:900;line-height:1;color:var(--mint)}
-.may .txt{position:absolute;left:40px;top:280px;right:40px;font-size:30px;font-weight:600;line-height:1.25}
-.may .magic{position:absolute;right:30px;top:170px;font-size:28px;font-weight:900;color:var(--black);background:var(--lemon);padding:10px 22px;border-radius:8px;transform:rotate(-4deg);animation:stamp .5s cubic-bezier(.2,1.6,.4,1) 9.6s both}
-@keyframes stamp{from{opacity:0;transform:scale(2.4) rotate(-14deg)}to{opacity:1;transform:scale(1) rotate(-4deg)}}
-.spark{position:absolute;font-size:30px;opacity:0;animation:twinkle 1.8s ease-in-out infinite}
-@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.1)}}
+/* Tica — adventurer */
+#tica .card{left:700px;right:auto;width:680px}
+#tica .portal{position:absolute;left:1440px;bottom:70px;width:360px;height:520px;opacity:0}
+#tica.b2 .portal{animation:up 1s ease forwards}
+#tica .portal .swirl{animation:rot 6s linear infinite;transform-origin:180px 300px}
+#tica .walker{position:absolute;bottom:84px;left:520px;opacity:0}
+#tica.b2 .walker{animation:walk 4.2s linear forwards}
+@keyframes walk{0%{opacity:0;transform:translateX(0)}10%{opacity:1}85%{opacity:1;transform:translateX(860px) scale(.85)}100%{opacity:0;transform:translateX(940px) scale(.6)}}
+#tica .walker svg{animation:bobs .5s ease-in-out infinite}
+.lantern{animation:swing 2.2s ease-in-out infinite;transform-origin:128px 470px}
+@keyframes swing{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+#tica .pct{position:absolute;left:1470px;top:300px;background:var(--lemon);color:var(--black);font-size:110px;font-weight:900;padding:6px 30px;border-radius:16px;opacity:0;z-index:3}
+#tica.b3 .pct{animation:stamp .6s cubic-bezier(.2,1.6,.4,1) forwards}
 
-/* detective squad */
-.squad{position:absolute;left:100px;right:100px;bottom:46px;display:flex;align-items:flex-end;gap:26px;z-index:4}
-.squad-label{font-size:22px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lagoon);margin-right:16px;width:330px;align-self:center;line-height:1.25;animation:fadeUp .7s ease 10.6s both}
-.det{position:relative;width:118px;opacity:0;animation:peek .7s cubic-bezier(.2,1.3,.4,1) both}
-.det img{width:118px;height:118px;border-radius:50%;object-fit:cover;border:5px solid var(--mint);filter:grayscale(.85) contrast(1.05);display:block}
-.det .hat{position:absolute;left:50%;top:-34px;transform:translateX(-50%);font-size:52px}
-.det .glass{position:absolute;right:-26px;bottom:-6px;font-size:58px;transform-origin:20% 80%;animation:search 1.6s ease-in-out infinite}
-.det .nm{font-size:20px;font-weight:700;text-align:center;margin-top:8px}
-@keyframes peek{from{opacity:0;transform:translateY(160px)}to{opacity:1;transform:none}}
-@keyframes search{0%,100%{transform:rotate(-14deg) translate(0,0)}50%{transform:rotate(12deg) translate(-8px,-10px)}}
-.det:nth-of-type(1){animation-delay:10.9s}.det:nth-of-type(2){animation-delay:11.05s}.det:nth-of-type(3){animation-delay:11.2s}
-.det:nth-of-type(4){animation-delay:11.35s}.det:nth-of-type(5){animation-delay:11.5s}.det:nth-of-type(6){animation-delay:11.65s}
-.det:nth-of-type(2) .glass{animation-delay:.3s}.det:nth-of-type(3) .glass{animation-delay:.6s}.det:nth-of-type(4) .glass{animation-delay:.2s}.det:nth-of-type(5) .glass{animation-delay:.5s}.det:nth-of-type(6) .glass{animation-delay:.8s}
-.clue{font-size:26px;font-weight:600;color:var(--mint);opacity:.9;margin-left:auto;max-width:400px;text-align:right;line-height:1.3;align-self:center;animation:fadeUp .7s ease 12.2s both}
+/* Anthonia — crafter */
+#anthonia .armR{animation:hammer .9s cubic-bezier(.5,0,.6,1) infinite}
+@keyframes hammer{0%,55%,100%{transform:rotate(-115deg)}80%{transform:rotate(-38deg)}}
+#anthonia .sparks{position:absolute;left:729px;top:825px}
+#anthonia .sp{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--lemon);box-shadow:0 0 12px var(--tangerine);opacity:0;animation:spark .9s ease-out infinite}
+@keyframes spark{0%,70%{opacity:0;transform:translate(0,0)}74%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y))}}
+#anthonia .crafts{position:absolute;left:720px;top:760px}
+#anthonia .cr{position:absolute;width:110px;height:110px;border-radius:16px;display:grid;place-items:center;font-size:56px;opacity:0}
+#anthonia.b2 .cr{animation:craft 2.7s cubic-bezier(.2,.8,.3,1) infinite}
+@keyframes craft{0%{opacity:0;transform:translate(0,0) scale(.3) rotate(0)}15%{opacity:1}70%{opacity:1;transform:translate(var(--x),var(--y)) scale(1) rotate(var(--r))}100%{opacity:0;transform:translate(var(--x),calc(var(--y) - 60px)) scale(1) rotate(var(--r))}}
+#anthonia .mails{position:absolute;left:740px;top:720px;z-index:5}
+#anthonia .mail{position:absolute;font-size:64px;opacity:0}
+#anthonia.b3 .mail{animation:mail 2.2s ease-in infinite}
+@keyframes mail{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(1200px,var(--y)) rotate(20deg)}}
 
-/* subtitles (narration) */
-.sub{position:absolute;left:50%;transform:translateX(-50%);bottom:-80px;z-index:60;background:rgba(0,0,0,.78);color:var(--mint);font-size:30px;font-weight:600;padding:12px 26px;border-radius:8px;white-space:nowrap;transition:bottom .4s ease}
-body.subs .slide.active .sub{bottom:22px}
+/* Colleen — tuition warrior */
+#colleen .armR{transform:rotate(-8deg)}
+#colleen.b3 .armR{animation:windArm .9s cubic-bezier(.3,0,.3,1) forwards}
+#colleen.b3 .sword{animation:windSw .9s cubic-bezier(.3,0,.3,1) forwards}
+@keyframes windArm{to{transform:rotate(-150deg)}}
+@keyframes windSw{to{transform:rotate(-90deg)}}
+#colleen.b4 .armR{animation:strikeArm .22s cubic-bezier(.7,0,1,.6) forwards}
+#colleen.b4 .sword{animation:strikeSw .22s cubic-bezier(.7,0,1,.6) forwards}
+@keyframes strikeArm{from{transform:rotate(-150deg)}to{transform:rotate(-62deg)}}
+@keyframes strikeSw{from{transform:rotate(-90deg)}to{transform:rotate(19deg)}}
+#colleen .log{position:absolute;left:520px;bottom:96px;width:620px;height:200px;opacity:0}
+#colleen.b3 .log{animation:logIn .9s cubic-bezier(.2,1.2,.4,1) forwards}
+@keyframes logIn{from{opacity:0;transform:translateX(500px) rotate(40deg)}to{opacity:1;transform:none}}
+#colleen .half{position:absolute;top:0;width:310px;height:200px;overflow:hidden}
+#colleen .half.l{left:0}#colleen .half.r{left:310px}
+#colleen .half svg{position:absolute;top:0;width:620px;height:200px}
+#colleen .half.l svg{left:0}#colleen .half.r svg{left:-310px}
+#colleen.b4 .half.l{animation:splitL 1.1s cubic-bezier(.2,.8,.3,1) .2s forwards}
+#colleen.b4 .half.r{animation:splitR 1.1s cubic-bezier(.2,.8,.3,1) .2s forwards}
+@keyframes splitL{to{transform:translate(-90px,40px) rotate(-14deg)}}
+@keyframes splitR{to{transform:translate(260px,-40px) rotate(24deg)}}
+#colleen .chipwood{position:absolute;left:830px;bottom:200px}
+#colleen .cw{position:absolute;width:22px;height:12px;border-radius:4px;background:var(--tangerine);opacity:0}
+#colleen.b4 .cw{animation:chipf 1s cubic-bezier(.2,.8,.3,1) .2s forwards}
+@keyframes chipf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+#colleen .card{top:130px}
+#colleen .verdict{position:absolute;left:900px;top:660px;background:var(--watermelon);color:var(--black);font-size:52px;font-weight:900;padding:12px 30px;border-radius:16px;opacity:0;white-space:nowrap}
+#colleen.b4 .verdict{animation:stamp .5s cubic-bezier(.2,1.6,.4,1) .7s forwards}
+
+/* ---------- reps ---------- */
+#reps .t{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:76px;font-weight:900;opacity:0;line-height:1.1}
+#reps .t span{color:var(--lemon)}
+#reps.b1 .t{animation:up 1.2s ease forwards}
+#reps .riders{position:absolute;left:0;bottom:240px;opacity:0}
+#reps.b1 .riders{animation:ride 9s linear forwards}
+@keyframes ride{0%{opacity:0;transform:translateX(-900px)}10%{opacity:1}100%{opacity:1;transform:translateX(1500px)}}
+#reps .riders svg{animation:bobs .45s ease-in-out infinite}
+
+/* ---------- finale ---------- */
+#finale .rowf{position:absolute;top:220px;width:600px;text-align:center;opacity:0}
+#finale .rowf b{display:block;font-size:150px;font-weight:900;line-height:1}
+#finale .rowf span{font-size:40px;font-weight:700}
+#finale .f1{left:60px}#finale .f1 b{color:var(--lemon)}
+#finale .f2{left:660px}#finale .f2 b{color:var(--lagoon)}
+#finale .f3{left:1260px}#finale .f3 b{color:var(--watermelon)}
+#finale.b1 .f1,#finale.b2 .f2,#finale.b3 .f3{animation:slam .55s cubic-bezier(.2,1.4,.4,1) forwards}
+#finale .zero{position:absolute;left:0;right:0;top:540px;text-align:center;opacity:0}
+#finale .zero b{display:block;font-size:170px;font-weight:900;color:var(--mint);line-height:1}
+#finale .zero span{display:block;font-size:46px;font-weight:700}
+#finale.b4 .zero{animation:up 1s ease forwards}
+#finale .nostar{position:absolute;left:1180px;top:560px;width:160px;height:160px;opacity:0}
+#finale.b4 .nostar{animation:pop .6s ease 1.4s forwards}
+
+/* ---------- end ---------- */
+#end .t{position:absolute;left:0;right:0;top:140px;text-align:center;font-size:130px;opacity:0}
+#end .t span{color:var(--lagoon);display:block}
+#end.b1 .t{animation:up 1.4s ease forwards}
+#end .credits{position:absolute;left:0;right:0;top:440px;text-align:center;font-size:30px;font-weight:600;opacity:0;line-height:1.5}
+#end.b1 .credits{animation:up 1s ease 2.4s forwards}
+#end .credits b{color:var(--lemon)}
+#end .fellow{position:absolute;left:0;right:0;bottom:84px;display:flex;justify-content:center;gap:16px;opacity:0}
+#end.b1 .fellow{animation:up 1.4s ease 1s forwards}
+#end .fellow svg{width:211px;height:380px;animation:march 1.1s ease-in-out infinite}
+#end .fellow svg:nth-child(even){animation-delay:.55s}
+@keyframes march{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* ---------- post credits ---------- */
+#post .glow{position:absolute;left:50%;top:50%;width:700px;height:420px;margin:-210px 0 0 -350px;border-radius:50%;background:radial-gradient(ellipse,rgba(85,238,212,.25),transparent 70%);opacity:0}
+#post.b1 .glow{animation:fadein 2s ease forwards}
+#post .t{position:absolute;left:0;right:0;top:380px;text-align:center;font-size:110px;opacity:0}
+#post .t span{color:var(--lemon)}
+#post .t span.bn{color:inherit}
+#post.b1 .t{animation:up 1.4s ease 3.2s forwards}
+#post .replay{position:absolute;left:50%;top:680px;transform:translateX(-50%);background:var(--lemon);color:var(--black);border:0;font:inherit;font-size:30px;font-weight:700;
+  padding:16px 34px;border-radius:16px;cursor:pointer;opacity:0;pointer-events:none}
+#post.done .replay{opacity:1;pointer-events:auto;transition:opacity .8s}
+#post .replay:hover{background:var(--dragon)}
 
 /* controls */
-#ui{position:fixed;right:20px;bottom:16px;display:flex;gap:10px;z-index:100;font-family:"Rund Display",sans-serif}
-#ui button{font:inherit;font-size:16px;font-weight:700;background:var(--base);color:var(--mint);border:2px solid var(--mint);border-radius:8px;padding:8px 14px;cursor:pointer;opacity:.55;transition:opacity .2s}
+#ui{position:fixed;right:18px;bottom:14px;display:flex;gap:8px;z-index:100;transition:opacity .4s}
+#ui button{font-family:"Rund Display",sans-serif;font-size:16px;font-weight:700;background:var(--base);color:var(--mint);border:2px solid var(--mint);border-radius:8px;padding:8px 14px;cursor:pointer;opacity:.6}
 #ui button:hover{opacity:1}
-body.idle #ui,body.idle #counter{opacity:0;transition:opacity .6s}
-#ui,#counter{transition:opacity .3s}
-#counter{position:fixed;left:20px;bottom:20px;z-index:100;font-size:16px;font-weight:700;color:var(--mint);opacity:.55}
-
-@media (prefers-reduced-motion: reduce){*{animation-duration:.01s !important;animation-delay:0s !important;animation-iteration-count:1 !important}}
+body.idle #ui{opacity:0}
+@media (prefers-reduced-motion: reduce){.mt,.mist,.grain,.scene.on .land{animation:none !important}}
 </style>
 </head>
 <body>
-<div id="viewport"><div id="stage">
+<div id="viewport"><div id="stage"><div id="shaker">
 
-  <!-- ===================== SLIDE 1 ===================== -->
-  <section class="slide active" id="s1" data-sub="In a world… where 84% of leads came from nowhere…">
-    <div class="spot"></div><div class="spot two"></div>
-    <div class="studio"><div class="studio-inner">
-      <div class="studio-mark">b</div>
-      <div class="studio-text"><span class="b">bina</span> growth pictures presents</div>
-    </div></div>
-    <div class="flash"></div>
-
-    <div class="trailer">
-      <p class="t1">In a world… where 84% of leads came from nowhere…</p>
-      <p class="t2">one team dared to ask:</p>
-      <p class="t4">“But where did they actually come from?”</p>
-    </div>
-
-    <div class="title-wrap shake">
-      <h1 class="title">bina: the year we<br><span class="accent">stopped guessing</span></h1>
-      <div class="year">2026</div>
-    </div>
-
-    <div class="cast-head label">Starring</div>
-    <div class="cast">
-      <div class="star"><img src="team/lorraine.jpg" alt="Lorraine"><div class="n">Lorraine</div><div class="r">The Ultrabrain</div></div>
-      <div class="star"><img src="team/lorena.jpg" alt="Lorena"><div class="n">Lorena</div><div class="r">The Speedrunner</div></div>
-      <div class="star"><img src="team/meisie.jpg" alt="Meisie"><div class="n">Meisie</div><div class="r">The Guru</div></div>
-      <div class="star"><img src="team/tica.jpg" alt="Tica"><div class="n">Tica</div><div class="r">The Adventurer</div></div>
-      <div class="star"><img src="team/anthonia.jpg" alt="Anthonia"><div class="n">Anthonia</div><div class="r">The Crafter</div></div>
-      <div class="star"><img src="team/colleen.jpg" alt="Colleen"><div class="n">Colleen</div><div class="r">The Tuition Warrior</div></div>
-    </div>
-
-    <div class="rating"><b>RATED E FOR EVERYONE</b>Contains scenes of intense spreadsheet action.</div>
-    <div class="vignette"></div><div class="grain"></div>
-    <div class="sub">In a world… where 84% of leads came from nowhere…</div>
+  <section class="scene" id="studio">
+    <div class="rays"></div>
+    <div class="mark">b</div>
+    <div class="txt"><span class="bn">bina</span> growth pictures presents</div>
   </section>
 
-  <!-- ===================== SLIDE 2 ===================== -->
-  <section class="slide" id="s2" data-sub="Spring, 2026. Legend says the leads fell from the sky.">
-    <div class="dim"></div>
-
-    <div class="act">
-      <div class="label">Act I</div>
-      <h2>The dark ages <span class="moon">🌑</span></h2>
-    </div>
-
-    <div class="cal">
-      <div class="cal-top">APRIL</div>
-      <div class="cal-page">
-        <div class="d">7</div><div class="y">2026</div>
-        <div class="flip f3">4</div><div class="flip f2">2</div><div class="flip f1">1</div>
-      </div>
-    </div>
-
-    <div class="repo">
-      <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="path">bina-gtm / automations</span></div>
-      <div class="empty">0 automations. 0 dashboards.<small>Lead source: ¯\_(ツ)_/¯<br>Strategy: just vibes.</small></div>
-      <svg class="weed" viewBox="0 0 100 100" aria-hidden="true">
-        <g fill="none" stroke="#FF8A3D" stroke-width="4" stroke-linecap="round">
-          <circle cx="50" cy="50" r="38"/><path d="M18 40c20-14 44-12 64 6M20 62c18 8 40 10 60-8M36 16c-6 22-2 48 12 70M64 14c8 24 4 50-12 72M14 52c24-4 48 4 72 0"/>
-        </g>
-      </svg>
-    </div>
-
-    <div class="sky" aria-hidden="true">
-      <span class="drop" style="left:20px;animation-delay:4.6s">👪</span>
-      <span class="drop" style="left:140px;animation-delay:5.4s">❓</span>
-      <span class="drop" style="left:260px;animation-delay:6.0s">👪</span>
-      <span class="drop" style="left:380px;animation-delay:6.8s">❓</span>
-      <span class="drop" style="left:80px;animation-delay:7.6s">❓</span>
-      <span class="drop" style="left:320px;animation-delay:8.3s">👪</span>
-    </div>
-
-    <div class="donut-wrap">
-      <div class="donut">
-        <svg viewBox="0 0 200 200" aria-hidden="true">
-          <circle class="track" cx="100" cy="100" r="80" fill="none" stroke-width="34"/>
-          <circle class="known" cx="100" cy="100" r="80" fill="none" stroke-width="34" style="--len:80.4"/>
-        </svg>
-        <div class="center"><div><div class="pct" data-count="16">0%</div><div class="pct-l">of leads tracked</div></div></div>
-        <span class="q q1">?</span><span class="q q2">?</span><span class="q q3">?</span>
-      </div>
-      <div class="donut-cap">The other <span>84%</span>? No idea.</div>
-    </div>
-
-    <div class="legend-line">Legend says they <em>fell from the sky.</em></div>
-
-    <div class="may">
-      <div class="mist m3"></div><div class="mist m1"></div><div class="mist m2"></div>
-      <div class="label">Then, in May…</div>
-      <div class="num" data-count="182">0</div>
-      <div class="txt">families appeared from the mist. Nobody knows why. Scholars still debate it.</div>
-      <span class="spark" style="left:420px;top:60px;animation-delay:9.2s">✨</span>
-      <span class="spark" style="left:480px;top:150px;animation-delay:9.8s">✨</span>
-      <span class="spark" style="left:360px;top:120px;animation-delay:10.3s">✨</span>
-      <div class="magic">brand magic ✨</div>
-    </div>
-
-    <div class="squad">
-      <div class="squad-label">The detective squad<br>(pre-tracking)</div>
-      <div class="det"><img src="team/lorraine.jpg" alt="Lorraine"><span class="glass">🔍</span><div class="nm">Lorraine</div></div>
-      <div class="det"><img src="team/lorena.jpg" alt="Lorena"><span class="glass">🔍</span><div class="nm">Lorena</div></div>
-      <div class="det"><img src="team/meisie.jpg" alt="Meisie"><span class="glass">🔍</span><div class="nm">Meisie</div></div>
-      <div class="det"><img src="team/tica.jpg" alt="Tica"><span class="glass">🔍</span><div class="nm">Tica</div></div>
-      <div class="det"><img src="team/anthonia.jpg" alt="Anthonia"><span class="glass">🔍</span><div class="nm">Anthonia</div></div>
-      <div class="det"><img src="team/colleen.jpg" alt="Colleen"><span class="glass">🔍</span><div class="nm">Colleen</div></div>
-      <div class="clue">Clues found: 54 of 348.<br>Case status: very open.</div>
-    </div>
-
-    <div class="vignette"></div><div class="grain"></div>
-    <div class="sub">Spring, 2026. Legend says the leads fell from the sky.</div>
+  <section class="scene" id="world" data-land="#632AA8,#000,#1C1C1C,#025EB9,#000">
+    <div class="line l1">In a world… where 84% of leads came from nowhere…</div>
+    <div class="line l2">one team dared to ask…</div>
+    <div class="line l3">“But where did they actually come from?”</div>
   </section>
 
+  <section class="scene" id="title" data-land="#000,#632AA8,#1C1C1C,#025EB9,#000">
+    <div class="embers"></div>
+    <h1 class="t big"><span>bina: the year we</span><span class="a">stopped guessing</span></h1>
+    <div class="yr">2026</div>
+  </section>
+
+  <section class="scene" id="act1" data-land="#000,#1C1C1C,#1C1C1C,#632AA8,#000">
+    <div class="head"><div class="eyebrow">Act I</div><div class="big">The dark ages</div></div>
+    <div class="falls"></div>
+    <svg class="map" viewBox="0 0 1240 640" aria-hidden="true">
+      <rect x="0" y="0" width="1240" height="640" rx="16" fill="#D8F6C8"/>
+      <rect x="16" y="16" width="1208" height="608" rx="10" fill="none" stroke="#000" stroke-width="3" stroke-dasharray="14 10"/>
+      <text x="620" y="74" text-anchor="middle" font-family="Rund Display,sans-serif" font-size="40" font-weight="900" fill="#000" letter-spacing="4">THE KNOWN WORLD OF LEADS</text>
+      <path d="M140 200 C260 120 420 150 470 230 C540 330 470 450 360 500 C250 545 140 500 110 400 C85 320 80 250 140 200Z" fill="#000" opacity=".08"/>
+      <path d="M560 160 C760 90 1010 120 1120 230 C1190 330 1150 470 1010 540 C850 600 650 590 560 500 C470 410 470 230 560 160Z" fill="#632AA8" opacity=".85"/>
+      <g class="charted"><path d="M170 230 C260 170 380 190 420 260 C460 330 410 420 330 455 C250 490 170 450 150 380 C135 320 130 270 170 230Z" fill="#55EED4"/>
+      <text x="290" y="320" text-anchor="middle" font-family="Rund Display,sans-serif" font-size="64" font-weight="900" fill="#000">16%</text>
+      <text x="290" y="360" text-anchor="middle" font-family="Rund Display,sans-serif" font-size="26" font-weight="700" fill="#000">CHARTED</text></g>
+      <text x="830" y="320" text-anchor="middle" font-family="Rund Display,sans-serif" font-size="96" font-weight="900" fill="#FFE916">84%</text>
+      <text x="830" y="370" text-anchor="middle" font-family="Rund Display,sans-serif" font-size="28" font-weight="700" fill="#D8F6C8">HERE BE UNKNOWN LEADS</text>
+      <g class="dragon"><path d="M0 40 C40 0 80 -10 120 10 L160 -20 L150 20 C190 30 200 60 170 70 L130 60 C110 90 60 90 30 70 L-20 90 L0 55Z" fill="#000"/><circle cx="150" cy="30" r="5" fill="#FFE916"/></g>
+      <g fill="none" stroke="#000" stroke-width="3"><circle cx="1130" cy="540" r="44"/><path d="M1130 486 L1130 594 M1076 540 L1184 540"/></g>
+      <text x="1130" y="478" text-anchor="middle" font-family="Rund Display,sans-serif" font-size="24" font-weight="900" fill="#000">N</text>
+    </svg>
+    <div class="may"><div class="n" data-to="182" data-beat="3" data-delay="700">0</div><div class="c">families emerged from the mist</div></div>
+    <div class="fams"></div>
+    <div class="magic">brand magic ✨</div>
+  </section>
+
+  <section class="scene" id="act2" data-land="#000,#025EB9,#1C1C1C,#632AA8,#000">
+    <div class="head"><div class="eyebrow">Act II</div><div class="big">The awakening</div></div>
+    <div class="stats">
+      <div class="row r1"><div class="n" data-to="237" data-from="87" data-beat="2" data-delay="200">87</div><div class="l">enquiries in July (June: 87)</div></div>
+      <div class="row r2"><div class="n" data-to="33" data-beat="2" data-delay="1700">0</div><div class="l">families signed in one month</div></div>
+    </div>
+    <div class="banner">100% tracked</div>
+  </section>
+
+  <section class="scene" id="heroes" data-land="#025EB9,#000,#1C1C1C,#632AA8,#000">
+    <div class="t">Every age needs its <span>heroes</span></div>
+    <div class="shields"></div>
+  </section>
+
+  <section class="scene hero" id="lorraine" data-land="#632AA8,#000,#1C1C1C,#025EB9,#000">
+    <div class="clones"></div>
+    <div class="fig"></div>
+    <div class="runes"></div>
+    <div class="card">
+      <div class="eyebrow">Hero I of VI</div>
+      <div class="nm">Lorraine</div>
+      <div class="ti">The Ultrabrain behind all automations</div>
+      <div class="chips">
+        <div class="chip c1"><b data-to="433" data-beat="2" data-delay="200">0</b><span>spells (code changes)</span></div>
+        <div class="chip c2"><b data-to="130" data-beat="2" data-delay="1600">0</b><span>automations raised</span></div>
+        <div class="chip c3"><b data-to="75" data-beat="2" data-delay="3000">0</b><span>running right now</span></div>
+      </div>
+      <div class="quip">Scholars believe she may be <em>at least three people.</em></div>
+    </div>
+  </section>
+
+  <section class="scene hero" id="lorena" data-land="#025EB9,#000,#1C1C1C,#632AA8,#000">
+    <div class="lines"></div>
+    <div class="fig"></div>
+    <div class="phones"></div>
+    <div class="insta"><div class="play"><i></i></div><b>1,809</b><span>views · our most-watched Reel</span></div>
+    <div class="card">
+      <div class="eyebrow">Hero II of VI</div>
+      <div class="nm">Lorena</div>
+      <div class="ti">The Americas Admissions Speedrunner</div>
+      <div class="chips">
+        <div class="chip c1"><b data-to="1913" data-beat="2" data-delay="200">0</b><span>calls answered · #1 on the team</span></div>
+        <div class="chip c2"><b data-to="182" data-beat="2" data-delay="1600">0</b><span>recorded sales calls</span></div>
+      </div>
+      <div class="quip">Admissions by day. <em>Influencer by night.</em></div>
+    </div>
+  </section>
+
+  <section class="scene hero" id="meisie" data-land="#FF8A3D,#000,#1C1C1C,#632AA8,#000">
+    <div class="orbits"></div>
+    <div class="fig"></div>
+    <div class="card">
+      <div class="eyebrow">Hero III of VI</div>
+      <div class="nm">Meisie</div>
+      <div class="ti">The EMEA Admissions Guru</div>
+      <div class="chips">
+        <div class="chip c1"><b data-to="1494" data-beat="2" data-delay="200">0</b><span>calls answered</span></div>
+        <div class="chip c2"><b>∞</b><span>time zones (approx.)</span></div>
+      </div>
+      <div class="quip">Calm. Wise. <em>Always awake on the right continent.</em></div>
+    </div>
+  </section>
+
+  <section class="scene hero" id="tica" data-land="#64E27B,#000,#1C1C1C,#025EB9,#000">
+    <div class="fig"></div>
+    <svg class="portal" viewBox="0 0 360 520" aria-hidden="true">
+      <defs><radialGradient id="pg"><stop offset="0" stop-color="#55EED4"/><stop offset=".7" stop-color="#025EB9"/><stop offset="1" stop-color="#000"/></radialGradient></defs>
+      <path d="M20 520 L20 200 C20 70 340 70 340 200 L340 520Z" fill="#000"/>
+      <path d="M50 520 L50 210 C50 110 310 110 310 210 L310 520Z" fill="url(#pg)"/>
+      <g class="swirl" fill="none" stroke="#D8F6C8" stroke-width="5" opacity=".5"><path d="M180 300 m-90 0 a90 90 0 1 1 180 0"/><path d="M180 300 m-55 0 a55 55 0 1 0 110 0"/></g>
+      <text x="180" y="62" text-anchor="middle" font-family="Rund Display,sans-serif" font-size="30" font-weight="900" fill="#FFE916">bina ADVENTURE</text>
+    </svg>
+    <div class="walkers"></div>
+    <div class="pct">41%</div>
+    <div class="card">
+      <div class="eyebrow">Hero IV of VI</div>
+      <div class="nm">Tica</div>
+      <div class="ti">The Admissions and <span class="bn">bina</span> Adventurer</div>
+      <div class="chips">
+        <div class="chip c1"><b data-to="145" data-beat="2" data-delay="200">0</b><span><span class="bn">bina</span> Adventures</span></div>
+        <div class="chip c2"><b data-to="60" data-beat="2" data-delay="1600">0</b><span>families joined after</span></div>
+      </div>
+      <div class="quip"><em>41%</em> never turned back.</div>
+    </div>
+  </section>
+
+  <section class="scene hero" id="anthonia" data-land="#FE49C1,#000,#1C1C1C,#632AA8,#000">
+    <div class="fig"></div>
+    <div class="crafts"></div>
+    <div class="sparks"></div>
+    <div class="card">
+      <div class="eyebrow">Hero V of VI</div>
+      <div class="nm">Anthonia</div>
+      <div class="ti">The Marketing Crafter</div>
+      <div class="chips">
+        <div class="chip c1"><b data-to="85" data-beat="2" data-delay="200">0</b><span>Instagram posts</span></div>
+        <div class="chip c2"><b data-to="36" data-beat="2" data-delay="1600">0</b><span>Reels</span></div>
+        <div class="chip c3"><b data-to="55616" data-beat="2" data-delay="3000">0</b><span>views</span></div>
+        <div class="chip c4"><b>9</b><span>newsletters → 1,582 families</span></div>
+      </div>
+    </div>
+    <div class="mails"></div>
+  </section>
+
+  <section class="scene hero" id="colleen" data-land="#FF7A71,#000,#1C1C1C,#632AA8,#000">
+    <div class="fig"></div>
+    <div class="log">
+      <div class="half l"><svg viewBox="0 0 620 200"><use href="#logArt"/></svg></div>
+      <div class="half r"><svg viewBox="0 0 620 200"><use href="#logArt"/></svg></div>
+    </div>
+    <div class="chipwood"></div>
+    <div class="verdict">REQUEST DENIED</div>
+    <div class="card">
+      <div class="eyebrow">Hero VI of VI</div>
+      <div class="nm">Colleen</div>
+      <div class="ti">The Tuition Warrior</div>
+      <div class="chips">
+        <div class="chip c1"><b data-to="831" data-beat="2" data-delay="200">0</b><span>emails sent from tuition@</span></div>
+        <div class="chip c2"><b data-to="238" data-beat="2" data-delay="1600">0</b><span>family requests answered</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="reps" data-land="#1C1C1C,#000,#1C1C1C,#632AA8,#000">
+    <div class="t">And to the other reps<br>who <span>rode beside them</span>…</div>
+    <div class="riders"></div>
+  </section>
+
+  <section class="scene" id="finale" data-land="#000,#632AA8,#1C1C1C,#025EB9,#000">
+    <div class="rowf f1"><b>$2.46M</b><span>collected</span></div>
+    <div class="rowf f2"><b>1,887</b><span>families enquired</span></div>
+    <div class="rowf f3"><b>119</b><span>families signed</span></div>
+    <div class="zero"><b>0</b><span>leads fell from the sky</span></div>
+  </section>
+
+  <section class="scene" id="end" data-land="#FF8A3D,#632AA8,#1C1C1C,#000,#000">
+    <h2 class="t big">2026<span>the year we stopped guessing</span></h2>
+    <div class="credits">Starring <b>Lorraine</b> · <b>Lorena</b> · <b>Meisie</b> · <b>Tica</b> · <b>Anthonia</b> · <b>Colleen</b><br>and the reps who rode beside them</div>
+    <div class="fellow"></div>
+  </section>
+
+  <section class="scene" id="post">
+    <div class="glow"></div>
+    <h2 class="t big"><span class="bn">bina</span> 2027<br><span>turning the volume up</span></h2>
+    <button class="replay" type="button">↻ Watch again</button>
+  </section>
+
+  <div id="flash"></div>
+</div>
+  <div class="vig"></div><div class="grain"></div>
+  <div class="bar top"></div>
+  <div class="bar bot"><div id="sub"></div></div>
+
+  <div id="start">
+    <div>
+      <div class="mark">b</div>
+      <h1><span class="bn" style="color:inherit">bina</span>: the year we<br><span>stopped guessing</span></h1>
+      <p>A 2026 growth blockbuster · 4 minutes · sound on 🔊</p>
+      <button class="play" type="button">▶ Play the movie</button>
+    </div>
+  </div>
 </div></div>
 
-<div id="counter">1 / 2</div>
 <div id="ui">
-  <button id="prev" aria-label="Previous slide">←</button>
-  <button id="replay" aria-label="Replay slide">↻ Replay</button>
-  <button id="subs" aria-label="Toggle subtitles">CC</button>
-  <button id="next" aria-label="Next slide">→</button>
+  <button id="bPrev" type="button" aria-label="Previous scene">⏮</button>
+  <button id="bPause" type="button" aria-label="Pause">⏸</button>
+  <button id="bNext" type="button" aria-label="Next scene">⏭</button>
+  <button id="bMute" type="button" aria-label="Mute">🔊</button>
 </div>
+
+<!-- shared art: the carved log -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="logArt">
+      <rect x="40" y="30" width="560" height="140" rx="70" fill="#FF8A3D"/>
+      <ellipse cx="60" cy="100" rx="40" ry="70" fill="#F24500"/>
+      <ellipse cx="60" cy="100" rx="26" ry="46" fill="#FF8A3D"/>
+      <ellipse cx="60" cy="100" rx="12" ry="22" fill="#F24500"/>
+      <path d="M120 48 C220 40 300 58 420 46 M140 154 C260 162 380 142 560 154 M480 70 C520 66 550 74 580 70" stroke="#F24500" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <rect x="96" y="66" width="480" height="70" rx="14" fill="#F24500" opacity=".35"/>
+      <g font-family="Rund Display,sans-serif" font-size="50" font-weight="900" letter-spacing="2">
+        <text x="296" y="122" text-anchor="end" fill="#D8F6C8" opacity=".55">REFUND</text>
+        <text x="294" y="119" text-anchor="end" fill="#1C1C1C">REFUND</text>
+        <text x="328" y="122" fill="#D8F6C8" opacity=".55">REQUEST</text>
+        <text x="326" y="119" fill="#1C1C1C">REQUEST</text>
+      </g>
+    </g>
+  </defs>
+</svg>
 
 <script>
 (() => {
-  const stage = document.getElementById('stage');
-  const slides = [...document.querySelectorAll('.slide')];
-  const counter = document.getElementById('counter');
-  let i = 0, timers = [];
+/* ================= data ================= */
+const DUR = {"act1-1":4.55,"act1-2":8.94,"act1-3":6.05,"act1-4":4.95,"act2-1":4.06,"act2-2":6.79,"act2-3":7.62,"anthonia-1":3.6,"anthonia-2":7.19,"anthonia-3":7.05,"colleen-1":3.2,"colleen-2":7.3,"colleen-3":1.89,"colleen-4":3.45,"end-1":3.8,"finale-1":3.5,"finale-2":4.94,"finale-3":3.2,"finale-4":4.38,"heroes-1":6.28,"lorena-1":4.1,"lorena-2":6.65,"lorena-3":4.75,"lorraine-1":2.95,"lorraine-2":8.5,"lorraine-3":5.16,"meisie-1":4.24,"meisie-2":7.83,"meisie-3":5.49,"post-1":3.79,"reps-1":4.89,"studio-1":3.46,"tica-1":3.86,"tica-2":4.25,"tica-3":3.8,"title-1":3.15,"world-1":5.21,"world-2":2.8,"world-3":3.26};
+const SUBS = {
+  studio:["bina growth pictures presents"],
+  world:["In a world… where 84% of leads came from nowhere…","one team dared to ask…","“But where did they actually come from?”"],
+  title:["bina: the year we stopped guessing"],
+  act1:["Spring, 2026. The dark ages.","Only 16% of the land was charted. The rest? Legend says the leads fell from the sky.","Then, in May… 182 families emerged from the mist.","No one knows why. Scholars call it… brand magic."],
+  act2:["July. The beacons were lit.","Enquiries nearly tripled. 33 families signed in a single month.","By September, every lead had a name. 100% tracked."],
+  heroes:["But no legend is won alone. Every age needs its heroes."],
+  lorraine:["Lorraine. The Ultrabrain.","Keeper of the machines. With 433 spells she raised 130 automations that never sleep.","Scholars believe she may be at least three people."],
+  lorena:["Lorena. The Americas Admissions Speedrunner.","1,913 calls answered. More than anyone in the realm.","And by night… the most-watched star on our Instagram."],
+  meisie:["Meisie. The EMEA Admissions Guru.","1,494 calls, across more time zones than most mortals can pronounce.","Calm. Wise. Always awake on the right continent."],
+  tica:["Tica. The Admissions and bina Adventurer.","145 families followed her into the bina Adventure.","41% never turned back."],
+  anthonia:["Anthonia. The Marketing Crafter.","From her forge came 85 posts, 36 reels and 55,616 views.","And 9 newsletters, sent across the land to 1,582 families."],
+  colleen:["Colleen. The Tuition Warrior.","Guardian of the tuition gates. 831 emails. 238 requests answered.","And refund requests?","They fear her name."],
+  reps:["And to the other reps who rode beside them… the realm thanks you."],
+  finale:["$2.46M collected.","1,887 families enquired.","119 signed.","And zero leads fell from the sky."],
+  end:["2026. The year we stopped guessing."],
+  post:["The sequel is already in production."]
+};
+// pre/tail = ms before first / after last beat · fx/shake/flash = per beat [name or delay ms] · gap = silent pause before a beat
+const PLAN = {
+  studio:{pre:700,tail:900,fx:{1:['boom',0]}},
+  world:{pre:900,tail:600},
+  title:{pre:300,tail:2200,fx:{1:['boom',0]},shake:{1:300}},
+  act1:{pre:600,tail:1600},
+  act2:{pre:500,tail:1800,fx:{1:['fire',0]}},
+  heroes:{pre:500,tail:1400},
+  lorraine:{pre:500,tail:1400,fx:{2:['magic',0]}},
+  lorena:{pre:400,tail:1200,fx:{1:['whoosh',0]}},
+  meisie:{pre:500,tail:1200,fx:{2:['magic',0]}},
+  tica:{pre:500,tail:1300},
+  anthonia:{pre:500,tail:1400},
+  colleen:{pre:500,tail:2400,fx:{4:['chop',190]},shake:{4:190},flash:{4:190},gap:{3:900,4:500}},
+  reps:{pre:600,tail:3200},
+  finale:{pre:400,tail:1400,fx:{1:['boom',150],2:['boom',150],3:['boom',150]}},
+  end:{pre:600,tail:5200,fx:{1:['swell',0]}},
+  post:{pre:1600,tail:3400}
+};
+const ORDER = Object.keys(PLAN);
+const TEAM = {
+  lorraine:{img:'team/lorraine.jpg',tunic:'#632AA8',trim:'#55EED4',cape:'#025EB9'},
+  lorena:{img:'team/lorena.jpg',tunic:'#025EB9',trim:'#FFE916',cape:'#FF7A71'},
+  meisie:{img:'team/meisie.jpg',tunic:'#FF8A3D',trim:'#FFE916',cape:'#632AA8'},
+  tica:{img:'team/tica.jpg',tunic:'#64E27B',trim:'#025EB9',cape:'#1C1C1C'},
+  anthonia:{img:'team/anthonia.jpg',tunic:'#FE49C1',trim:'#FFE916',cape:'#632AA8'},
+  colleen:{img:'team/colleen.jpg',tunic:'#F24500',trim:'#FFE916',cape:'#000'}
+};
 
-  function fit() {
-    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
-    stage.style.transform = `scale(${s})`;
-  }
-  addEventListener('resize', fit); fit();
+/* ================= art builders ================= */
+let uid = 0;
+const rnd = (a, b) => a + Math.random() * (b - a);
+function land(spec){
+  const [s1,s2,m1,m2,m3] = spec.split(',');
+  const id = 'g' + (uid++);
+  let stars = '';
+  for (let i = 0; i < 70; i++) stars += `<circle class="star" cx="${rnd(0,1920).toFixed(0)}" cy="${rnd(0,520).toFixed(0)}" r="${rnd(.6,2.8).toFixed(1)}" fill="#D8F6C8" style="animation-delay:${rnd(0,3).toFixed(2)}s"/>`;
+  return `<svg class="land" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s2}"/><stop offset=".75" stop-color="${s1}"/><stop offset="1" stop-color="${s1}"/></linearGradient></defs>
+  <rect width="1920" height="1080" fill="url(#${id})"/>${stars}
+  <g class="mt m3"><path d="M-60 760 L120 600 L230 660 L420 440 L520 520 L640 400 L820 640 L960 520 L1120 660 L1300 430 L1420 520 L1560 380 L1720 600 L1860 500 L2000 640 L2000 1080 L-60 1080Z" fill="${m3}" opacity=".9"/>
+  <path d="M640 400 L600 455 L620 450 L640 470 L662 448 L684 456Z M1560 380 L1522 430 L1546 428 L1562 446 L1584 424 L1602 430Z M420 440 L388 482 L410 478 L426 494 L446 474 L460 480Z M1300 430 L1268 472 L1290 470 L1306 486 L1326 466 L1338 470Z" fill="#D8F6C8" opacity=".55"/></g>
+  <path class="mt m2" d="M-60 860 L160 720 L360 800 L560 660 L760 790 L980 680 L1180 800 L1400 690 L1620 790 L1840 700 L2000 760 L2000 1080 L-60 1080Z" fill="${m2}"/>
+  <path class="mt m1" d="M-60 960 L240 880 L520 930 L860 870 L1180 940 L1500 880 L1800 930 L2000 900 L2000 1080 L-60 1080Z" fill="${m1}"/>
+  </svg><div class="mist a"></div><div class="mist b"></div>`;
+}
 
-  // count-up numbers, timed to match each element's CSS entrance
-  const countPlan = { s2: [['.pct', 4200, 1600, '%'], ['.may .num', 7900, 1700, '']] };
-  function runCounts(slide) {
-    timers.forEach(clearTimeout); timers = [];
-    slide.querySelectorAll('[data-count]').forEach(el => el.textContent = '0' + (el.classList.contains('pct') ? '%' : ''));
-    (countPlan[slide.id] || []).forEach(([sel, delay, dur, suffix]) => {
-      const el = slide.querySelector(sel); const target = +el.dataset.count;
-      timers.push(setTimeout(() => {
-        const t0 = performance.now();
-        const tick = t => {
-          const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-          el.textContent = Math.round(target * e) + suffix;
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      }, delay));
-    });
-  }
+// a bina-style warrior: flat shapes, palette colours, the team member's Slack headshot as the face
+function warrior(key, opts = {}){
+  const t = TEAM[key], id = 'w' + (uid++);
+  const o = {extra:'', headgear:'', propR:'', propL:'', boots:'', wrap:'', ...opts};
+  return `<svg viewBox="0 0 400 720" width="${o.w||560}" height="${o.h||1008}" overflow="visible" aria-hidden="true">
+  <defs><clipPath id="${id}"><circle cx="200" cy="140" r="86"/></clipPath></defs>
+  <ellipse cx="200" cy="702" rx="140" ry="16" fill="#000" opacity=".45"/>
+  ${o.extra}
+  <g class="${o.wrap}"><g class="breath">
+  <g class="cape"><path d="M118 250 Q200 226 282 250 L336 646 Q200 690 64 646 Z" fill="${t.cape}"/><path d="M118 250 Q200 226 282 250 L292 300 Q200 280 108 300Z" fill="#000" opacity=".25"/></g>
+  <g class="legL"><rect x="150" y="470" width="44" height="176" rx="20" fill="#1C1C1C"/><rect x="138" y="620" width="64" height="54" rx="18" fill="${t.trim}"/></g>
+  <g class="legR"><rect x="206" y="470" width="44" height="176" rx="20" fill="#1C1C1C"/><rect x="198" y="620" width="64" height="54" rx="18" fill="${t.trim}"/></g>
+  ${o.boots}
+  <g class="armL"><rect x="106" y="268" width="44" height="176" rx="22" fill="${t.tunic}"/><rect x="106" y="380" width="44" height="34" rx="10" fill="${t.trim}"/><circle cx="128" cy="452" r="26" fill="#D8F6C8"/>${o.propL}</g>
+  <path d="M128 262 Q200 236 272 262 L294 520 Q200 548 106 520 Z" fill="${t.tunic}"/>
+  <path d="M150 268 Q200 252 250 268 L262 420 Q200 436 138 420Z" fill="#000" opacity=".18"/>
+  <circle cx="200" cy="340" r="40" fill="#D8F6C8"/>
+  <text x="200" y="362" text-anchor="middle" font-family="Rund Display,sans-serif" font-size="62" font-weight="900" fill="#000">b</text>
+  <rect x="110" y="446" width="180" height="30" rx="12" fill="#000"/><rect x="184" y="440" width="32" height="42" rx="8" fill="${t.trim}"/>
+  <circle cx="126" cy="272" r="38" fill="${t.trim}"/><circle cx="274" cy="272" r="38" fill="${t.trim}"/>
+  <path d="M160 222 L240 222 L250 262 Q200 276 150 262Z" fill="${t.trim}"/>
+  <g class="armR"><rect x="250" y="268" width="44" height="176" rx="22" fill="${t.tunic}"/><rect x="250" y="380" width="44" height="34" rx="10" fill="${t.trim}"/>${o.propR}<circle cx="272" cy="452" r="26" fill="#D8F6C8"/></g>
+  <circle cx="200" cy="140" r="96" fill="${t.trim}"/>
+  <circle cx="200" cy="140" r="86" fill="#1C1C1C"/>
+  <image href="${t.img}" x="114" y="54" width="172" height="172" clip-path="url(#${id})" preserveAspectRatio="xMidYMid slice"/>
+  ${o.headgear}
+  </g></g></svg>`;
+}
 
-  function show(n) {
-    i = Math.max(0, Math.min(slides.length - 1, n));
-    slides.forEach((s, k) => s.classList.toggle('active', k === i));
-    restart(slides[i]);
-    counter.textContent = `${i + 1} / ${slides.length}`;
-    history.replaceState(null, '', `#${i + 1}`);
+// props in arm-local coordinates (right hand at 272,452 · left hand at 128,452)
+const PROPS = {
+  lorraine:{
+    propR:`<g class="staff"><rect x="264" y="200" width="16" height="472" rx="8" fill="#FF8A3D"/><circle class="orb" cx="272" cy="196" r="62" fill="#55EED4" opacity=".25"/><circle class="orb" cx="272" cy="196" r="40" fill="#55EED4"/><circle cx="260" cy="184" r="10" fill="#D8F6C8"/></g>`,
+    headgear:`<path d="M96 96 Q200 76 304 96 L282 110 Q200 96 118 110Z" fill="#632AA8"/><path d="M128 100 L210 -110 L272 100Z" fill="#632AA8"/><path d="M210 -110 L250 -60 L232 -54Z" fill="#632AA8"/><circle cx="196" cy="20" r="9" fill="#FFE916"/><circle cx="226" cy="-30" r="6" fill="#FFE916"/><circle cx="180" cy="70" r="6" fill="#FFE916"/>`
+  },
+  lorena:{
+    boots:`<path d="M140 640 L96 610 L126 650 L92 652 L138 664Z" fill="#D8F6C8"/><path d="M200 640 L156 610 L186 650 L152 652 L198 664Z" fill="#D8F6C8"/>`,
+    propR:`<rect x="250" y="470" width="44" height="76" rx="10" fill="#000"/><rect x="256" y="478" width="32" height="56" rx="6" fill="#55EED4"/>`,
+    headgear:`<rect x="104" y="96" width="192" height="22" rx="11" fill="#FF7A71"/><path d="M104 108 L40 92 L48 120Z" fill="#FF7A71"/>`
+  },
+  meisie:{
+    headgear:`<ellipse class="halo" cx="200" cy="30" rx="104" ry="20" fill="none" stroke="#FFE916" stroke-width="10"/>`
+  },
+  tica:{
+    propL:`<g class="lantern"><path d="M128 470 L128 520" stroke="#000" stroke-width="5"/><rect x="100" y="520" width="56" height="74" rx="14" fill="#000"/><rect x="108" y="530" width="40" height="54" rx="10" fill="#FFE916"/><circle cx="128" cy="557" r="60" fill="#FFE916" opacity=".22"/></g>`,
+    headgear:`<ellipse cx="200" cy="70" rx="140" ry="26" fill="#025EB9"/><path d="M128 72 Q134 6 200 4 Q266 6 272 72Z" fill="#025EB9"/><rect x="130" y="52" width="140" height="16" rx="6" fill="#FFE916"/>`
+  },
+  anthonia:{
+    propR:`<rect x="264" y="440" width="16" height="190" rx="8" fill="#FF8A3D"/><rect x="226" y="600" width="92" height="56" rx="12" fill="#1C1C1C"/><rect x="226" y="600" width="92" height="14" rx="6" fill="#D8F6C8" opacity=".35"/>`,
+    headgear:`<rect x="104" y="92" width="192" height="24" rx="12" fill="#FFE916"/><circle cx="160" cy="104" r="18" fill="#55EED4" stroke="#000" stroke-width="5"/><circle cx="240" cy="104" r="18" fill="#55EED4" stroke="#000" stroke-width="5"/>`
+  },
+  colleen:{
+    propR:`<g class="sword"><rect x="262" y="476" width="20" height="300" rx="6" fill="#78C0FE"/><path d="M262 776 L272 816 L282 776Z" fill="#78C0FE"/><rect x="268" y="486" width="8" height="280" rx="4" fill="#D8F6C8" opacity=".6"/><rect x="226" y="462" width="92" height="20" rx="8" fill="#FFE916"/><rect x="264" y="428" width="16" height="38" rx="6" fill="#000"/><circle cx="272" cy="424" r="12" fill="#FFE916"/></g>`,
+    headgear:`<path d="M104 120 Q104 30 200 26 Q296 30 296 120 L280 120 Q276 50 200 46 Q124 50 120 120Z" fill="#78C0FE"/><path d="M190 26 Q200 -60 290 -40 Q236 -20 214 30Z" fill="#FF7A71"/>`
   }
-  function restart(slide) {
-    slide.classList.remove('active'); void slide.offsetWidth; slide.classList.add('active');
-    runCounts(slide);
-  }
+};
+const ANVIL = `<g transform="translate(360 540)"><path d="M0 40 L160 40 L150 70 L110 76 L120 150 L40 150 L50 76 L10 70Z" fill="#000"/><rect x="0" y="22" width="170" height="26" rx="8" fill="#1C1C1C"/></g>`;
 
-  document.getElementById('next').onclick = () => show(i + 1);
-  document.getElementById('prev').onclick = () => show(i - 1);
-  document.getElementById('replay').onclick = () => restart(slides[i]);
-  document.getElementById('subs').onclick = () => document.body.classList.toggle('subs');
-  addEventListener('keydown', e => {
-    if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); show(i + 1); }
-    if (['ArrowLeft', 'PageUp'].includes(e.key)) show(i - 1);
-    if (e.key.toLowerCase() === 'r') restart(slides[i]);
-    if (e.key.toLowerCase() === 'c') document.body.classList.toggle('subs');
+// faceless silhouettes for families and riders
+const famSVG = (h = 200) => `<svg width="${(h*.9).toFixed(0)}" height="${h}" viewBox="0 0 180 200" aria-hidden="true"><g fill="#D8F6C8" opacity=".8"><circle cx="54" cy="34" r="22"/><rect x="30" y="60" width="48" height="120" rx="24"/><circle cx="124" cy="84" r="16"/><rect x="106" y="104" width="36" height="78" rx="18"/></g></svg>`;
+const riderSVG = () => `<svg width="220" height="190" viewBox="0 0 220 190" aria-hidden="true"><g fill="#D8F6C8" opacity=".75"><path d="M20 120 C40 80 140 70 180 96 L206 80 L200 110 C196 130 170 140 150 136 L150 180 L136 180 L130 140 L80 140 L70 180 L56 180 L56 136 C34 134 20 130 20 120Z"/><circle cx="100" cy="40" r="20"/><rect x="84" y="56" width="32" height="54" rx="14"/></g><path d="M116 40 L190 0" stroke="#FFE916" stroke-width="6"/></svg>`;
+const $ = s => document.querySelector(s);
+const add = (sel, html) => $(sel).insertAdjacentHTML('beforeend', html);
+
+/* ================= build scenes ================= */
+document.querySelectorAll('.scene[data-land]').forEach(s => s.insertAdjacentHTML('afterbegin', land(s.dataset.land)));
+$('#act2 .land defs').insertAdjacentHTML('beforeend', '<radialGradient id="beamG"><stop offset="0" stop-color="#FF8A3D" stop-opacity=".55"/><stop offset="1" stop-color="#FF8A3D" stop-opacity="0"/></radialGradient>');
+
+for (let i = 0; i < 40; i++) add('#title .embers', `<i class="ember" style="left:${rnd(0,1920).toFixed(0)}px;--dx:${rnd(-100,100).toFixed(0)}px;animation-duration:${rnd(4,9).toFixed(1)}s;animation-delay:${rnd(0,6).toFixed(1)}s"></i>`);
+
+for (let i = 0; i < 9; i++) add('#act1 .falls', `<i class="fall" style="left:${rnd(900,1800).toFixed(0)}px;top:${rnd(120,240).toFixed(0)}px;animation-delay:${rnd(0,2.6).toFixed(2)}s"></i>`);
+[160,420,700,1120,1400,1660].forEach((x,i) => add('#act1 .fams', `<div style="position:absolute;left:${x}px;bottom:0;opacity:${.5+i%3*.2}">${famSVG(150+(i%2)*40)}</div>`));
+
+// act II: beacons on the back peaks
+[[120,600],[420,440],[640,400],[960,520],[1300,430]].forEach(([x,y],i) => {
+  const d = (i*.55).toFixed(2);
+  $('#act2 .land .m3').insertAdjacentHTML('beforeend',
+    `<circle class="beam" cx="${x}" cy="${y-50}" r="170" fill="url(#beamG)" style="animation-delay:${d}s"/>
+    <rect x="${x-26}" y="${y-22}" width="52" height="24" rx="6" fill="#000"/>
+    <g class="flame" style="animation-delay:${d}s,${d}s"><path d="M${x} ${y-120} C${x+40} ${y-70} ${x+36} ${y-22} ${x} ${y-22} C${x-36} ${y-22} ${x-40} ${y-70} ${x} ${y-120}Z" fill="#F24500"/>
+    <path d="M${x} ${y-86} C${x+22} ${y-56} ${x+20} ${y-26} ${x} ${y-26} C${x-20} ${y-26} ${x-22} ${y-56} ${x} ${y-86}Z" fill="#FFE916"/></g>`);
+});
+
+Object.keys(TEAM).forEach((k,i) => add('#heroes .shields', `<div class="sh" style="animation-delay:${(.4+i*.45).toFixed(2)}s"><img src="${TEAM[k].img}" alt="${k}"><div>${k[0].toUpperCase()+k.slice(1)}</div></div>`));
+
+// hero figures
+$('#lorraine .fig').innerHTML = warrior('lorraine', PROPS.lorraine);
+$('#lorraine .clones').innerHTML = `<div class="k1">${warrior('lorraine', PROPS.lorraine)}</div><div class="k2">${warrior('lorraine', PROPS.lorraine)}</div>`;
+$('#lorena .fig').innerHTML = warrior('lorena', {...PROPS.lorena, wrap:'runner'});
+$('#meisie .fig').innerHTML = warrior('meisie', {...PROPS.meisie, wrap:'float'});
+$('#tica .fig').innerHTML = warrior('tica', PROPS.tica);
+$('#anthonia .fig').innerHTML = warrior('anthonia', {...PROPS.anthonia, extra:ANVIL});
+$('#colleen .fig').innerHTML = warrior('colleen', PROPS.colleen);
+
+['⚙️','✉️','📊','🔔','⚡','🧩','📅','🤖'].forEach((e,i) => add('#lorraine .runes', `<div class="rune" style="--a:${i*45}deg;--r:${130+(i%2)*50}px;animation-delay:${(i*.12).toFixed(2)}s,${(i*.12).toFixed(2)}s">${e}</div>`));
+
+for (let i = 0; i < 18; i++) add('#lorena .lines', `<i style="top:${rnd(100,980).toFixed(0)}px;width:${rnd(200,600).toFixed(0)}px;animation-delay:${rnd(0,.7).toFixed(2)}s;animation-duration:${rnd(.5,1).toFixed(2)}s"></i>`);
+for (let i = 0; i < 7; i++) add('#lorena .phones', `<span class="ph" style="--x:${rnd(60,300).toFixed(0)}px;--y:${rnd(-260,0).toFixed(0)}px;animation-delay:${(i*.2).toFixed(1)}s">📞</span>`);
+
+add('#meisie .orbits', `<div class="ring" style="left:-250px;top:-250px;width:500px;height:500px"></div><div class="ring r2" style="left:-340px;top:-340px;width:680px;height:680px"></div>`);
+['GMT','CET','SAST','GST','EAT','WAT'].forEach((z,i) => add('#meisie .orbits', `<div class="tz" style="--a:${i*60}deg;--r:${i%2?320:240}px;animation-delay:${(i*.15).toFixed(2)}s,${(i*.15).toFixed(2)}s">🕰️ ${z}</div>`));
+
+for (let i = 0; i < 5; i++) add('#tica .walkers', `<div class="walker" style="animation-delay:${(i*.8).toFixed(1)}s">${famSVG(170)}</div>`);
+
+for (let i = 0; i < 14; i++) add('#anthonia .sparks', `<i class="sp" style="--x:${rnd(-180,180).toFixed(0)}px;--y:${rnd(-300,-40).toFixed(0)}px"></i>`);
+[['📸','#FFE916'],['🎬','#55EED4'],['❤️','#D8F6C8'],['📰','#78C0FE'],['✨','#64E27B'],['🎬','#FF8A3D']].forEach(([e,c],i) =>
+  add('#anthonia .crafts', `<div class="cr" style="background:${c};--x:${-60+i*30}px;--y:${-300-(i%3)*110}px;--r:${i%2?8:-8}deg;animation-delay:${(i*.45).toFixed(2)}s">${e}</div>`));
+for (let i = 0; i < 5; i++) add('#anthonia .mails', `<span class="mail" style="--y:${rnd(-520,-260).toFixed(0)}px;animation-delay:${(i*.44).toFixed(2)}s">✉️</span>`);
+
+for (let i = 0; i < 16; i++) add('#colleen .chipwood', `<i class="cw" style="--x:${rnd(-250,250).toFixed(0)}px;--y:${rnd(-360,-40).toFixed(0)}px;--r:${rnd(0,720).toFixed(0)}deg"></i>`);
+
+$('#reps .riders').innerHTML = `<div style="display:flex;gap:30px">${riderSVG().repeat(5)}</div>`;
+
+Object.keys(TEAM).forEach(k => add('#end .fellow', warrior(k, {...PROPS[k], w:211, h:380})));
+
+add('#finale', `<svg class="nostar" viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="80" fill="none" stroke="#FF7A71" stroke-width="14"/><path d="M90 40 L102 76 L140 76 L110 98 L121 134 L90 112 L59 134 L70 98 L40 76 L78 76Z" fill="#FFE916"/><path d="M34 146 L146 34" stroke="#FF7A71" stroke-width="14"/></svg>`);
+
+/* ================= audio ================= */
+let AC, master, muted = false;
+function ac(){ if (!AC) { AC = new (window.AudioContext||window.webkitAudioContext)(); master = AC.createGain(); master.gain.value = .9; master.connect(AC.destination); } return AC; }
+function noise(dur){ const a = ac(), b = a.createBuffer(1, a.sampleRate*dur, a.sampleRate), d = b.getChannelData(0); for (let i=0;i<d.length;i++) d[i] = Math.random()*2-1; const s = a.createBufferSource(); s.buffer = b; return s; }
+const FX = {
+  boom(){ const a=ac(),t=a.currentTime,o=a.createOscillator(),g=a.createGain(); o.type='sine'; o.frequency.setValueAtTime(90,t); o.frequency.exponentialRampToValueAtTime(32,t+1.2);
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.9,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+1.8); o.connect(g).connect(master); o.start(t); o.stop(t+2);
+    const n=noise(.5),f=a.createBiquadFilter(),ng=a.createGain(); f.type='lowpass'; f.frequency.value=600; ng.gain.setValueAtTime(.35,t); ng.gain.exponentialRampToValueAtTime(.0001,t+.5); n.connect(f).connect(ng).connect(master); n.start(t); },
+  whoosh(){ const a=ac(),t=a.currentTime,n=noise(1.2),f=a.createBiquadFilter(),g=a.createGain(); f.type='bandpass'; f.Q.value=1.2; f.frequency.setValueAtTime(300,t); f.frequency.exponentialRampToValueAtTime(3000,t+.6); f.frequency.exponentialRampToValueAtTime(400,t+1.1);
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.35,t+.5); g.gain.exponentialRampToValueAtTime(.0001,t+1.1); n.connect(f).connect(g).connect(master); n.start(t); },
+  chop(){ const a=ac(),t=a.currentTime; FX.boom(); const n=noise(.25),f=a.createBiquadFilter(),g=a.createGain(); f.type='highpass'; f.frequency.value=1800; g.gain.setValueAtTime(.8,t); g.gain.exponentialRampToValueAtTime(.0001,t+.25); n.connect(f).connect(g).connect(master); n.start(t);
+    const o=a.createOscillator(),og=a.createGain(); o.type='triangle'; o.frequency.setValueAtTime(1400,t); o.frequency.exponentialRampToValueAtTime(300,t+.3); og.gain.setValueAtTime(.25,t); og.gain.exponentialRampToValueAtTime(.0001,t+.35); o.connect(og).connect(master); o.start(t); o.stop(t+.4); },
+  fire(){ const a=ac(); for (let i=0;i<5;i++) setTimeout(() => { const t=a.currentTime,n=noise(.9),f=a.createBiquadFilter(),g=a.createGain(); f.type='lowpass'; f.frequency.value=900; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.35,t+.08); g.gain.exponentialRampToValueAtTime(.0001,t+.9); n.connect(f).connect(g).connect(master); n.start(t); }, i*550); },
+  magic(){ const a=ac(),t=a.currentTime; [523,659,784,1047,1319].forEach((fr,i) => { const o=a.createOscillator(),g=a.createGain(); o.type='sine'; o.frequency.value=fr; g.gain.setValueAtTime(.0001,t+i*.08); g.gain.exponentialRampToValueAtTime(.12,t+i*.08+.02); g.gain.exponentialRampToValueAtTime(.0001,t+i*.08+1.2); o.connect(g).connect(master); o.start(t+i*.08); o.stop(t+i*.08+1.3); }); },
+  swell(){ const a=ac(),t=a.currentTime; [130.8,196,261.6,329.6].forEach(fr => { const o=a.createOscillator(),g=a.createGain(),f=a.createBiquadFilter(); o.type='sawtooth'; o.frequency.value=fr; f.type='lowpass'; f.frequency.value=900; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.06,t+2); g.gain.exponentialRampToValueAtTime(.0001,t+8); o.connect(f).connect(g).connect(master); o.start(t); o.stop(t+8.2); }); }
+};
+let droneOn = false;
+function drone(){ if (droneOn) return; droneOn = true; const a=ac(), dg=a.createGain(); dg.gain.value=0; dg.connect(master);
+  [55,82.4,110.2].forEach((fr,i) => { const o=a.createOscillator(),f=a.createBiquadFilter(); o.type='sawtooth'; o.frequency.value=fr; o.detune.value=i*4; f.type='lowpass'; f.frequency.value=260; o.connect(f).connect(dg); o.start(); });
+  dg.gain.linearRampToValueAtTime(.05, a.currentTime+4); }
+function sfx(name){ if (!muted && AC && FX[name]) try { FX[name](); } catch(e){} }
+
+const clips = {};
+function clip(name){ if (!clips[name]) { clips[name] = new Audio('vo/' + name + '.mp3'); clips[name].preload = 'auto'; } return clips[name]; }
+
+/* ================= engine ================= */
+const sub = $('#sub'), shaker = $('#shaker'), flash = $('#flash');
+let gen = 0, idx = -1, paused = false, current = null;
+
+// pausable clock drives all waits
+let clockMs = 0, last = performance.now();
+(function tick(now){ if (!paused) clockMs += now - last; last = now; requestAnimationFrame(tick); })(last);
+function wait(ms, g){ const end = clockMs + ms; return new Promise(res => { (function chk(){ if (g !== gen) return res(false); if (clockMs >= end) return res(true); requestAnimationFrame(chk); })(); }); }
+function later(ms, g, fn){ wait(ms, g).then(ok => ok && fn()); }
+
+function playClip(name, g){
+  return new Promise(res => {
+    const a = clip(name); current = a; a.currentTime = 0; a.muted = muted;
+    let done = false; const fin = () => { if (!done) { done = true; res(); } };
+    a.onended = fin;
+    const p = a.play(); if (p) p.catch(() => {});
+    wait((DUR[name] || 4) * 1000 + 600, g).then(fin); // fallback if audio is blocked
   });
-  stage.addEventListener('click', () => show(i + 1));
+}
 
-  let idleT; const wake = () => { document.body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => document.body.classList.add('idle'), 2500); };
-  addEventListener('mousemove', wake); wake();
+function countUps(scene, beat){
+  scene.querySelectorAll(`[data-beat="${beat}"]`).forEach(el => {
+    const to = +el.dataset.to, from = +(el.dataset.from || 0), delay = +(el.dataset.delay || 0), dur = 1400;
+    setTimeout(() => { const t0 = performance.now(); (function f(t){ const p = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-p,3); el.textContent = Math.round(from + (to-from)*e).toLocaleString('en-US'); if (p<1) requestAnimationFrame(f); })(t0); }, delay);
+  });
+}
+function resetScene(s){
+  s.classList.remove('on','b1','b2','b3','b4','done');
+  s.querySelectorAll('[data-to]').forEach(el => el.textContent = (+(el.dataset.from || 0)).toLocaleString('en-US'));
+}
+function retrigger(el, cls){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
 
-  const start = parseInt(location.hash.slice(1), 10);
-  show(Number.isFinite(start) ? start - 1 : 0);
+async function playScene(i, g){
+  const id = ORDER[i], s = document.getElementById(id), plan = PLAN[id];
+  document.querySelectorAll('.scene.on').forEach(x => { if (x !== s) { x.classList.remove('on'); setTimeout(() => { if (!x.classList.contains('on')) resetScene(x); }, 1100); } });
+  resetScene(s); void s.offsetWidth; s.classList.add('on');
+  if (!(await wait(plan.pre, g))) return;
+  const subs = SUBS[id];
+  for (let b = 1; b <= subs.length; b++) {
+    if (plan.gap && plan.gap[b]) { sub.classList.remove('show'); if (!(await wait(plan.gap[b], g))) return; }
+    s.classList.add('b' + b); countUps(s, b);
+    if (plan.fx && plan.fx[b]) later(plan.fx[b][1], g, () => sfx(plan.fx[b][0]));
+    if (plan.shake && plan.shake[b] != null) later(plan.shake[b], g, () => retrigger(shaker, 'shake'));
+    if (plan.flash && plan.flash[b] != null) later(plan.flash[b], g, () => retrigger(flash, 'go'));
+    sub.textContent = subs[b-1]; sub.classList.add('show');
+    await playClip(`${id}-${b}`, g); if (g !== gen) return;
+    if (!(await wait(350, g))) return;
+  }
+  sub.classList.remove('show');
+  if (id === 'post') s.classList.add('done');
+  if (!(await wait(plan.tail, g))) return;
+  if (i + 1 < ORDER.length) go(i + 1);
+}
+function go(i){
+  if (i < 0 || i >= ORDER.length) return;
+  gen++; idx = i;
+  if (current) { current.onended = null; current.pause(); current = null; }
+  sub.classList.remove('show');
+  if (paused) togglePause();
+  playScene(i, gen);
+}
+function togglePause(){
+  paused = !paused;
+  $('#bPause').textContent = paused ? '▶' : '⏸';
+  document.querySelectorAll('.scene.on, .scene.on *').forEach(el => el.style.animationPlayState = paused ? 'paused' : '');
+  if (current) paused ? current.pause() : current.play().catch(()=>{});
+  if (AC) paused ? AC.suspend() : AC.resume();
+}
+
+/* ================= wiring ================= */
+const stage = $('#stage');
+function fit(){ stage.style.transform = `scale(${Math.min(innerWidth/1920, innerHeight/1080)})`; }
+addEventListener('resize', fit); fit();
+
+const start = $('#start');
+function begin(){
+  if (start.classList.contains('gone')) return;
+  start.classList.add('gone'); ac(); if (AC.state === 'suspended') AC.resume(); drone();
+  ORDER.forEach(id => SUBS[id].forEach((_,b) => clip(`${id}-${b+1}`)));
+  go(0);
+}
+start.addEventListener('click', begin);
+$('#post .replay').addEventListener('click', e => { e.stopPropagation(); go(0); });
+$('#bNext').onclick = () => go(idx + 1);
+$('#bPrev').onclick = () => go(Math.max(0, idx - 1));
+$('#bPause').onclick = togglePause;
+$('#bMute').onclick = () => { muted = !muted; $('#bMute').textContent = muted ? '🔇' : '🔊'; if (current) current.muted = muted; if (master) master.gain.value = muted ? 0 : .9; };
+addEventListener('keydown', e => {
+  if (!start.classList.contains('gone')) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); begin(); } return; }
+  if (e.key === 'ArrowRight') go(idx + 1);
+  if (e.key === 'ArrowLeft') go(Math.max(0, idx - 1));
+  if (e.key === ' ') { e.preventDefault(); togglePause(); }
+  if (e.key.toLowerCase() === 'm') $('#bMute').click();
+});
+let idleT; const wake = () => { document.body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => document.body.classList.add('idle'), 2500); };
+addEventListener('mousemove', wake); wake();
+
+// preview: ?scene=colleen&beat=4 shows one scene's state, silent (for checks)
+const q = new URLSearchParams(location.search);
+if (q.get('scene') && document.getElementById(q.get('scene'))) {
+  start.classList.add('gone'); muted = true;
+  const s = document.getElementById(q.get('scene')), n = +(q.get('beat') || 1);
+  idx = ORDER.indexOf(s.id); s.classList.add('on');
+  for (let b = 1; b <= n; b++) { s.classList.add('b' + b); countUps(s, b); }
+  sub.textContent = SUBS[s.id][n-1] || ''; sub.classList.add('show');
+  if (s.id === 'post') s.classList.add('done');
+}
 })();
 </script>
 </body>
