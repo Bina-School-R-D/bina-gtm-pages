@@ -1,0 +1,365 @@
+---
+// Campaign bar + modal. When the URL's utm_campaign matches a key in
+// src/data/home-campaigns.json, a lemon bar appears above the nav (pulsing dot, one line aimed at
+// that campaign's families, a "See our plan" button). The button opens the modal, so the page
+// repeats the promise the ad made:
+// Left (mint): live line, heading with one highlighted word, subheading, how we handle the move
+// (check-lines), then the primary "Talk to admissions" button and a lighter text link.
+// Right (lagoon): the plan, three points on a timeline that builds 1 → 2 → 3 on every open.
+// Partial takeover (the page stays visible behind a dimmed backdrop); closes with the X, Escape,
+// a click on the backdrop or the text link. Place this component above the nav.
+import data from '../data/home-campaigns.json';
+
+const campaigns = data.campaigns;
+---
+
+<!-- Campaign bar: hidden unless the campaign matches; scrolls away, the nav stays sticky. The
+     script that reveals it runs right after this markup, before the nav and hero are parsed, so
+     the bar is in place at first paint and nothing below it shifts. -->
+<div id="campaign-bar" class="theme-lemon" hidden>
+  <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 px-5 py-3 sm:px-10">
+    <p class="flex items-center gap-3 font-display text-body-lg font-semibold sm:text-body-xl">
+      <span class="campaign-modal-dot campaign-bar-dot relative h-3 w-3 shrink-0 rounded-full bg-poppy" aria-hidden="true"></span>
+      <span id="campaign-bar-text"></span>
+    </p>
+    <button type="button" id="campaign-bar-open" class="campaign-bar-cta btn-bina-secondary btn-sm" aria-haspopup="dialog"></button>
+  </div>
+</div>
+
+<dialog id="campaign-modal" class="campaign-modal theme-mint" aria-labelledby="campaign-modal-title" aria-describedby="campaign-modal-sub">
+  <form method="dialog">
+    <button type="submit" class="campaign-modal-close" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <path d="M5 5l14 14M19 5L5 19" />
+      </svg>
+    </button>
+  </form>
+
+  <!-- Phones: text, plan band, actions. From 768px: text + actions left, plan panel right.
+       Initial focus lands on the content (no ring on the X at load); Tab reaches the X and actions. -->
+  <div class="campaign-modal-body grid md:grid-cols-[1fr_min(490px,43%)] md:grid-rows-[1fr_auto]" tabindex="-1" autofocus>
+    <div class="px-6 pb-8 pt-16 sm:px-12 md:pb-8 md:pt-14">
+      <!-- "Live" signal line: pulsing dot + campaign eyebrow + the date the copy was last confirmed. -->
+      <p id="campaign-modal-live" class="mb-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-label uppercase text-hl" hidden>
+        <span class="campaign-modal-dot relative mr-1 h-3 w-3 rounded-full bg-poppy" aria-hidden="true"></span>
+        <span id="campaign-modal-eyebrow"></span>
+        <span id="campaign-modal-updated" class="text-fg"></span>
+      </p>
+      <h2 id="campaign-modal-title" class="text-title-xl sm:text-title-4xl"></h2>
+      <p id="campaign-modal-sub" class="mt-5 text-body-xl"></p>
+      <!-- How we handle the move: check-lines (deep ocean circle, mint check). -->
+      <ul id="campaign-modal-process" class="mt-6 grid gap-3" aria-label="How we handle the move" hidden></ul>
+    </div>
+
+    <!-- The plan: a lagoon panel, three points, nothing else. -->
+    <div id="campaign-modal-plan" class="theme-lagoon flex items-center px-6 py-8 sm:px-12 md:col-start-2 md:row-span-2 md:row-start-1 md:px-10 md:py-14" hidden>
+      <ol id="campaign-modal-steps" class="campaign-modal-steps" aria-label="Our plan"></ol>
+    </div>
+
+    <!-- Actions, different weights: the primary button, then a quieter text link. Pinned to the
+         bottom of the panel on phones so both stay in reach. -->
+    <div class="sticky bottom-0 flex flex-col items-stretch gap-4 px-6 py-4 sm:flex-row sm:items-center sm:gap-8 sm:px-12 sm:pb-12 sm:pt-0 md:static md:col-start-1 md:row-start-2 md:pb-14" style="background-color: var(--t-bg)">
+      <a id="campaign-modal-cta" class="btn-bina w-full sm:w-auto" href="https://form.thebinaschool.com/new"></a>
+      <a id="campaign-modal-learn" href="#learn" class="self-center font-semibold sm:self-auto">Learn about the school</a>
+    </div>
+  </div>
+</dialog>
+
+<script is:inline define:vars={{ campaigns }}>
+  (function () {
+    // Zero auto-scroll: a reload of this landing page starts at the top (bar + hero in view),
+    // never at a restored scroll position.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    var key = (new URLSearchParams(location.search).get('utm_campaign') || '').trim().toLowerCase();
+    var c = key && Object.prototype.hasOwnProperty.call(campaigns, key) ? campaigns[key] : null;
+    var dialog = document.getElementById('campaign-modal');
+    if (!c || !dialog || typeof dialog.showModal !== 'function') return;
+
+    function $(id) { return document.getElementById(id); }
+
+    // The bar: shown for every visit from the campaign; its button opens the modal.
+    var bar = c.bar || {};
+    $('campaign-bar-text').textContent = bar.text || c.heading;
+    var open = $('campaign-bar-open');
+    open.textContent = bar.cta || 'See our plan';
+    open.setAttribute('data-ph-capture-attribute-campaign-modal', key);
+    open.addEventListener('click', function () { dialog.showModal(); });
+    $('campaign-bar').hidden = false;
+
+    if (c.eyebrow) {
+      $('campaign-modal-eyebrow').textContent = c.eyebrow;
+      if (c.updated) {
+        // "Updated Dec 1" — the date admissions last confirmed the copy, not today's date.
+        var d = new Date(c.updated + 'T12:00:00');
+        if (!isNaN(d)) {
+          $('campaign-modal-updated').textContent =
+            'Updated ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        }
+      }
+      $('campaign-modal-live').hidden = false;
+    }
+
+    // Heading, with the optional `highlight` word in deep ocean (the hero pattern).
+    var title = $('campaign-modal-title');
+    var at = c.highlight ? c.heading.indexOf(c.highlight) : -1;
+    if (at < 0) {
+      title.textContent = c.heading;
+    } else {
+      var hl = document.createElement('span');
+      hl.className = 'text-hl';
+      hl.textContent = c.highlight;
+      title.append(c.heading.slice(0, at), hl, c.heading.slice(at + c.highlight.length));
+    }
+    $('campaign-modal-sub').textContent = c.subheading;
+
+    if (c.process && c.process.length) {
+      var ul = $('campaign-modal-process');
+      c.process.forEach(function (line) {
+        var li = document.createElement('li');
+        li.className = 'flex items-start gap-3 text-body-lg';
+        li.innerHTML = '<span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-deep-ocean text-mint" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>';
+        var t = document.createElement('span');
+        t.textContent = line;
+        li.appendChild(t);
+        ul.appendChild(li);
+      });
+      ul.hidden = false;
+    }
+
+    if (c.plan && c.plan.length) {
+      var ol = $('campaign-modal-steps');
+      c.plan.forEach(function (step, i) {
+        var li = document.createElement('li');
+        li.style.setProperty('--i', i);
+        var badge = document.createElement('span');
+        badge.className = 'campaign-modal-badge';
+        badge.setAttribute('aria-hidden', 'true');
+        badge.textContent = i + 1;
+        var text = document.createElement('span');
+        text.className = 'text-title-sm sm:text-title-md';
+        text.textContent = step;
+        li.append(badge, text);
+        ol.appendChild(li);
+      });
+      $('campaign-modal-plan').hidden = false;
+    }
+
+    var cta = $('campaign-modal-cta');
+    cta.textContent = c.ctaLabel || 'Talk to admissions';
+    cta.href = c.ctaHref || 'https://form.thebinaschool.com/new';
+    // The text link closes the modal and lands on the school sections below the hero.
+    var learn = $('campaign-modal-learn');
+    if (c.learnLabel) learn.textContent = c.learnLabel + ' →';
+    else learn.textContent += ' →';
+    // Scrolls without writing #learn into the URL, so a reload never jumps down the page.
+    learn.addEventListener('click', function (e) {
+      e.preventDefault();
+      dialog.close();
+      $('learn').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+    // PostHog autocapture tags both clicks with the campaign.
+    cta.setAttribute('data-ph-capture-attribute-campaign-modal', key);
+    learn.setAttribute('data-ph-capture-attribute-campaign-modal', key);
+
+    // A click on the dimmed backdrop lands on the <dialog> itself, not its content.
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) dialog.close();
+    });
+  })();
+</script>
+
+<style>
+  .campaign-modal {
+    /* Partial takeover: a large panel, page still visible around it. */
+    width: min(1120px, calc(100vw - 32px)); /* text column 630px + timeline 490px */
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-lg);
+    overflow: auto;
+    outline: none;
+  }
+  .campaign-modal::backdrop {
+    background: color-mix(in srgb, var(--color-black) 70%, transparent);
+  }
+  .campaign-modal-body:focus { outline: none; }
+
+  /* Live dot: poppy, decorative (not text), with a pulsing ring. */
+  .campaign-modal-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+  }
+
+  .campaign-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    z-index: 1;
+    border-radius: 9999px;
+    background: var(--color-mint);
+    color: var(--color-black);
+    cursor: pointer;
+    transition: background-color 0.2s ease-out;
+  }
+  /* Same hover as the buttons: dragon fruit. */
+  .campaign-modal-close:hover {
+    background: var(--color-dragon-fruit);
+  }
+
+  /* Timeline on lagoon: black badges with lagoon numbers, joined by a black line. */
+  .campaign-modal-steps {
+    display: grid;
+    gap: 36px;
+  }
+  .campaign-modal-steps :global(li) {
+    position: relative;
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    align-items: center;
+    gap: 18px;
+  }
+  /* The connector: a faint track (::before) and the drawn line on top of it (::after). */
+  .campaign-modal-steps :global(li:not(:last-child))::before,
+  .campaign-modal-steps :global(li:not(:last-child))::after {
+    content: '';
+    position: absolute;
+    left: 23px;
+    top: 52px;
+    bottom: -32px;
+    width: 2px;
+    background: var(--t-fg);
+    transform-origin: top;
+  }
+  .campaign-modal-steps :global(li:not(:last-child))::before {
+    opacity: 0.2;
+  }
+  .campaign-modal-steps :global(.campaign-modal-badge) {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 9999px;
+    background: var(--t-fg);
+    color: var(--t-bg);
+    font-weight: 700;
+    font-size: var(--text-title-sm);
+  }
+
+  :global(html:has(.campaign-modal[open])) {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .campaign-modal[open] {
+      animation: campaign-modal-in 0.25s ease-out;
+    }
+    .campaign-modal[open]::backdrop {
+      animation: campaign-modal-fade 0.25s ease-out;
+    }
+    .campaign-modal-dot::after {
+      animation: campaign-modal-pulse 1.6s ease-out infinite;
+    }
+  }
+
+  /* The plan builds itself, 1 then 2 then 3: each step starts as a faint outlined number,
+     the badge pops and fills, its text comes up to full strength, then the line draws down to
+     the next step. ~0.6s per step; the end state is the static design. It runs for everyone:
+     with Reduce Motion on, the same sequence plays as fades only (no scaling, sliding or
+     drawing), so the 1-2-3 order still reads. */
+  .campaign-modal[open] .campaign-modal-steps :global(.campaign-modal-badge) {
+    animation: campaign-modal-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: calc(0.35s + var(--i) * 0.6s);
+  }
+  .campaign-modal[open] .campaign-modal-steps :global(li > span:last-child) {
+    animation: campaign-modal-slide 0.35s ease-out both;
+    animation-delay: calc(0.43s + var(--i) * 0.6s);
+  }
+  .campaign-modal[open] .campaign-modal-steps :global(li:not(:last-child))::after {
+    animation: campaign-modal-draw 0.3s ease-in-out both;
+    animation-delay: calc(0.7s + var(--i) * 0.6s);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .campaign-modal[open] .campaign-modal-steps :global(.campaign-modal-badge) {
+      animation-name: campaign-modal-fill;
+      animation-timing-function: ease-out;
+    }
+    .campaign-modal[open] .campaign-modal-steps :global(li > span:last-child),
+    .campaign-modal[open] .campaign-modal-steps :global(li:not(:last-child))::after {
+      animation-name: campaign-modal-fade-in;
+    }
+  }
+  @keyframes campaign-modal-fill {
+    from { background: transparent; color: var(--t-fg); box-shadow: inset 0 0 0 2px var(--t-fg); opacity: 0.3; }
+  }
+  @keyframes campaign-modal-fade-in {
+    from { opacity: 0; }
+  }
+  /* Reduce Motion: the dots still say "live", as a slow fade instead of a growing ring. */
+  @media (prefers-reduced-motion: reduce) {
+    .campaign-modal-dot {
+      animation: campaign-modal-blink 1.6s ease-in-out infinite alternate;
+    }
+  }
+  /* The bar must be seen: its dot pulses and its button sends out a ring every 2.4s for every
+     visitor (small, decorative, nothing on the page moves). With motion allowed, the button also
+     gives a short nudge. Both stop while the button is hovered or focused. */
+  .campaign-bar-dot {
+    animation: none;
+  }
+  .campaign-bar-dot::after {
+    animation: campaign-modal-pulse 1.6s ease-out infinite;
+  }
+  .campaign-bar-cta {
+    animation: campaign-bar-ring 2.4s ease-out infinite;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .campaign-bar-cta {
+      animation: campaign-bar-ring 2.4s ease-out infinite, campaign-bar-nudge 2.4s ease-in-out infinite;
+    }
+  }
+  .campaign-bar-cta:hover,
+  .campaign-bar-cta:focus-visible {
+    animation: none;
+  }
+  @keyframes campaign-bar-ring {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-black) 55%, transparent); }
+    50%, 100% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--color-black) 0%, transparent); }
+  }
+  @keyframes campaign-bar-nudge {
+    0%, 30%, 100% { transform: scale(1); }
+    10% { transform: scale(1.07); }
+    20% { transform: scale(0.98); }
+  }
+  @keyframes campaign-modal-blink {
+    to { opacity: 0.35; }
+  }
+  @keyframes campaign-modal-pulse {
+    from { transform: scale(1); opacity: 0.7; }
+    to { transform: scale(2.6); opacity: 0; }
+  }
+  @keyframes campaign-modal-pop {
+    0% { background: transparent; color: var(--t-fg); box-shadow: inset 0 0 0 2px var(--t-fg); opacity: 0.3; transform: scale(0.85); }
+    55% { opacity: 1; transform: scale(1.18); }
+    100% { transform: scale(1); }
+  }
+  @keyframes campaign-modal-slide {
+    from { opacity: 0.25; transform: translateX(-10px); }
+  }
+  @keyframes campaign-modal-draw {
+    from { transform: scaleY(0); }
+  }
+  @keyframes campaign-modal-in {
+    from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  }
+  @keyframes campaign-modal-fade {
+    from { opacity: 0; }
+  }
+</style>
