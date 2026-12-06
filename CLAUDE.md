@@ -175,6 +175,7 @@ The receiving workflow lives in `bina-gtm` (`automations/workflows/`) — it wri
 | URL | Purpose | Data source |
 |---|---|---|
 | `/families-map` | **Standalone share page (investors)** — the families world map from the thebinaschool.com homepage section, on its own: heading + two-tab map, dark background, no nav/footer (`BaseLayout bare`), `noindex`, linked from nowhere. Moved here from `thebinaschool.com/families-map` (2026-10-30): stakeholder rule — non-marketing standalone pages live on go.bina.school so the main domain stays clean. | `src/components/BinaFamiliesMap/` — **verbatim copy** of the main site's `src/components/landing/BinaFamiliesMap/` (component + data); collages in `public/images/landing/map/`. Change the map on the main site first, then copy it here. |
+| `/rainforest-supply-centre/` | **Classroom game (teacher-led, ages 4–8)**: collect supplies, sort soft/hard, count, team challenge. A single static HTML file in `public/rainforest-supply-centre/index.html` (not an Astro page): fonts and images embedded, no tracking, no consent banner, `noindex`. Built and edited as the Claude artifact https://claude.ai/artifact/DkmCU21L2GG2HshGbxzi2d, then copied here; update the artifact first, then copy. The AI pictures (Claude `sample` capability) only work inside Claude; on go.bina.school supplies show their names only. | none (state in the visitor's browser) |
 
 ### Moved to thebinaschool.com (Akis, 2026-11-23) — redirect stubs only
 
