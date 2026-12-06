@@ -54,7 +54,9 @@ header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-be
 
 /* stat card: mint card, deep ocean number, black claim */
 .tally{display:flex;flex-direction:row;align-items:center;gap:24px;padding:20px 32px;border-radius:var(--r-lg);background:var(--mint);color:var(--black)}
-.tally .n{font-size:64px;font-weight:700;line-height:1;color:var(--ocean);font-variant-numeric:tabular-nums;border:2px solid transparent;border-radius:var(--r-sm);padding:4px 6px 0;min-width:1.1em;text-align:center}
+.tally .n{font-size:64px;font-weight:700;line-height:1;color:var(--ocean);font-variant-numeric:tabular-nums;border:0;border-radius:var(--r-sm);padding:0;text-align:center}
+/* only the hidden "?" gets a dashed box; a revealed number takes just its own width, so left and right padding match */
+.tally .n.is-hidden-num{border:2px dashed currentColor;padding:4px 10px 0}
 .tally .l{font-size:24px;font-weight:700;line-height:1.15;max-width:8em}
 [data-reveal]{cursor:pointer;border:none;font:inherit;color:inherit;background:none;padding:0}
 .tally .n.is-hidden-num,.crate .stamp .count.is-hidden-num{border-style:dashed;border-color:currentColor;opacity:.7;animation:nudge 2.4s ease-in-out infinite}
