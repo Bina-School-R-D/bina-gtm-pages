@@ -1,0 +1,426 @@
+---
+// /petaluma — share page for Petaluma families whose small private school is closing (built 2026-12-07).
+// For Chris and his community, after the Dec 4 call with Noam. noindex, linked from nowhere.
+// Never name the families' current school here: the closure is not public. Data + every source URL
+// live in src/data/petaluma.json. Ads/emails/call notes: Notion https://app.notion.com/p/School-closures-Petaluma-ads-emails-content-42fa520a69f381e897e3d2af49d1cc2b .
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandText from '../components/BrandText.astro';
+import { CTA } from '../lib/esa-states.js';
+import d from '../data/petaluma.json';
+
+const r = d.binaResults;
+const c = d.caaspp;
+const schoolUrl = (cds: string) => c.urlPrefix + cds;
+const tenureMax = 12;
+const growthMax = Math.max(...d.growth.rows.map((g) => g.value));
+const fmt = (n: number) => n.toFixed(1);
+---
+
+<BaseLayout
+  title="bina in Petaluma: results, a real week, and what changes for teachers"
+  description="For Petaluma families planning next school year: bina's results, a week in Petaluma, local school comparisons and sources."
+  noindex={true}
+  flushFooter={true}
+>
+  <!-- HERO -->
+  <section class="theme-sky-blue py-16 sm:py-24">
+    <div class="mx-auto max-w-5xl px-5">
+      <p class="eyebrow-line mb-5">For Petaluma families · school year 2027–28</p>
+      <h1 class="text-title-3xl sm:text-display-sm mb-6 max-w-4xl">
+        Keep your kids in Petaluma. Give them a <span class="text-grape">world-class</span> school.
+      </h1>
+      <p class="max-w-3xl mb-10">
+        <BrandText text="bina is an accredited online school for ages 4–15. Here's how it could work in Petaluma: live classes with kids at your child's level every morning, then afternoons in local studios, fields and farms with educators your family knows." />
+      </p>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-10">
+        <div class="card-bina-solid p-6">
+          <p class="text-title-4xl mb-2">67%</p>
+          <p class="text-body-lg font-bold">read at or above the US national benchmark</p>
+        </div>
+        <div class="card-bina-solid p-6">
+          <p class="text-title-4xl mb-2">3×</p>
+          <p class="text-body-lg font-bold">more families in two school years</p>
+        </div>
+        <div class="card-bina-solid p-6">
+          <p class="text-title-4xl mb-2">12</p>
+          <p class="text-body-lg font-bold">children per class, at most</p>
+        </div>
+        <div class="card-bina-solid p-6">
+          <p class="text-title-4xl mb-2">0</p>
+          <p class="text-body-lg font-bold">buildings or big donors to keep it open</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="#week" class="btn-bina-secondary">See a week in Petaluma</a>
+        <a href="#results" class="btn-bina">See the results</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. ACADEMIC RESULTS -->
+  <section id="results" class="theme-base scroll-mt-20 py-16 sm:py-24">
+    <div class="mx-auto max-w-5xl px-5">
+      <p class="eyebrow-bina mb-4">Academic results</p>
+      <h2 class="text-title-xl sm:text-title-3xl mb-4 max-w-4xl">
+        <BrandText text="bina students read above the US average, and pull further ahead every year they stay" />
+      </h2>
+      <p class="max-w-3xl mb-10">
+        Measured with Renaissance STAR, the independent test many US schools use. Every number links to where we published it.
+      </p>
+
+      <div class="grid gap-4 sm:grid-cols-2 mb-14">
+        {r.stats.map((s) => (
+          <div class="card-bina-mint p-6 sm:p-8">
+            <p class="text-title-4xl text-hl mb-2">{s.value}</p>
+            <p class="text-title-sm text-hl mb-2">{s.claim}</p>
+            <p class="text-body-lg">{s.detail}</p>
+          </div>
+        ))}
+      </div>
+
+      <h3 class="text-title-lg sm:text-title-2xl mb-3 max-w-3xl">{r.tenure.title}</h3>
+      <p class="text-body-lg mb-6 max-w-3xl">{r.tenure.caption}</p>
+      <div class="mb-6 space-y-4 max-w-4xl">
+        {r.tenure.rows.map((t) => (
+          <div class="grid grid-cols-[9rem_1fr] sm:grid-cols-[12rem_1fr] items-center gap-4">
+            <p class="text-body-lg"><span class="font-bold">{t.label}</span><br />{t.n} students</p>
+            <div class="flex items-center gap-3">
+              <div class="h-8 rounded-sm bg-lagoon" style={`width:${(t.value / tenureMax) * 100}%`}></div>
+              <span class="text-title-sm text-hl">+{t.value}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="text-body-lg text-hl mb-16">
+        * Source: <a href={r.source.url}>{r.source.name}</a>. About the test: <a href={r.starInfo.url}>{r.starInfo.name}</a>.
+      </p>
+
+      <h3 class="text-title-lg sm:text-title-2xl mb-3 max-w-3xl">Across the 25 public schools within 20 minutes of Petaluma, half of students meet the state reading standard, and 43% in math</h3>
+      <p class="text-body-lg mb-6 max-w-3xl">
+        California's state test, spring 2026 (our average of all 25 schools, weighted by students tested). A few local schools score very well; 13 of 25 sit below 50% in reading.
+      </p>
+      <div class="grid gap-4 sm:grid-cols-3 mb-6">
+        {c.averages.map((a) => (
+          <div class="card-bina-mint p-6">
+            <p class="label-bina text-hl mb-2">{a.name}</p>
+            <p class="text-title-2xl text-hl">{fmt(a.ela)}% <span class="text-body-lg">reading</span></p>
+            <p class="text-title-2xl text-hl mb-3">{fmt(a.math)}% <span class="text-body-lg">math</span></p>
+            <a class="text-body-lg" href={a.url}>CAASPP 2025–26</a>
+          </div>
+        ))}
+      </div>
+
+      <details class="group mb-14 border-b border-line">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
+          <span class="text-title-sm font-medium">See all {c.schools.length} public schools within 20 minutes, with sources</span>
+          <span class="text-title-lg text-hl group-open:rotate-45 transition-transform">+</span>
+        </summary>
+        <div class="overflow-x-auto pb-6">
+          <table class="w-full min-w-[40rem] text-left text-body-lg">
+            <thead>
+              <tr class="border-b border-line">
+                <th class="label-bina text-hl py-3 pr-4">School</th>
+                <th class="label-bina text-hl py-3 pr-4">Drive</th>
+                <th class="label-bina text-hl py-3 pr-4">Reading</th>
+                <th class="label-bina text-hl py-3 pr-4">Math</th>
+                <th class="label-bina text-hl py-3">Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              {c.schools.map((s) => (
+                <tr class="border-b border-line">
+                  <td class="py-3 pr-4"><span class="font-bold">{s.name}</span><br />{s.district} · {s.n} tested</td>
+                  <td class="py-3 pr-4">{s.drive} min</td>
+                  <td class="py-3 pr-4">{fmt(s.ela)}%</td>
+                  <td class="py-3 pr-4">{fmt(s.math)}%</td>
+                  <td class="py-3"><a href={schoolUrl(s.cds)}>CAASPP</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="text-body-lg mt-4">* {c.note} All results: <a href={c.source.url}>{c.source.name}</a>. Drive times: <a href={d.driveSource.url}>{d.driveSource.name}</a>.</p>
+        </div>
+      </details>
+
+      <h3 class="text-title-lg sm:text-title-2xl mb-3 max-w-3xl">
+        <BrandText text="Most private schools nearby publish no results at all. bina publishes its own." />
+      </h3>
+      <p class="text-body-lg mb-6 max-w-3xl">
+        {d.privateTestingWhy.text} {d.privateTestingWhy.sources.map((s, i) => (<>{i > 0 && ' · '}<a href={s.url}>{s.name}</a></>))}
+      </p>
+      <div class="grid gap-4 sm:grid-cols-3 mb-10">
+        {d.privateTesting.map((p) => (
+          <div class="card-bina-mint p-6">
+            <p class="text-title-sm text-hl mb-1">{p.name}</p>
+            <p class="label-bina mb-3">{p.town}</p>
+            <p class="text-body-lg mb-3">{p.result}</p>
+            <a class="text-body-lg" href={p.url}>{p.source}</a>
+          </div>
+        ))}
+      </div>
+
+      <details class="group border-b border-line">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
+          <span class="text-title-sm font-medium">How to read these numbers fairly</span>
+          <span class="text-title-lg text-hl group-open:rotate-45 transition-transform">+</span>
+        </summary>
+        <div class="space-y-3 pb-6 text-body-lg max-w-3xl">
+          <p>These are two different tests, so they can't be ranked against each other directly.</p>
+          <p><BrandText text="bina uses Renaissance STAR, a national test: “at or above benchmark” means scoring at the 40th US percentile or higher, a line 60% of US students clear by definition. bina's 67% is above that." /></p>
+          <p>California's state test (CAASPP) measures whether students meet California's grade-level standard. It is only given at public schools, in grades 3–8.</p>
+          <p><BrandText text="Ask any school you're considering for its last two or three years of results on a national test. bina's are published in full, including the smaller groups and the caveats." /></p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 2. STAYING LOCAL -->
+  <section class="theme-mint py-16 sm:py-24">
+    <div class="mx-auto max-w-5xl px-5">
+      <p class="eyebrow-bina mb-4">Your options, side by side</p>
+      <h2 class="text-title-xl sm:text-title-3xl mb-4 max-w-4xl">
+        <BrandText text="Every other option trades something away. bina keeps your kids local without the trade." />
+      </h2>
+      <p class="max-w-3xl mb-8">
+        A lottery, a faith you may not share, or an hour in the car: here's what each choice really asks of your family.
+      </p>
+      <div class="space-y-4 mb-10 max-w-4xl">
+        <p class="flex items-start gap-3 font-bold"><span class="mt-0.5 grid h-7 w-7 flex-none place-items-center rounded-full bg-deep-ocean text-mint text-body-lg">✓</span><span>Every private elementary within 20 minutes of Petaluma is religious. (<a class="font-normal" href={d.religiousSource.url}>{d.religiousSource.name}</a>)</span></p>
+        <p class="flex items-start gap-3 font-bold"><span class="mt-0.5 grid h-7 w-7 flex-none place-items-center rounded-full bg-deep-ocean text-mint text-body-lg">✓</span><span>A school 30 minutes away means about 2 hours of driving a day if you do both runs: roughly 360 hours a school year. (Our math: 4 trips × 30 min × 180 school days.)</span></p>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-2 mb-6">
+        {d.options.map((o) => (
+          <div class="card-bina-solid p-6 sm:p-8 flex flex-col">
+            {o.highlight && <p class="pill-bina mb-4 self-start">Your Petaluma option</p>}
+            <p class="text-title-sm mb-1"><BrandText text={o.name} /></p>
+            <p class="label-bina mb-5"><BrandText text={o.kind} /></p>
+            <dl class="grid grid-cols-[7.5rem_1fr] gap-x-3 gap-y-2 text-body-lg mb-5">
+              <dt class="font-bold">Distance</dt><dd>{o.drive}</dd>
+              <dt class="font-bold">Cost per year</dt><dd><BrandText text={o.tuition} /></dd>
+              <dt class="font-bold">School day</dt><dd>{o.day}</dd>
+              <dt class="font-bold">Getting there</dt><dd>{o.transport}</dd>
+            </dl>
+            <p class="text-body-lg font-bold mb-4">{o.tradeoff}</p>
+            <p class="text-body-lg mt-auto">
+              {o.sources.map((s, i) => (<>{i > 0 && ' · '}<a href={s.url}><BrandText text={s.name} /></a></>))}
+            </p>
+          </div>
+        ))}
+      </div>
+      <p class="text-body-lg mb-10">* Drive times: <a href={d.driveSource.url}>{d.driveSource.name}</a>. Tuition is the published 2026–27 rate unless shown; most schools add fees.</p>
+
+      <details class="group border-b border-line">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
+          <span class="text-title-sm font-medium">Why so many small private schools are struggling right now</span>
+          <span class="text-title-lg text-hl group-open:rotate-45 transition-transform">+</span>
+        </summary>
+        <div class="pb-6 text-body-lg max-w-3xl">
+          <p class="mb-3">{d.tk.text}</p>
+          <p>{d.tk.sources.map((s, i) => (<>{i > 0 && ' · '}<a href={s.url}>{s.name}</a></>))}</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 3. PARENT PAINS -->
+  <section class="theme-base py-16 sm:py-24">
+    <div class="mx-auto max-w-5xl px-5">
+      <p class="eyebrow-bina mb-4">What you've been through</p>
+      <h2 class="text-title-xl sm:text-title-3xl mb-4 max-w-4xl">
+        <BrandText text="Everything that can go wrong at a small school, and how bina is built so it doesn't happen to your family" />
+      </h2>
+      <p class="max-w-3xl mb-8">Tap any line to see the worry behind it and how bina answers it.</p>
+      <div>
+        {d.pains.map((p) => (
+          <details class="group border-b border-line">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
+              <span class="text-title-sm font-medium">{p.pain}</span>
+              <span class="text-title-lg text-hl group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <div class="pb-6 pr-10 text-body-lg max-w-3xl">
+              <p class="text-hl font-bold mb-2">“{p.fear}”</p>
+              <p><BrandText text={p.answer} /></p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. TEACHERS -->
+  <section class="theme-lagoon py-16 sm:py-24">
+    <div class="mx-auto max-w-5xl px-5">
+      <p class="eyebrow-bina mb-4">For the teachers you love</p>
+      <h2 class="text-title-xl sm:text-title-3xl mb-4 max-w-4xl">Great local educators get to spend their day on what made them great</h2>
+      <p class="max-w-3xl mb-10">
+        <BrandText text="bina's subject teachers take on lesson planning for every subject. Local educators lead the hands-on, outdoor and community side, and know every child." />
+      </p>
+
+      <div class="overflow-x-auto mb-14">
+        <table class="w-full min-w-[36rem] text-left text-body-lg">
+          <thead>
+            <tr class="border-b-2 border-line">
+              <th class="label-bina py-3 pr-4 w-[22%]"></th>
+              <th class="label-bina py-3 pr-4">At a small private school today</th>
+              <th class="label-bina py-3"><BrandText text="As a bina local educator" /></th>
+            </tr>
+          </thead>
+          <tbody>
+            {d.teacher.rows.map((t) => (
+              <tr class="border-b border-line align-top">
+                <td class="py-4 pr-4 font-bold">{t.topic}</td>
+                <td class="py-4 pr-4">{t.before}</td>
+                <td class="py-4"><BrandText text={t.after} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="text-title-lg sm:text-title-2xl mb-6">A local educator's day</h3>
+      <ol class="space-y-4 mb-14 max-w-3xl">
+        {d.teacher.day.map((s) => (
+          <li class="grid grid-cols-[5rem_1fr] gap-4 border-b border-line pb-4">
+            <span class="font-bold">{s.time}</span>
+            <span class="text-body-lg"><BrandText text={s.what} /></span>
+          </li>
+        ))}
+      </ol>
+
+      <div class="card-bina-solid p-6 sm:p-10">
+        <p class="label-bina text-hl mb-3">An open door</p>
+        <h3 class="text-title-lg sm:text-title-2xl mb-4"><BrandText text="Could your teachers work with bina? We're open to exploring it." /></h3>
+        <p class="text-body-lg mb-3">
+          <BrandText text="bina hasn't done this before, and we won't pretend otherwise. But we'd like to sit down with your families and your educators to see what a local role could look like: what they need, what your community needs, and how to make it last." />
+        </p>
+        <p class="text-body-lg">Nothing here is an offer of employment. It's an invitation to talk.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. A WEEK IN PETALUMA -->
+  <section id="week" class="theme-mint scroll-mt-20 py-16 sm:py-24">
+    <div class="mx-auto max-w-5xl px-5">
+      <p class="eyebrow-bina mb-4">A week in Petaluma</p>
+      <h2 class="text-title-xl sm:text-title-3xl mb-4 max-w-4xl">Mornings with kids at their level. Afternoons with kids of every age, all over Petaluma.</h2>
+      <p class="max-w-3xl mb-10">{d.schedule.frameNote}</p>
+
+      <ol class="mb-14 max-w-4xl">
+        {d.schedule.frame.map((f) => (
+          <li class="grid sm:grid-cols-[10rem_1fr] gap-1 sm:gap-4 border-b border-line py-4">
+            <span class="font-bold">{f.time}</span>
+            <span><span class="font-bold"><BrandText text={f.what} /></span><br /><span class="text-body-lg"><BrandText text={f.who} /></span></span>
+          </li>
+        ))}
+      </ol>
+
+      <h3 class="text-title-lg sm:text-title-2xl mb-6">Pick the afternoons that fit your child</h3>
+      <div class="flex flex-wrap gap-3 mb-8" role="tablist" aria-label="Afternoon versions">
+        {d.schedule.versions.map((v, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${v.id}`}
+            aria-controls={`panel-${v.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            data-tab={v.id}
+            class="week-tab rounded-full border-2 border-black px-5 py-2 font-display text-body-lg font-bold cursor-pointer"
+          >{v.label}</button>
+        ))}
+      </div>
+      {d.schedule.versions.map((v, i) => (
+        <div id={`panel-${v.id}`} role="tabpanel" aria-labelledby={`tab-${v.id}`} class="week-panel grid gap-4 sm:grid-cols-2 lg:grid-cols-5" hidden={i !== 0}>
+          {v.days.map((day) => (
+            <div class="card-bina-solid p-5 flex flex-col">
+              <p class="label-bina mb-3">{day.day} · 2:00–3:00</p>
+              <p class="text-title-sm mb-3">{day.what}</p>
+              <p class="text-body-lg mb-3"><a href={day.url}>{day.where}</a></p>
+              <p class="text-body-lg mt-auto">{day.status}</p>
+            </div>
+          ))}
+        </div>
+      ))}
+      <p class="text-body-lg mt-8 max-w-3xl">* {d.schedule.note}</p>
+    </div>
+  </section>
+
+  <!-- 6. STABILITY -->
+  <section class="theme-base py-16 sm:py-24">
+    <div class="mx-auto max-w-5xl px-5">
+      <p class="eyebrow-bina mb-4">Will it still be here?</p>
+      <h2 class="text-title-xl sm:text-title-3xl mb-4 max-w-4xl">
+        <BrandText text="bina doesn't depend on a building, a big donor or one person" />
+      </h2>
+      <p class="max-w-3xl mb-8">
+        <BrandText text="We chose not to own buildings, so tuition goes into teaching instead of rent and upkeep. bina is paid for by its families, and it keeps growing." />
+      </p>
+      <div class="space-y-4 mb-12 max-w-4xl">
+        <p class="flex items-start gap-3 font-bold"><span class="mt-0.5 grid h-7 w-7 flex-none place-items-center rounded-full bg-lagoon text-black text-body-lg">✓</span><span>{d.binaFacts.accreditation.text} (<a class="font-normal" href={d.binaFacts.accreditation.url}><BrandText text={d.binaFacts.accreditation.source} /></a>)</span></p>
+        <p class="flex items-start gap-3 font-bold"><span class="mt-0.5 grid h-7 w-7 flex-none place-items-center rounded-full bg-lagoon text-black text-body-lg">✓</span><span>A team of more than 70 teachers, learning designers, psychologists and staff (<a class="font-normal" href={d.team.source.url}><BrandText text={d.team.source.name} /></a>)</span></p>
+      </div>
+
+      <h3 class="text-title-lg sm:text-title-2xl mb-3 max-w-3xl">
+        <BrandText text="bina has more than tripled in families in two school years" />
+      </h3>
+      <p class="text-body-lg mb-6 max-w-3xl">Families paying tuition in each school year.</p>
+      <div class="space-y-3 mb-6 max-w-4xl">
+        {d.growth.rows.map((g) => (
+          <div class="grid grid-cols-[6.5rem_1fr] sm:grid-cols-[9rem_1fr] items-center gap-4">
+            <p class="text-body-lg font-bold">{g.year}</p>
+            <div class="flex items-center gap-3">
+              <div
+                class:list={['h-8 rounded-sm', g.estimate ? 'border-2 border-dashed border-lagoon' : 'bg-lagoon']}
+                style={`width:${Math.max((g.value / growthMax) * 100, 3)}%`}
+              ></div>
+              <span class="text-title-sm text-hl whitespace-nowrap">{g.estimate ? `~${g.value}` : g.value}{g.estimate ? ' est.' : ''}{g.partial ? ' so far' : ''}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="text-body-lg text-hl mb-1">* <BrandText text={d.growth.source} /></p>
+      <p class="text-body-lg text-hl mb-1">* <BrandText text={d.growth.estimateNote} /></p>
+      <p class="text-body-lg text-hl mb-14">* {d.growth.partialNote}</p>
+
+      <h3 class="text-title-lg sm:text-title-2xl mb-6">The people who run it</h3>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-4">
+        {d.team.people.map((p) => (
+          <div class="card-bina-mint p-5">
+            <p class="text-title-sm text-hl">{p.name}</p>
+            <p class="text-body-lg">{p.role}</p>
+          </div>
+        ))}
+      </div>
+      <p class="text-body-lg text-hl mb-16">* <a href={d.team.source.url}><BrandText text={`Full team on ${d.team.source.name}`} /></a></p>
+
+      <!-- CLOSING CTA -->
+      <div class="theme-tangerine rounded-lg px-6 py-12 sm:px-12 sm:py-16 text-center">
+        <h2 class="cta-title text-title-xl sm:text-title-3xl">Let's design this with your families</h2>
+        <p class="cta-copy">
+          <BrandText text="Bring your questions, your teachers and your ideas. We'll come to you, meet your community, and build the week together." />
+        </p>
+        <div class="cta-actions">
+          <a href="https://thebinaschool.com/student-results" class="btn-bina-secondary">See full results</a>
+          <a href={CTA} class="btn-bina">Talk to bina</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .week-panel[hidden] { display: none; }
+  .week-tab[aria-selected='true'] { background-color: var(--color-deep-ocean); color: var(--color-mint); border-color: var(--color-deep-ocean); }
+</style>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.week-tab');
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+      document.querySelectorAll<HTMLElement>('.week-panel').forEach((p) => {
+        p.hidden = p.id !== `panel-${tab.dataset.tab}`;
+      });
+    });
+  });
+</script>
