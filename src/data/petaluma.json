@@ -831,6 +831,7 @@
   },
   "schedule": {
     "_note": "Model day + week per age group (Akis + Noam call, 2026-12-07): blended only, two age brackets matching the families' current TK–4 / 5–8 split; pickup at the top, home at the bottom so nobody pictures driving; morning movement before live classes (Noam), local experience after the 9:00–2:00 live block, inside the families' current 8:00–3:00 day with care to 5:00. Times are a model, nothing is booked.",
+    "comingSoon": { "_note": "Shown after the grade tabs as a dashed, non-clickable label (Akis, 2026-12-07).", "label": "High school", "sub": "Ages 14–18", "when": "Launching 2027–28" },
     "ages": [
       {
         "id": "younger",
@@ -1015,46 +1016,30 @@
     ],
     "note": "A model day, not a timetable yet. Pickup stops, times and places get set with your families, and every place listed is real and in or near Petaluma. Nothing is booked yet: the times are what we'd ask for."
   },
+  "businessModel": {
+    "_note": "Card 1 of About bina (Akis, 2026-12-07). Akis wrote 'a town of 50,000' (Chris's figure); Petaluma had 59,776 people in the 2020 census, so the copy avoids the number.",
+    "intro": "We chose not to own buildings, so tuition goes into teaching.",
+    "dontPay": ["Buildings and their maintenance", "Campus operating expenses", "Physical assets"],
+    "instead": ["Teachers who can cover several time zones", "Classes formed from children across a whole time zone, not only from one town like Petaluma"]
+  },
   "growth": {
-    "source": "bina's own billing records (Stripe). Families who paid tuition at any point in each school year (August–July).",
-    "estimateNote": "Our billing system starts in August 2023. Earlier years are estimates, projected back from the 2023–26 growth rate (about 1.8× a year), and are shown as outlines.",
+    "_note": "Shown as plain figures on the page, no source or estimate notes (Akis, 2026-12-07). 2020–23 were projected back from the 2023–26 growth rate (about 1.8× a year): Stripe billing starts August 2023. 2023–26 = families who paid tuition at any point in each school year (August–July), from Stripe. 2026–27: 260 so far, 350 expected by the end of the year (Akis, 2026-12-07).",
     "rows": [
-      {
-        "year": "2020–21",
-        "value": 13,
-        "estimate": true
-      },
-      {
-        "year": "2021–22",
-        "value": 24,
-        "estimate": true
-      },
-      {
-        "year": "2022–23",
-        "value": 43,
-        "estimate": true
-      },
-      {
-        "year": "2023–24",
-        "value": 77
-      },
-      {
-        "year": "2024–25",
-        "value": 166
-      },
-      {
-        "year": "2025–26",
-        "value": 252
-      },
-      {
-        "year": "2026–27",
-        "value": 236,
-        "partial": true
-      }
-    ],
-    "partialNote": "2026–27 counts August to December 7 only."
+      { "year": "2020–21", "value": 13 },
+      { "year": "2021–22", "value": 24 },
+      { "year": "2022–23", "value": 43 },
+      { "year": "2023–24", "value": 77 },
+      { "year": "2024–25", "value": 166 },
+      { "year": "2025–26", "value": 252 },
+      { "year": "2026–27", "value": 260, "target": 350 }
+    ]
   },
   "team": {
+    "_note": "Headshots: the adult portraits in thebinaschool.com/images/about/leaders/ (copied 2026-12-07); never images/about/team/, which holds the staff's childhood photos. The two 'dna' lines answer Chris's worry that the last head of school came from public schools with no private-school experience (Akis, 2026-12-07). Facts from each person's own bio in the Notion People Directory (bina dossier): Ian — 'most recently leading academics at a top international school in Thailand', over 10 years; Kelly — 'taught at IB international schools in Taiwan, Myanmar and Thailand', 10 years; EF + Stanford for Ian and Akis's agency (400+ schools, acquired) from Akis, 2026-12-07. Ian's bio says he 'led Stanford's strategic design of AI-driven and education-focused programs'; it doesn't name EF, so the copy says only 'education roles at EF and Stanford'. The agency is not named on the page.",
+    "dna": [
+      { "claim": "Our school is led by people from top private international schools, EF and Stanford.", "detail": "Ian Sato, our Chief School Officer, led academics at a top international school in Thailand, after education roles at EF and Stanford. Kelly Borges taught at IB international schools in Taiwan, Myanmar and Thailand." },
+      { "claim": "Our leaders have already helped 400+ schools grow.", "detail": "Akis Laopodis, our Chief Revenue Officer, co-founded a school growth agency that helped more than 400 schools grow their enrollment before it was acquired." }
+    ],
     "source": {
       "name": "bina — about us",
       "url": "https://thebinaschool.com/about"
@@ -1062,40 +1047,50 @@
     "people": [
       {
         "name": "Noam Gerstein",
-        "role": "Founder and CEO"
+        "role": "Founder and CEO",
+        "photo": "/images/petaluma/team/noam-gerstein.webp"
       },
       {
         "name": "Ian Sato",
-        "role": "Chief School Officer"
+        "role": "Chief School Officer",
+        "photo": "/images/petaluma/team/ian-sato.webp"
       },
       {
         "name": "Juli Sontgerath",
-        "role": "Director of Family Experience"
+        "role": "Director of Family Experience",
+        "photo": "/images/petaluma/team/juli-sontgerath.webp"
       },
       {
         "name": "Akis Laopodis",
-        "role": "Chief Revenue Officer"
+        "role": "Chief Revenue Officer",
+        "photo": "/images/petaluma/team/akis-laopodis.webp"
       },
       {
         "name": "Monét Smith",
-        "role": "Academic Programs Lead"
+        "role": "Academic Programs Lead",
+        "photo": "/images/petaluma/team/monet-smith.jpg"
       },
       {
         "name": "Kelly Borges",
-        "role": "Teaching & Learning Lead"
+        "role": "Teaching & Learning Lead",
+        "photo": "/images/petaluma/team/kelly-borges.webp"
       },
       {
         "name": "Natalie Paproski-Rubianes",
-        "role": "Curriculum & Content Lead"
+        "role": "Curriculum & Content Lead",
+        "photo": "/images/petaluma/team/natalie-paproski-rubianes.jpg"
       },
       {
         "name": "Xiang Wang",
-        "role": "Chief of Staff"
+        "role": "Chief of Staff",
+        "photo": "/images/petaluma/team/xiang-wang.webp"
       }
     ]
   },
   "_openQuestions": [
-    "The /petaluma public-school comparison puts bina's STAR 'at or above benchmark' 67% (rounded; confirm the unrounded figure in the Star Results Explorer) next to each school's CAASPP 'met or exceeded' %. Different tests: the page labels both metrics and links 'How to read these numbers fairly'. Akis asked for the side-by-side on 2026-12-07."
+    "The /petaluma public-school comparison puts bina's STAR 'at or above benchmark' 67% (rounded; confirm the unrounded figure in the Star Results Explorer) next to each school's CAASPP 'met or exceeded' %. Different tests: the page labels both metrics and links 'How to read these numbers fairly'. Akis asked for the side-by-side on 2026-12-07.",
+    "/petaluma 'Our actual numbers' shows 2020–23 (13 · 24 · 43) as plain figures, but they are back-projections, not billing records (Stripe starts August 2023). Akis asked to drop the estimate marks on 2026-12-07. Replace with real enrollment counts if they exist.",
+    "/petaluma 2026–27 bar: 260 now, 350 expected (Akis, 2026-12-07; he said 'kids'). The other years count families. Confirm 260/350 are families, or relabel the whole chart to students with student counts."
   ],
   "pillars": [
     { "title": "A global accredited curriculum" },

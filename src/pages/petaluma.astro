@@ -11,7 +11,7 @@ import { accreditations } from '../lib/local.js'; // the /local accreditation ba
 
 const r = d.binaResults;
 const tenureMax = Math.max(...r.tenure.rows.map((t) => t.value)); // longest bar fills the row; zero baseline stays
-const growthMax = Math.max(...d.growth.rows.map((g) => g.value));
+const growthMax = Math.max(...d.growth.rows.map((g) => g.target ?? g.value)); // the 2026–27 target sets the scale
 // The two score curves from thebinaschool.com/student-results (Oct vs May, same 108 students), drawn at build
 // time as static SVG with the same look: dashed mint Oct line, solid lagoon May line, no fills.
 const CW = 640, CH = 230, CP = 14;
@@ -122,7 +122,7 @@ const journey = [
   <!-- 1. WHY BINA: the five reasons, in Akis's order, titles only (2026-12-07); the academic proof sits in an expander. -->
   <section id="why" class="theme-base journey-anchor py-16 sm:py-24">
     <div class="mx-auto max-w-5xl px-5">
-      <p class="eyebrow-bina mb-4">Why bina</p>
+      <p class="eyebrow-bina mb-4"><BrandText text="Why bina" /></p>
       <h2 class="text-title-xl sm:text-title-3xl mb-10 max-w-4xl">
         <BrandText text="bina gives your child strong academics, a global curriculum and a school day spent in Petaluma" />
       </h2>
@@ -260,24 +260,28 @@ const journey = [
        then the day's Petaluma experience, all inside the families' current 8:00–3:00 day with care to 5:00. -->
   <section id="week" class="theme-base journey-anchor py-16 sm:py-24">
     <div class="mx-auto max-w-5xl px-5">
-      <p class="eyebrow-bina mb-4">Your week with bina</p>
+      <p class="eyebrow-bina mb-4"><BrandText text="Your week with bina" /></p>
       <!-- The heading follows the selected grade tab (Akis, 2026-12-07). -->
       {d.schedule.ages.map((a, i) => (
         <h2 class="week-title text-title-xl sm:text-title-3xl mb-8 max-w-4xl" data-week={a.id} hidden={i !== 0}>A school day, {a.label}</h2>
       ))}
 
-      <div class="flex flex-wrap gap-3 mb-10" role="tablist" aria-label="Your child's grade">
-        {d.schedule.ages.map((a, i) => (
-          <button
-            type="button"
-            role="tab"
-            id={`tab-${a.id}`}
-            aria-controls={`panel-${a.id}`}
-            aria-selected={i === 0 ? 'true' : 'false'}
-            data-tab={a.id}
-            class="week-tab rounded-full border-2 border-line px-5 py-2 font-display text-body-lg font-bold cursor-pointer"
-          >{a.label} · {a.sub}</button>
-        ))}
+      <div class="flex flex-wrap gap-3 mb-10">
+        <div class="flex flex-wrap gap-3" role="tablist" aria-label="Your child's grade">
+          {d.schedule.ages.map((a, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${a.id}`}
+              aria-controls={`panel-${a.id}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              data-tab={a.id}
+              class="week-tab rounded-full border-2 border-line px-5 py-2 font-display text-body-lg font-bold cursor-pointer"
+            >{a.label} · {a.sub}</button>
+          ))}
+        </div>
+        <!-- Not a tab: high school isn't open yet, so it reads like one with a dashed outline (Akis, 2026-12-07). -->
+        <span class="rounded-full border-2 border-dashed border-line px-5 py-2 font-display text-body-lg font-bold">{d.schedule.comingSoon.label} · {d.schedule.comingSoon.sub} · <span class="whitespace-nowrap">{d.schedule.comingSoon.when}</span></span>
       </div>
       {d.schedule.ages.map((a, i) => (
         <div id={`panel-${a.id}`} role="tabpanel" aria-labelledby={`tab-${a.id}`} class="week-panel" hidden={i !== 0}>
@@ -318,7 +322,7 @@ const journey = [
        The 11 subjects first, then the two levels, the detail in one expander. -->
   <section id="subjects" class="theme-mint journey-anchor py-16 sm:py-24">
     <div class="mx-auto max-w-5xl px-5">
-      <p class="eyebrow-bina mb-4">{sj.eyebrow}</p>
+      <p class="eyebrow-bina mb-4"><BrandText text={sj.eyebrow} /></p>
       <h2 class="text-title-xl sm:text-title-3xl mb-8 max-w-4xl">{sj.title}</h2>
       <ul class="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3 mb-4">
         {sj.list.map((x) => (
@@ -376,7 +380,7 @@ const journey = [
        Guides support, guide, organize and are there all day; never describe them as teaching the classes. -->
   <section id="teachers" class="theme-lagoon journey-anchor py-16 sm:py-24">
     <div class="mx-auto max-w-5xl px-5">
-      <p class="eyebrow-bina mb-4">{tg.eyebrow}</p>
+      <p class="eyebrow-bina mb-4"><BrandText text={tg.eyebrow} /></p>
       <h2 class="text-title-xl sm:text-title-3xl mb-4 max-w-4xl">{tg.title}</h2>
       <p class="max-w-3xl mb-10"><BrandText text={tg.intro} /></p>
 
@@ -413,46 +417,63 @@ const journey = [
   <!-- 5. ABOUT BINA (STABILITY) -->
   <section id="stability" class="theme-base journey-anchor py-16 sm:py-24">
     <div class="mx-auto max-w-5xl px-5">
-      <p class="eyebrow-bina mb-4">Will it still be here?</p>
-      <h2 class="text-title-xl sm:text-title-3xl mb-4 max-w-4xl">
+      <p class="eyebrow-bina mb-4"><BrandText text="About bina" /></p>
+      <h2 class="text-title-xl sm:text-title-3xl mb-8 max-w-4xl">
         <BrandText text="bina doesn't depend on a building, a big donor or one person" />
       </h2>
-      <p class="max-w-3xl mb-8">
-        <BrandText text="We chose not to own buildings, so tuition goes into teaching instead of rent and upkeep. bina is paid for by its families, and it keeps growing." />
-      </p>
-      <div class="space-y-4 mb-12 max-w-4xl">
-        <p class="flex items-start gap-3 font-bold"><span class="mt-0.5 grid h-7 w-7 flex-none place-items-center rounded-full bg-lagoon text-black text-body-lg">✓</span><span>{d.binaFacts.accreditation.text} (<a class="font-normal" href={d.binaFacts.accreditation.url}><BrandText text={d.binaFacts.accreditation.source} /></a>)</span></p>
-        <p class="flex items-start gap-3 font-bold"><span class="mt-0.5 grid h-7 w-7 flex-none place-items-center rounded-full bg-lagoon text-black text-body-lg">✓</span><span>A team of more than 70 teachers, learning designers, psychologists and staff (<a class="font-normal" href={d.team.source.url}><BrandText text={d.team.source.name} /></a>)</span></p>
+      <div class="grid gap-4 lg:grid-cols-2 mb-14">
+        <div class="card-bina-mint p-6 sm:p-8">
+          <h3 class="text-title-lg sm:text-title-2xl text-hl mb-3">A more resilient business model</h3>
+          <p class="text-body-lg mb-6">{d.businessModel.intro}</p>
+          <p class="label-bina mb-3">What we don't pay for</p>
+          <ul class="space-y-3 mb-6">
+            {d.businessModel.dontPay.map((x) => (
+              <li class="flex items-start gap-3 text-body-lg font-bold"><span class="grid h-7 w-7 flex-none place-items-center rounded-full bg-deep-ocean text-mint" aria-hidden="true">×</span><span class="pt-0.5">{x}</span></li>
+            ))}
+          </ul>
+          <p class="label-bina mb-3">What we get instead</p>
+          <ul class="space-y-3">
+            {d.businessModel.instead.map((x) => (
+              <li class="flex items-start gap-3 text-body-lg font-bold"><span class="grid h-7 w-7 flex-none place-items-center rounded-full bg-deep-ocean text-mint" aria-hidden="true">✓</span><span class="pt-0.5">{x}</span></li>
+            ))}
+          </ul>
+        </div>
+        <div class="card-bina-mint p-6 sm:p-8">
+          <h3 class="text-title-lg sm:text-title-2xl text-hl mb-2">Our actual numbers</h3>
+          <p class="text-body-lg mb-6"><BrandText text="Families at bina each school year: more than tripled in two years." /></p>
+          <div class="space-y-3">
+            {d.growth.rows.map((g) => (
+              <div class="grid sm:grid-cols-[5.5rem_1fr] items-center gap-x-3 gap-y-1">
+                <p class="text-body-lg font-bold">{g.year}</p>
+                <div class="flex items-center gap-3">
+                  {/* Bars share one scale: the track minus room for the longest label ("260 → 350"). */}
+                  <div class="flex h-8 flex-none" style={`width:max(4px, calc((100% - 6.5rem) * ${(g.target ?? g.value) / growthMax}))`}>
+                    <div class:list={['h-full bg-hl', g.target ? 'rounded-l-sm' : 'rounded-sm']} style={`width:${(g.value / (g.target ?? g.value)) * 100}%`}></div>
+                    {g.target && <div class="h-full flex-1 rounded-r-sm border-2 border-l-0 border-dashed border-line"></div>}
+                  </div>
+                  <span class="text-title-sm text-hl whitespace-nowrap">{g.value}{g.target && ` → ${g.target}`}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
-      <h3 class="text-title-lg sm:text-title-2xl mb-3 max-w-3xl">
-        <BrandText text="bina has more than tripled in families in two school years" />
-      </h3>
-      <p class="text-body-lg mb-6 max-w-3xl">Families paying tuition in each school year.</p>
-      <div class="space-y-3 mb-6 max-w-4xl">
-        {d.growth.rows.map((g) => (
-          <div class="grid grid-cols-[6.5rem_1fr] sm:grid-cols-[9rem_1fr] items-center gap-4">
-            <p class="text-body-lg font-bold">{g.year}</p>
-            <div class="flex items-center gap-3">
-              <div
-                class:list={['h-8 rounded-sm', g.estimate ? 'border-2 border-dashed border-lagoon' : 'bg-lagoon']}
-                style={`width:${Math.max((g.value / growthMax) * 100, 3)}%`}
-              ></div>
-              <span class="text-title-sm text-hl whitespace-nowrap">{g.estimate ? `~${g.value}` : g.value}{g.estimate ? ' est.' : ''}{g.partial ? ' so far' : ''}</span>
-            </div>
-          </div>
+      <h3 class="text-title-lg sm:text-title-2xl mb-3">The people who run it</h3>
+      <p class="text-body-lg mb-6 max-w-3xl">A team of more than 70 teachers, learning designers, psychologists and staff.</p>
+      <div class="space-y-4 mb-8 max-w-4xl">
+        {d.team.dna.map((x) => (
+          <p class="flex items-start gap-3"><span class="mt-0.5 grid h-7 w-7 flex-none place-items-center rounded-full bg-lagoon text-black text-body-lg" aria-hidden="true">✓</span><span><strong>{x.claim}</strong> <BrandText text={x.detail} /></span></p>
         ))}
       </div>
-      <p class="text-body-lg text-hl mb-1">* <BrandText text={d.growth.source} /></p>
-      <p class="text-body-lg text-hl mb-1">* <BrandText text={d.growth.estimateNote} /></p>
-      <p class="text-body-lg text-hl mb-14">* {d.growth.partialNote}</p>
-
-      <h3 class="text-title-lg sm:text-title-2xl mb-6">The people who run it</h3>
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-4">
         {d.team.people.map((p) => (
-          <div class="card-bina-mint p-5">
-            <p class="text-title-sm text-hl">{p.name}</p>
-            <p class="text-body-lg">{p.role}</p>
+          <div class="card-bina-mint p-5 flex items-center gap-4 lg:flex-col lg:items-start">
+            <img src={p.photo} alt={p.name} width="64" height="64" loading="lazy" decoding="async" class="h-16 w-16 flex-none rounded-full object-cover" style="object-position:center 15%" />
+            <div>
+              <p class="text-title-sm text-hl">{p.name}</p>
+              <p class="text-body-lg">{p.role}</p>
+            </div>
           </div>
         ))}
       </div>

@@ -2,7 +2,7 @@
 
 ## /petaluma — share page for Petaluma families (`noindex`, branch `feat/petaluma-page`)
 
-Restructured to: hero → accreditation band (from /local) → Why bina (5 reasons, titles only; STAR results + score curves in a toggle) → one comparison table (bina vs public, private, "your teachers start a school"; no expanders) → a model school day + week per grade group (TK–4th, 5th–8th) → Subjects (from the Toronto /local level cards). Open before sharing with Chris:
+Restructured to: hero → accreditation band (from /local) → Why bina (5 reasons, titles only; STAR results + score curves in a toggle) → one comparison table (bina vs public, private, "your teachers start a school"; no expanders) → a model school day + week per grade group (TK–4th, 5th–8th) → Subjects (from the Toronto /local level cards) → About bina (business-model + family-numbers cards, team with headshots). Open before sharing with Chris:
 - **Model day times** (8:00 pickup → 8:15 sport → 9:00 live classes → 12:00 lunch → 12:45 live classes → 2:00 out into Petaluma → 3:00 home, optional 5:00): built from the families' current school's public hours (classes ~8:30–3:00, care to 5:00). Ask Chris for their exact start time, drop-off window, lunch/recess times and field trips per year, then adjust `schedule.ages` in `petaluma.json`.
 - **Pickup promise**: "We pick them up from home or a stop near you" (8:00) and "We bring them home" (3:00) still commit us to rides ("We drive" tag and "You don't drive anywhere all day" removed). Confirm before sharing.
 - **Comparison table**: no sources on the page since the expanders went (they stay in `petaluma.json`); add a one-line "Sources" row? "Non-religious options are 35+ minutes away" is unsourced (the drive-time sources say 28–34 min off-peak). Teachers cell under "Global, accredited curriculum" says "Unclear…" but keeps a × mark. Keep or drop the cost row; sign off on the "Your teachers start a school" column (its header still says "start a school"; the intro now says "managing the school on their own").
@@ -12,6 +12,9 @@ Restructured to: hero → accreditation band (from /local) → Why bina (5 reaso
 - **Subjects**: same "11 subjects at every grade" check as /local; confirm "US Common Core and England's National Curriculum are our references" is how bina describes it for US families.
 - **Local experiences**: confirm providers and slots before the page promises any.
 - **Guides section**: now shows what guides do (support · guide · organize · be there) + a guide's day. The open-door card no longer says "Nothing here is an offer of employment"; confirm that's fine (legal), and that the guide's day matches the model-day times once Chris confirms them.
+- **About bina, family bars**: 2020–23 (13 · 24 · 43) are back-projections shown as plain figures (Akis asked to drop the estimate marks); 2026–27 shows 260 → 350. Akis said "kids", the other years count families: confirm 260/350 are families or relabel the chart.
+- **Team lines**: Ian's "education roles at EF and Stanford" (his bio names Stanford, not EF): confirm or make specific. Akis's agency (400+ schools, acquired) isn't named: name + link? Ian and Kelly named from their internal bios: OK with them?
+- **High school label** ("High school · Ages 14–18 · Launching 2027–28", dashed, after the grade tabs): confirm the wording ("9th–12th grade"?) and that 2027–28 is public.
 - **Text can't be selected** on the page (Akis): not investigated yet.
 - Open (Akis): name real locations or say "selected locations"; keep the closing block's 2 buttons? All links in a new tab, or only the week cards?
 
