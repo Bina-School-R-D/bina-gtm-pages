@@ -736,144 +736,68 @@
     ]
   },
   "schedule": {
-    "frameNote": "Same hours your family keeps now. Where the group meets each morning (a home, a library room or a rented space) is something we'd decide with you.",
-    "versions": [
+    "_note": "Model day + week per age group (Akis + Noam call, 2026-12-07): blended only, two age brackets matching the families' current TK–4 / 5–8 split; pickup at the top, home at the bottom so nobody pictures driving; morning movement before live classes (Noam), local experience after the 9:00–2:00 live block, inside the families' current 8:00–3:00 day with care to 5:00. Times are a model, nothing is booked.",
+    "ages": [
       {
-        "id": "arts",
-        "label": "Music & arts",
-        "days": [
+        "id": "younger",
+        "label": "TK–4th grade",
+        "sub": "Ages 4–9",
+        "day": [
           {
-            "day": "Mon",
-            "what": "Music in small groups (up to 5), taught at the learning room",
-            "where": "Move Over Mozart",
-            "url": "https://activityhero.com/biz/move-over-mozart",
-            "status": "Offers daytime lessons for homeschoolers"
+            "time": "8:00",
+            "title": "We pick them up",
+            "what": "From home or a stop near you. You don't drive anywhere all day."
           },
           {
-            "day": "Tue",
-            "what": "Illustration and sculpture studio",
-            "where": "Cloudland, 900B Western Ave",
-            "url": "https://enrichment.kids/blog/post/cloudland-a-youth-art-studio-and-gallery-in-petaluma",
-            "status": "Daytime group to book"
+            "time": "8:15",
+            "title": "Move first",
+            "what": "Swimming, gymnastics or games in the park, with their guide. Every morning starts outside."
           },
           {
-            "day": "Wed",
-            "what": "Clay: hand-building and wheel",
-            "where": "Petaluma Pottery, 301 2nd St",
-            "url": "https://enrichment.kids/ca/petaluma/petaluma-pottery-clay-classes",
-            "status": "Daytime group to book"
+            "time": "9:00",
+            "title": "Live classes",
+            "what": "English and math with kids at their level, and a play break outside between classes."
           },
           {
-            "day": "Thu",
-            "what": "Weaving, dyeing and fiber arts",
-            "where": "Fiber Circle Studio, 113 Kentucky St",
-            "url": "https://enrichment.kids/ca/petaluma/fiber-circle-studio-kids-classes",
-            "status": "Daytime group to book"
+            "time": "12:00",
+            "title": "Lunch and play",
+            "what": "Outside, together, with their guide."
           },
           {
-            "day": "Fri",
-            "what": "Gallery visit and sketching, then a short show for families",
-            "where": "Petaluma Arts Center, 230 Lakeville St",
-            "url": "https://enrichment.kids/ca/petaluma/petaluma-arts-center-education-programs",
-            "status": "Gallery open; group visit to book"
+            "time": "12:45",
+            "title": "Live classes",
+            "what": "The afternoon's classes, back at the learning room."
+          },
+          {
+            "time": "2:00",
+            "title": "Out into Petaluma",
+            "what": "The guide takes the group to the day's experience: a farm, a studio, the library."
+          },
+          {
+            "time": "3:00",
+            "title": "Home",
+            "what": "We bring them home.",
+            "ride": true
+          },
+          {
+            "time": "5:00",
+            "title": "Or home after clubs",
+            "what": "Optional: clubs and care until 5:00, then we bring them home.",
+            "optional": true
           }
-        ]
-      },
-      {
-        "id": "sports",
-        "label": "Sports & movement",
-        "days": [
+        ],
+        "week": [
           {
             "day": "Mon",
-            "what": "Gymnastics",
-            "where": "Redwood Empire Gymnastics, 434 Payran St",
-            "url": "https://scf-site.pages.dev/directory/classes/redwood-empire-gymnastics",
-            "status": "Listed as homeschool-friendly"
-          },
-          {
-            "day": "Tue",
-            "what": "Swimming",
-            "where": "Petaluma Swim Center (city)",
-            "url": "https://cityofpetaluma.org/parks-recreation-programs-classes",
-            "status": "Daytime session to ask for"
-          },
-          {
-            "day": "Wed",
-            "what": "Ninja and tumbling",
-            "where": "Adventure Recreation",
-            "url": "https://enrichment.kids/ca/rohnert-park/adventure-recreation-tumble-warrior-programs",
-            "status": "Runs daytime homeschool days"
-          },
-          {
-            "day": "Thu",
-            "what": "Horse riding",
-            "where": "Strides Riding Academy, 100 Lynch Rd",
-            "url": "https://wolf-calliope-nyd8.squarespace.com/programs",
-            "status": "Barn open weekdays 8–6"
-          },
-          {
-            "day": "Fri",
-            "what": "Hike and trail games",
-            "where": "Helen Putnam Regional Park",
-            "url": "https://parks.sonomacounty.ca.gov/learn/teacher-resources/field-trips",
-            "status": "Public park"
-          }
-        ]
-      },
-      {
-        "id": "stem",
-        "label": "STEM & nature",
-        "days": [
-          {
-            "day": "Mon",
-            "what": "Robotics and engineering",
-            "where": "Engineering For Kids (Petaluma)",
-            "url": "https://www.engineeringforkids.com/programs/homeschool",
-            "status": "Runs homeschool programs; ask locally"
-          },
-          {
-            "day": "Tue",
-            "what": "Wetland science: birds, water, insects",
-            "where": "Petaluma Wetlands Alliance, Shollenberger Park",
-            "url": "https://petalumawetlands.org/",
-            "status": "Docent walk to book"
-          },
-          {
-            "day": "Wed",
-            "what": "Coding club",
-            "where": "CoderDojo, Petaluma Regional Library",
-            "url": "https://www.eventbrite.com/o/coderdojo-petaluma-11683612772",
-            "status": "Free; check current dates"
-          },
-          {
-            "day": "Thu",
-            "what": "LEGO engineering",
-            "where": "Play-Well TEKnologies, Petaluma Community Center",
-            "url": "https://schedule.play-well.org/class/list/county/Sonoma/county_id/21/type/class",
-            "status": "Has run 10:00–1:00 sessions here"
-          },
-          {
-            "day": "Fri",
+            "move": "Games in the park",
             "what": "Farm and garden science",
             "where": "Petaluma Bounty Farm, 55 Shasta Ave",
             "url": "https://ucanr.edu/node/158074",
             "status": "Group visit to ask for"
-          }
-        ]
-      },
-      {
-        "id": "blended",
-        "label": "Blended",
-        "days": [
-          {
-            "day": "Mon",
-            "what": "Farm and garden: animals, planting, cooking",
-            "where": "Sunbeam Nature School, 1002 Bodega Ave",
-            "url": "https://enrichment.kids/ca/petaluma/afternoon-program-at-sunbeam",
-            "status": "Runs Mon–Fri 12:30–5:00"
           },
           {
             "day": "Tue",
+            "move": "Swimming",
             "what": "Music in small groups",
             "where": "Move Over Mozart",
             "url": "https://activityhero.com/biz/move-over-mozart",
@@ -881,55 +805,123 @@
           },
           {
             "day": "Wed",
-            "what": "Read to a Dog, then gymnastics",
-            "where": "Petaluma Regional Library · Redwood Empire Gymnastics",
+            "move": "Gymnastics",
+            "what": "Read to a Dog",
+            "where": "Petaluma Regional Library",
             "url": "https://sonomalibrary.org/node/432",
             "status": "Library runs it Wednesdays at 2:00"
           },
           {
             "day": "Thu",
-            "what": "Clay studio",
-            "where": "Petaluma Pottery",
+            "move": "Trail walk",
+            "what": "Clay: hand-building and wheel",
+            "where": "Petaluma Pottery, 301 2nd St",
             "url": "https://enrichment.kids/ca/petaluma/petaluma-pottery-clay-classes",
             "status": "Daytime group to book"
           },
           {
             "day": "Fri",
-            "what": "Rancho-era history tour",
-            "where": "Petaluma Adobe State Historic Park",
-            "url": "https://www.parks.ca.gov/?page_id=474",
-            "status": "Tours Tue/Wed/Fri at 1:30"
+            "move": "Ninja and tumbling",
+            "what": "Wetland walk: birds, water, insects",
+            "where": "Petaluma Wetlands Alliance, Shollenberger Park",
+            "url": "https://petalumawetlands.org/",
+            "status": "Docent walk to book"
+          }
+        ]
+      },
+      {
+        "id": "older",
+        "label": "5th–8th grade",
+        "sub": "Ages 10–14",
+        "day": [
+          {
+            "time": "8:00",
+            "title": "We pick them up",
+            "what": "From home or a stop near you. You don't drive anywhere all day."
+          },
+          {
+            "time": "8:15",
+            "title": "Train first",
+            "what": "Swimming, track or team games: the sports they'd get in PE, every morning."
+          },
+          {
+            "time": "9:00",
+            "title": "Live classes",
+            "what": "Math, English and science with kids at their level, with breaks between classes."
+          },
+          {
+            "time": "12:00",
+            "title": "Lunch",
+            "what": "Outside, with their Petaluma group."
+          },
+          {
+            "time": "12:45",
+            "title": "Live classes",
+            "what": "The afternoon's classes, back at the learning room."
+          },
+          {
+            "time": "2:00",
+            "title": "Out into Petaluma",
+            "what": "Bigger projects: robotics, riding, a band, service at the farm."
+          },
+          {
+            "time": "3:00",
+            "title": "Home",
+            "what": "We bring them home.",
+            "ride": true
+          },
+          {
+            "time": "5:00",
+            "title": "Or home after clubs",
+            "what": "Optional: clubs, sports or homework time until 5:00, then we bring them home.",
+            "optional": true
+          }
+        ],
+        "week": [
+          {
+            "day": "Mon",
+            "move": "Soccer and fitness",
+            "what": "Robotics and engineering",
+            "where": "Engineering For Kids (Petaluma)",
+            "url": "https://www.engineeringforkids.com/programs/homeschool",
+            "status": "Runs homeschool programs; ask locally"
+          },
+          {
+            "day": "Tue",
+            "move": "Swimming",
+            "what": "Music in small groups",
+            "where": "Move Over Mozart",
+            "url": "https://activityhero.com/biz/move-over-mozart",
+            "status": "Offers daytime lessons for homeschoolers"
+          },
+          {
+            "day": "Wed",
+            "move": "Track and field",
+            "what": "Illustration and sculpture studio",
+            "where": "Cloudland, 900B Western Ave",
+            "url": "https://enrichment.kids/blog/post/cloudland-a-youth-art-studio-and-gallery-in-petaluma",
+            "status": "Daytime group to book"
+          },
+          {
+            "day": "Thu",
+            "move": "Ninja and tumbling",
+            "what": "Horse riding",
+            "where": "Strides Riding Academy, 100 Lynch Rd",
+            "url": "https://wolf-calliope-nyd8.squarespace.com/programs",
+            "status": "Barn open weekdays 8–6"
+          },
+          {
+            "day": "Fri",
+            "move": "Hike",
+            "what": "Farm and garden science, as service",
+            "where": "Petaluma Bounty Farm, 55 Shasta Ave",
+            "url": "https://ucanr.edu/node/158074",
+            "status": "Group visit to ask for"
           }
         ]
       }
     ],
-    "note": "Every place listed is real and in or near Petaluma. Nothing is booked yet: times are what we'd ask for, and the list is a starting point to shape with your families and educators.",
-    "dayShape": [
-      {
-        "step": "Meet up",
-        "what": "The group meets its local guide at the learning room."
-      },
-      {
-        "step": "Live class",
-        "what": "Each child joins their own bina class, with kids at their level."
-      },
-      {
-        "step": "Out into Petaluma",
-        "what": "The guide takes the group to the day's experience: a studio, a farm, a park or the library."
-      },
-      {
-        "step": "Lunch and play",
-        "what": "Outside, together."
-      },
-      {
-        "step": "Live class",
-        "what": "Back at the learning room for the next class."
-      },
-      {
-        "step": "Home",
-        "what": "Pickup at your usual time, or stay until 5:00."
-      }
-    ]
+    "note": "A model day, not a timetable yet. Pickup stops, times and places get set with your families, and every place listed is real and in or near Petaluma. Nothing is booked yet: the times are what we'd ask for."
   },
   "growth": {
     "source": "bina's own billing records (Stripe). Families who paid tuition at any point in each school year (August–July).",

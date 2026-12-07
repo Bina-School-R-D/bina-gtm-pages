@@ -59,31 +59,13 @@ const journey = [
   <!-- HERO -->
   <section class="theme-sky-blue py-16 sm:py-24">
     <div class="mx-auto max-w-5xl px-5">
-      <p class="eyebrow-line mb-5">For Petaluma families · school year 2027–28</p>
+      <p class="eyebrow-line mb-5">School year 2027–28</p>
       <h1 class="text-title-3xl sm:text-display-sm mb-6 max-w-4xl">
         Keep your kids in Petaluma. Give them a <span class="text-grape">world-class</span> school.
       </h1>
-      <p class="max-w-3xl mb-10">
+      <p class="max-w-3xl">
         <BrandText text="bina is an accredited global school for ages 4–15. In Petaluma, your child's school day blends local activities with live classes alongside kids at their level." />
       </p>
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="card-bina-solid p-6">
-          <p class="text-title-4xl mb-2">67%</p>
-          <p class="text-body-lg font-bold">read at or above the US national benchmark</p>
-        </div>
-        <div class="card-bina-solid p-6">
-          <p class="text-title-4xl mb-2">3×</p>
-          <p class="text-body-lg font-bold">more families in two school years</p>
-        </div>
-        <div class="card-bina-solid p-6">
-          <p class="text-title-4xl mb-2">12</p>
-          <p class="text-body-lg font-bold">children per class, at most</p>
-        </div>
-        <div class="card-bina-solid p-6">
-          <p class="text-title-4xl mb-2">0</p>
-          <p class="text-body-lg font-bold">buildings or big donors to keep it open</p>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -305,52 +287,60 @@ const journey = [
     </div>
   </section>
 
-  <!-- 3. YOUR WEEK: live classes and local experiences blended through the school day; the guide takes the group through it. -->
+  <!-- 3. YOUR WEEK: a model day + week per age group (blended only; Akis + Noam, 2026-12-07). Pickup at the top,
+       home at the bottom: nobody should picture driving between places. Morning movement, the live-class block,
+       then the day's Petaluma experience, all inside the families' current 8:00–3:00 day with care to 5:00. -->
   <section id="week" class="theme-base journey-anchor py-16 sm:py-24">
     <div class="mx-auto max-w-5xl px-5">
       <p class="eyebrow-bina mb-4">Your week with bina</p>
-      <h2 class="text-title-xl sm:text-title-3xl mb-4 max-w-4xl">A school day that moves through Petaluma</h2>
-      <p class="max-w-3xl mb-10">
-        <BrandText text="Live classes with kids at their level, blended every day with local experiences in town. A local guide takes the group through it all." />
-      </p>
+      <h2 class="text-title-xl sm:text-title-3xl mb-8 max-w-4xl">Picked up at 8:00, home by 3:00 or 5:00</h2>
 
-      <ol class="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3 mb-4">
-        {d.schedule.dayShape.map((s, i) => (
-          <li class="flex items-start gap-4 border-b border-line py-5">
-            <span class="grid h-9 w-9 flex-none place-items-center rounded-full bg-lagoon text-black font-bold">{i + 1}</span>
-            <span><span class="text-title-sm block mb-1">{s.step}</span><span class="text-body-lg"><BrandText text={s.what} /></span></span>
-          </li>
-        ))}
-      </ol>
-      <p class="text-body-lg text-hl mb-14 max-w-3xl">* {d.schedule.frameNote}</p>
-
-      <h3 class="text-title-lg sm:text-title-2xl mb-6">Pick the experiences that fit your child</h3>
-      <div class="flex flex-wrap gap-3 mb-8" role="tablist" aria-label="Experience mixes">
-        {d.schedule.versions.map((v, i) => (
+      <div class="flex flex-wrap gap-3 mb-10" role="tablist" aria-label="Your child's grade">
+        {d.schedule.ages.map((a, i) => (
           <button
             type="button"
             role="tab"
-            id={`tab-${v.id}`}
-            aria-controls={`panel-${v.id}`}
+            id={`tab-${a.id}`}
+            aria-controls={`panel-${a.id}`}
             aria-selected={i === 0 ? 'true' : 'false'}
-            data-tab={v.id}
+            data-tab={a.id}
             class="week-tab rounded-full border-2 border-line px-5 py-2 font-display text-body-lg font-bold cursor-pointer"
-          >{v.label}</button>
+          >{a.label} · {a.sub}</button>
         ))}
       </div>
-      {d.schedule.versions.map((v, i) => (
-        <div id={`panel-${v.id}`} role="tabpanel" aria-labelledby={`tab-${v.id}`} class="week-panel grid gap-4 sm:grid-cols-2 lg:grid-cols-5" hidden={i !== 0}>
-          {v.days.map((day) => (
-            <div class="card-bina-solid p-5 flex flex-col">
-              <p class="label-bina mb-3">{day.day}</p>
-              <p class="text-title-sm mb-3">{day.what}</p>
-              <p class="text-body-lg mb-3"><a href={day.url}>{day.where}</a></p>
-              <p class="text-body-lg mt-auto">{day.status}</p>
-            </div>
-          ))}
+      {d.schedule.ages.map((a, i) => (
+        <div id={`panel-${a.id}`} role="tabpanel" aria-labelledby={`tab-${a.id}`} class="week-panel" hidden={i !== 0}>
+          <h3 class="text-title-lg sm:text-title-2xl mb-4">A school day, {a.label}</h3>
+          <ol class="mb-14 max-w-3xl">
+            {a.day.map((s, k) => (
+              <li class:list={['day-row border-b border-line py-4', (s.optional || a.day[k + 1]?.optional) && 'day-row-optional']}>
+                <span class="text-title-sm text-hl">{s.time}</span>
+                <span>
+                  <span class="flex flex-wrap items-center gap-3 mb-1">
+                    <span class="text-title-sm">{s.title}</span>
+                    {s.ride && <span class="pill-bina">We drive</span>}
+                  </span>
+                  <span class="text-body-lg block"><BrandText text={s.what} /></span>
+                </span>
+              </li>
+            ))}
+          </ol>
+
+          <h3 class="text-title-lg sm:text-title-2xl mb-6">Their week in Petaluma</h3>
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {a.week.map((day) => (
+              <div class="card-bina-solid p-5 flex flex-col">
+                <p class="label-bina mb-3">{day.day}</p>
+                <p class="text-body-lg mb-3">Morning: {day.move}</p>
+                <p class="text-title-sm mb-3">{day.what}</p>
+                <p class="text-body-lg mb-3"><a href={day.url}>{day.where}</a></p>
+                <p class="text-body-lg mt-auto">{day.status}</p>
+              </div>
+            ))}
+          </div>
         </div>
       ))}
-      <p class="text-body-lg mt-8 max-w-3xl">* {d.schedule.note}</p>
+      <p class="text-body-lg text-hl mt-8 max-w-3xl">* {d.schedule.note}</p>
     </div>
   </section>
 
@@ -500,6 +490,10 @@ const journey = [
 
 <style>
   .week-panel[hidden] { display: none; }
+  /* Model day: time left, step right (same at every width). */
+  .day-row { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; align-items: baseline; }
+  /* The optional 5:00 pickup: dotted lines around it, so scanners see it's an option, not the default. */
+  .day-row-optional { border-bottom-style: dashed; border-bottom-width: 2px; }
   /* Comparison table. Phones: each row is a block, cells stacked with their column name.
      From 640px: cells in a 2×2 grid. From 1024px: a real table row, column names in a sticky header. */
   .cx-head { display: none; }

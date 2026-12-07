@@ -2,14 +2,15 @@
 
 ## /petaluma — share page for Petaluma families (`noindex`, branch `feat/petaluma-page`)
 
-Restructured to: Why bina (5 pillars) → one comparison table (bina vs public, private, "your teachers start a school") → a school day that blends live classes and local experiences. Open before sharing with Chris:
-- **Day order + live-class hours**: the 6-step day (meet up → live class → out into Petaluma → lunch → live class → home) is a draft. Confirm order and times.
+Restructured to: Why bina (5 pillars) → one comparison table (bina vs public, private, "your teachers start a school") → a model school day + week per grade group (TK–4th, 5th–8th). Open before sharing with Chris:
+- **Model day times** (8:00 pickup → 8:15 sport → 9:00 live classes → 12:00 lunch → 12:45 live classes → 2:00 out into Petaluma → 3:00 home, optional 5:00): built from the families' current school's public hours (classes ~8:30–3:00, care to 5:00). Ask Chris for their exact start time, drop-off window, lunch/recess times and field trips per year, then adjust `schedule.ages` in `petaluma.json`.
+- **Pickup promise**: "We pick them up from home or a stop near you" + "We drive" on the 3:00 step commit us to rides. Confirm before sharing.
 - **Comparison table**: keep or drop the cost row; sign off on the "Your teachers start a school" column claims.
 - **STAR data**: page uses May 2026 (67% at/above the reading benchmark). Fall 2026 is provisional (72% on track, only 72% tested): swap in once final?
 - **Reading comparison**: bina's national STAR vs schools' state CAASPP is a cross-test comparison (caveat in `_openQuestions` + the "How to read these numbers" expander).
 - **Local experiences**: confirm providers and slots before the page promises any.
 - **Text can't be selected** on the page (Akis): not investigated yet.
-- Open (Akis): who drives; name real locations or say "selected locations"; keep the closing block's 2 buttons?
+- Open (Akis): name real locations or say "selected locations"; keep the closing block's 2 buttons?
 
 ## /local — Toronto page (`live: false`, localhost only)
 
