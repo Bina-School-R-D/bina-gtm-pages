@@ -1,0 +1,1300 @@
+{
+  "_note": "Data for /petaluma (noindex share page for Petaluma families, built 2026-12-07). Every external figure carries its source name + URL. Ads/emails/call notes: Notion page 'School closures — Petaluma' under Growth. Never name the families' current school on this page.",
+  "binaResults": {
+    "curves": {
+      "_note": "The two score-curve charts on thebinaschool.com/student-results (same data as src/data/student-results.json). STAR scaled scores, the 108 students tested in both Oct 2025 and May 2026 at the same level.",
+      "n": 108,
+      "from": "Oct '25",
+      "to": "May '26",
+      "subjects": [
+        { "key": "reading", "title": "Reading", "growth": 48, "oct": { "mean": 962, "sd": 107 }, "may": { "mean": 1009, "sd": 94 } },
+        { "key": "math", "title": "Math", "growth": 32, "oct": { "mean": 949, "sd": 89 }, "may": { "mean": 981, "sd": 101 } }
+      ]
+    },
+    "source": {
+      "name": "bina student results (Renaissance STAR, 2025–26)",
+      "url": "https://thebinaschool.com/student-results"
+    },
+    "starInfo": {
+      "name": "Renaissance STAR assessments",
+      "url": "https://www.renaissance.com/products/star-assessments/"
+    },
+    "starReach": {
+      "text": "more than 34,000 US schools and districts",
+      "name": "Renaissance: Star Assessments state approvals (vendor's own figure, checked 2026-12-07)",
+      "url": "https://www.renaissance.com/resources/state-approvals/"
+    },
+    "stats": [
+      {
+        "value": "67%",
+        "claim": "of bina students read at or above the US national benchmark",
+        "detail": "195 students tested in May 2026. Nationally, 60% of students clear this line by definition (40th percentile or higher)."
+      },
+      {
+        "value": "+48",
+        "claim": "reading points gained per student in one school year",
+        "detail": "Average STAR scaled-score growth, Oct 2025 to May 2026, 108 students tested at both points."
+      },
+      {
+        "value": "81%",
+        "claim": "of students grew their reading score from fall to spring",
+        "detail": "Same STAR reading assessment, fall vs spring 2025–26."
+      },
+      {
+        "value": "+32",
+        "claim": "math points gained per student in one school year",
+        "detail": "Average STAR math scaled-score growth, Oct 2025 to May 2026, 108 students."
+      }
+    ],
+    "tenure": {
+      "title": "The longer children stay at bina, the further ahead of the US average they read",
+      "caption": "Average STAR reading score in NCE points above the US national average (50), spring 2026, by time at bina.",
+      "rows": [
+        {
+          "label": "3–6 months",
+          "n": 30,
+          "value": 5.4
+        },
+        {
+          "label": "7–12 months",
+          "n": 82,
+          "value": 7.1
+        },
+        {
+          "label": "1–2 years",
+          "n": 50,
+          "value": 7.2
+        },
+        {
+          "label": "2–3 years",
+          "n": 11,
+          "value": 10.7
+        }
+      ]
+    },
+    "compare": {
+      "value": 67,
+      "name": "bina",
+      "place": "Your Petaluma option",
+      "metric": "% of students at or above the US reading benchmark (national STAR test, May 2026)",
+      "schoolsMetric": "% of students meeting California's reading standard (state test, spring 2026)"
+    }
+  },
+  "caaspp": {
+    "source": {
+      "name": "CAASPP Smarter Balanced results, 2025–26 (California Department of Education / ETS)",
+      "url": "https://caaspp-elpac.ets.org/caaspp/ResearchFileListSB"
+    },
+    "note": "% of students who met or exceeded the state standard (\"Proficient or Advanced\" in 2025–26), all students, grades 3–8. Drive times are off-peak estimates from the OSRM router.",
+    "averages": [
+      {
+        "name": "California",
+        "ela": 49.3,
+        "math": 38.4,
+        "url": "https://caaspp-elpac.ets.org/caaspp/DashViewReportSB?ps=true&lstTestYear=2026&lstTestType=B&lstGroup=1&lstSubGroup=1&lstGrade=13&lstSchoolType=A&lstCounty=00&lstDistrict=00000&lstSchool=0000000"
+      },
+      {
+        "name": "Sonoma County",
+        "ela": 44.6,
+        "math": 33.5,
+        "url": "https://caaspp-elpac.ets.org/caaspp/DashViewReportSB?ps=true&lstTestYear=2026&lstTestType=B&lstGroup=1&lstSubGroup=1&lstGrade=13&lstSchoolType=A&lstCounty=49&lstDistrict=00000&lstSchool=0000000"
+      },
+      {
+        "name": "Petaluma City Schools",
+        "ela": 46.5,
+        "math": 40.8,
+        "url": "https://caaspp-elpac.ets.org/caaspp/DashViewReportSB?ps=true&lstTestYear=2026&lstTestType=B&lstGroup=1&lstSubGroup=1&lstGrade=13&lstSchoolType=A&lstCounty=49&lstDistrict=70854-000&lstSchool=0000000"
+      }
+    ],
+    "schools": [
+      {
+        "name": "Sonoma Mountain Elementary (charter)",
+        "district": "Old Adobe Union",
+        "drive": 10,
+        "ela": 80.3,
+        "math": 76.9,
+        "n": 234,
+        "cds": "70847-000&lstSchool=6114755",
+        "town": "Petaluma"
+      },
+      {
+        "name": "Meadow Elementary",
+        "district": "Waugh",
+        "drive": 11,
+        "ela": 72.9,
+        "math": 68.0,
+        "n": 218,
+        "cds": "70995-000&lstSchool=6110324",
+        "town": "Petaluma"
+      },
+      {
+        "name": "Grant Elementary",
+        "district": "Petaluma City",
+        "drive": 6,
+        "ela": 72.4,
+        "math": 70.3,
+        "n": 221,
+        "cds": "70854-000&lstSchool=6051940",
+        "town": "Petaluma"
+      },
+      {
+        "name": "River Montessori Elementary (charter)",
+        "district": "Old Adobe Union",
+        "drive": 12,
+        "ela": 67.9,
+        "math": 55.4,
+        "n": 56,
+        "cds": "70847-000&lstSchool=0119750",
+        "town": "Petaluma"
+      },
+      {
+        "name": "Corona Creek Elementary",
+        "district": "Waugh",
+        "drive": 12,
+        "ela": 67.4,
+        "math": 58.4,
+        "n": 221,
+        "cds": "70995-000&lstSchool=6114409",
+        "town": "Petaluma"
+      },
+      {
+        "name": "Mary Collins at Cherry Valley (charter, K–8)",
+        "district": "Petaluma Joint Union",
+        "drive": 6,
+        "ela": 66.7,
+        "math": 52.3,
+        "n": 321,
+        "cds": "70862-000&lstSchool=6051932",
+        "town": "Petaluma"
+      },
+      {
+        "name": "Liberty Elementary (charter)",
+        "district": "Liberty",
+        "drive": 11,
+        "ela": 66.4,
+        "math": 83.7,
+        "n": 104,
+        "cds": "70797-000&lstSchool=6051833",
+        "town": "Petaluma"
+      },
+      {
+        "name": "McNear Elementary",
+        "district": "Petaluma City",
+        "drive": 5,
+        "ela": 58.3,
+        "math": 56.6,
+        "n": 187,
+        "cds": "70854-000&lstSchool=6051973",
+        "town": "Petaluma"
+      },
+      {
+        "name": "La Tercera Elementary",
+        "district": "Old Adobe Union",
+        "drive": 9,
+        "ela": 57.8,
+        "math": 43.9,
+        "n": 180,
+        "cds": "70847-000&lstSchool=6051916",
+        "town": "Petaluma"
+      },
+      {
+        "name": "Dunham Charter",
+        "district": "Dunham",
+        "drive": 19,
+        "ela": 57.4,
+        "math": 50.0,
+        "n": 68,
+        "cds": "70672-000&lstSchool=0122440",
+        "town": "Petaluma"
+      },
+      {
+        "name": "Wilson Elementary",
+        "district": "Wilmar Union",
+        "drive": 5,
+        "ela": 51.9,
+        "math": 46.2,
+        "n": 133,
+        "cds": "71019-000&lstSchool=6052344",
+        "town": "Petaluma"
+      },
+      {
+        "name": "Old Adobe Elementary (charter)",
+        "district": "Old Adobe Union",
+        "drive": 11,
+        "ela": 51.1,
+        "math": 43.6,
+        "n": 133,
+        "cds": "70847-000&lstSchool=6051924",
+        "town": "Petaluma"
+      },
+      {
+        "name": "Two Rock Elementary",
+        "district": "Two Rock Union",
+        "drive": 15,
+        "ela": 48.8,
+        "math": 48.8,
+        "n": 82,
+        "cds": "70979-000&lstSchool=6052310",
+        "town": "Petaluma"
+      },
+      {
+        "name": "Valley Vista Public Waldorf (charter, K–8)",
+        "district": "Petaluma City",
+        "drive": 1,
+        "ela": 48.6,
+        "math": 29.6,
+        "n": 251,
+        "cds": "70854-000&lstSchool=0165241",
+        "town": "Petaluma"
+      },
+      {
+        "name": "University Elementary at La Fiesta",
+        "district": "Cotati-Rohnert Park",
+        "drive": 18,
+        "ela": 46.3,
+        "math": 35.3,
+        "n": 123,
+        "cds": "73882-000&lstSchool=0128330",
+        "town": "Rohnert Park"
+      },
+      {
+        "name": "McKinley Elementary",
+        "district": "Petaluma City",
+        "drive": 6,
+        "ela": 43.9,
+        "math": 37.6,
+        "n": 198,
+        "cds": "70854-000&lstSchool=6051965",
+        "town": "Petaluma"
+      },
+      {
+        "name": "Penngrove Elementary (charter)",
+        "district": "Petaluma City",
+        "drive": 14,
+        "ela": 43.8,
+        "math": 38.5,
+        "n": 240,
+        "cds": "70854-000&lstSchool=6051981",
+        "town": "Penngrove"
+      },
+      {
+        "name": "Loma Vista Immersion Academy (charter)",
+        "district": "Old Adobe Union",
+        "drive": 8,
+        "ela": 39.4,
+        "math": 40.7,
+        "n": 216,
+        "cds": "70847-000&lstSchool=0127555",
+        "town": "Petaluma"
+      },
+      {
+        "name": "Pathways Charter (independent study)",
+        "district": "Harmony Union",
+        "drive": 20,
+        "ela": 37.1,
+        "math": 25.2,
+        "n": 167,
+        "cds": "70730-000&lstSchool=6120588",
+        "town": "Rohnert Park"
+      },
+      {
+        "name": "Thomas Page Academy (K–8)",
+        "district": "Cotati-Rohnert Park",
+        "drive": 19,
+        "ela": 34.0,
+        "math": 12.6,
+        "n": 271,
+        "cds": "73882-000&lstSchool=6060669",
+        "town": "Cotati"
+      },
+      {
+        "name": "Miwok Valley Elementary (charter)",
+        "district": "Old Adobe Union",
+        "drive": 9,
+        "ela": 32.1,
+        "math": 30.0,
+        "n": 159,
+        "cds": "70847-000&lstSchool=6072136",
+        "town": "Petaluma"
+      },
+      {
+        "name": "Cinnabar Charter",
+        "district": "Cinnabar",
+        "drive": 9,
+        "ela": 29.9,
+        "math": 18.7,
+        "n": 107,
+        "cds": "70649-000&lstSchool=6051635",
+        "town": "Petaluma"
+      },
+      {
+        "name": "Richard Crane Elementary",
+        "district": "Cotati-Rohnert Park",
+        "drive": 20,
+        "ela": 26.5,
+        "math": 14.0,
+        "n": 136,
+        "cds": "73882-000&lstSchool=0135053",
+        "town": "Rohnert Park"
+      },
+      {
+        "name": "John Reed Primary",
+        "district": "Cotati-Rohnert Park",
+        "drive": 19,
+        "ela": 22.4,
+        "math": 19.7,
+        "n": 183,
+        "cds": "73882-000&lstSchool=6051676",
+        "town": "Rohnert Park"
+      },
+      {
+        "name": "McDowell Elementary",
+        "district": "Petaluma City",
+        "drive": 7,
+        "ela": 9.2,
+        "math": 12.6,
+        "n": 174,
+        "cds": "70854-000&lstSchool=6051957",
+        "town": "Petaluma"
+      }
+    ],
+    "urlPrefix": "https://caaspp-elpac.ets.org/caaspp/DashViewReportSB?ps=true&lstTestYear=2026&lstTestType=B&lstGroup=1&lstSubGroup=1&lstGrade=13&lstSchoolType=A&lstCounty=49&lstDistrict=",
+    "townNote": "Town = the school's ZIP code in the CAASPP 2025–26 entities file (94952/94954 Petaluma, 94951 Penngrove, 94928 Rohnert Park, 94931 Cotati)."
+  },
+  "privateTesting": [
+    {
+      "name": "St. Vincent de Paul Elementary",
+      "town": "Petaluma · 3 min",
+      "result": "Publishes Renaissance STAR reading and math averages against national norms (no year shown).",
+      "source": "St. Vincent de Paul — national testing results",
+      "url": "https://www.svelem.org/who-we-are/national-testing-results"
+    },
+    {
+      "name": "Harvest Christian School",
+      "town": "Petaluma · 10 min",
+      "result": "No test results published. The handbook mentions testing for admissions only.",
+      "source": "Harvest Christian — 2026–27 parent handbook",
+      "url": "https://harvestpetaluma.org/wp-content/uploads/2026/08/26-27_HCS-Parent-Student-Handbook-2.pdf"
+    },
+    {
+      "name": "Our Lady of Loretto · Good Shepherd Lutheran · Marin Christian Academy",
+      "town": "Novato · 21–23 min",
+      "result": "No test results found on their websites.",
+      "source": "Private School Review — school profiles",
+      "url": "https://www.privateschoolreview.com/california/novato"
+    }
+  ],
+  "privateTestingWhy": {
+    "text": "California doesn't require private schools to take the state test, and GreatSchools doesn't rate them.",
+    "sources": [
+      {
+        "name": "CDE — private schools FAQ",
+        "url": "https://www.cde.ca.gov/SP/PS/psfaq.asp"
+      },
+      {
+        "name": "GreatSchools — why some schools are unrated",
+        "url": "https://intercom.help/greatschools/en-us/articles/18233948-why-some-schools-are-unrated"
+      }
+    ]
+  },
+  "binaFacts": {
+    "tuition": {
+      "text": "$10,769–$11,580 a year, depending on payment plan ($1,500 off each sibling)",
+      "source": "bina tuition",
+      "url": "https://thebinaschool.com/tuition"
+    },
+    "day": {
+      "text": "Five hours of live classes a day, 9:00–2:00 in your time zone (Pacific runs every school day)",
+      "source": "bina FAQ",
+      "url": "https://thebinaschool.com/"
+    },
+    "classSize": {
+      "text": "Never more than 12 in a class; younger groups max six",
+      "source": "bina FAQ",
+      "url": "https://thebinaschool.com/"
+    },
+    "accreditation": {
+      "text": "Cognia accredited · Cambridge International School · Council of International Schools member",
+      "source": "bina homepage",
+      "url": "https://thebinaschool.com/"
+    }
+  },
+  "options": [
+    {
+      "name": "bina + a local Petaluma team",
+      "kind": "Accredited global school + local guides",
+      "drive": "Your home or a local learning room",
+      "tuition": "bina $10,769–$11,580/yr + the local program (cost designed with families)",
+      "day": "8:00–3:00, care to 5:00 (your current hours)",
+      "transport": "Local, short hops; safe rides can be arranged",
+      "tradeoff": "New model: the local part is designed with you, not off the shelf.",
+      "highlight": true,
+      "sources": [
+        {
+          "name": "bina tuition",
+          "url": "https://thebinaschool.com/tuition"
+        }
+      ]
+    },
+    {
+      "name": "Your neighborhood public school (e.g. Grant, McNear)",
+      "kind": "Petaluma City Schools, free",
+      "drive": "5–6 min",
+      "tuition": "Free",
+      "day": "8:05–2:35 at Grant; Wednesday out by 12:50",
+      "transport": "Drive or walk",
+      "tradeoff": "One application window (Jan 1–31), lotteries in March. District arts = two 12-week sessions in spring; extras depend on the PTA.",
+      "sources": [
+        {
+          "name": "PCS — enrollment deadline",
+          "url": "https://petalumacityschools.org/students-families/enroll/enrollment-deadline-feb-1st-2027"
+        },
+        {
+          "name": "Grant — bell schedule",
+          "url": "https://petalumacityschools.org/grant/students-families/bell-schedule"
+        },
+        {
+          "name": "McNear SARC 2024–25 (arts, class sizes)",
+          "url": "https://d3g27eodky9jlt.cloudfront.net/McNear-Elem_-SARC-Report-2025_13654193ztc4xc4hx5oyuxm3ogiuj3g-1.pdf"
+        }
+      ]
+    },
+    {
+      "name": "River Montessori Elementary (public charter)",
+      "kind": "Free public Montessori, TK–6",
+      "drive": "12 min",
+      "tuition": "Free",
+      "day": "8:00–3:15 Mon–Thu, Friday out at noon",
+      "transport": "Drive",
+      "tradeoff": "141 students; entry by lottery on March 9, 2027.",
+      "sources": [
+        {
+          "name": "River Montessori — enrollment",
+          "url": "https://www.rivermontessoricharter.org/enrollment"
+        },
+        {
+          "name": "River Montessori — attendance",
+          "url": "https://www.rivermontessoricharter.org/attendance"
+        }
+      ]
+    },
+    {
+      "name": "St. Vincent de Paul Elementary",
+      "kind": "Catholic, TK–8",
+      "drive": "3 min",
+      "tuition": "$12,080 + $1,000 in fees",
+      "day": "Ends about 3:00; aftercare to 5:30",
+      "transport": "Drive",
+      "tradeoff": "Religious school. 25 volunteer hours or a $1,000 charge.",
+      "sources": [
+        {
+          "name": "SVdP — tuition",
+          "url": "https://www.svelem.org/join-our-community/tuition-and-financial-assistance"
+        }
+      ]
+    },
+    {
+      "name": "Harvest Christian School",
+      "kind": "Classical Christian, TK–8",
+      "drive": "10 min",
+      "tuition": "$10,800 (K–5) + $775 in fees",
+      "day": "8:45–3:00; care 7:30–8:30 and 3:30–5:00",
+      "transport": "Drive",
+      "tradeoff": "Religious school. No test results published.",
+      "sources": [
+        {
+          "name": "Harvest — 2026–27 tuition PDF",
+          "url": "https://harvestpetaluma.org/wp-content/uploads/2026/03/Tuition-Schedule-2026-27.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Summerfield Waldorf School & Farm",
+      "kind": "Waldorf, near Sebastopol",
+      "drive": "34 min off-peak",
+      "tuition": "$27,050–$29,200 (2027–28)",
+      "day": "8:30–3:10 (Thu 1:00); kindergarten ends 12:45",
+      "transport": "None mentioned",
+      "tradeoff": "About 2 hours of driving a day if you do both runs.",
+      "sources": [
+        {
+          "name": "Summerfield — tuition",
+          "url": "https://www.summerfieldwaldorf.org/tuition"
+        },
+        {
+          "name": "Summerfield — bell schedule",
+          "url": "https://www.summerfieldwaldorf.org/bell-schedule"
+        }
+      ]
+    },
+    {
+      "name": "The Presentation School",
+      "kind": "Independent, Sonoma",
+      "drive": "28 min off-peak",
+      "tuition": "$24,750 (K–5, income-indexed)",
+      "day": "8:15–3:15 (Fri from 9:00)",
+      "transport": "None mentioned",
+      "tradeoff": "Friends, birthdays and after-school life end up in Sonoma.",
+      "sources": [
+        {
+          "name": "Presentation — tuition",
+          "url": "https://www.presentationschool.com/tuition-and-affordability/"
+        }
+      ]
+    },
+    {
+      "name": "Marin Waldorf School",
+      "kind": "Waldorf, San Rafael",
+      "drive": "30 min off-peak",
+      "tuition": "$32,250 (grades 1–8)",
+      "day": "8:10–3:15 (Thu 2:15)",
+      "transport": "None found",
+      "tradeoff": "Highway 101 south at school-run hours.",
+      "sources": [
+        {
+          "name": "Marin Waldorf — admissions & tuition",
+          "url": "https://marinwaldorfschool.squarespace.com/admissions"
+        }
+      ]
+    },
+    {
+      "name": "Mark Day School",
+      "kind": "Independent, San Rafael",
+      "drive": "31 min off-peak",
+      "tuition": "Up to $48,394 (income-indexed)",
+      "day": "Starts about 8:20",
+      "transport": "School bus, nearest stop in Novato",
+      "tradeoff": "Still a 20-minute drive to the Novato bus stop.",
+      "sources": [
+        {
+          "name": "Mark Day — tuition",
+          "url": "https://www.markdayschool.org/admission/mark-day-school-tuition-costs"
+        },
+        {
+          "name": "Mark Day — school bus",
+          "url": "https://www.markdayschool.org/admission/school-bus-transportation"
+        }
+      ]
+    }
+  ],
+  "driveSource": {
+    "name": "OSRM open routing (OpenStreetMap), off-peak; morning traffic adds time",
+    "url": "http://project-osrm.org/"
+  },
+  "religiousSource": {
+    "name": "Private School Review — Petaluma elementary schools",
+    "url": "https://www.privateschoolreview.com/california/petaluma/elementary"
+  },
+  "tk": {
+    "text": "Since 2025–26, every California child who turns 4 by September 1 can attend free transitional kindergarten at a public school. That ended the old pattern of private preschool until 5, then public school, and it is a big reason small private schools are losing families.",
+    "sources": [
+      {
+        "name": "CDE — Universal PreK / TK FAQ",
+        "url": "https://www.cde.ca.gov/ci/gs/em/kinderfaq.asp"
+      },
+      {
+        "name": "CDE — TK phase-in webinar",
+        "url": "https://www.cde.ca.gov/ci/gs/em/documents/tkrequirementswebinar.pdf"
+      }
+    ]
+  },
+  "pains": [
+    {
+      "pain": "One donor kept the budget afloat",
+      "fear": "Will this school still exist next year?",
+      "answer": "bina is paid for by tuition from hundreds of families, not one donor, and owns no buildings. No single cheque decides whether school opens in September."
+    },
+    {
+      "pain": "A leader who fired teachers on impulse",
+      "fear": "Nothing here is stable.",
+      "answer": "bina is a team of 70+ people, with teacher leads and a teaching & learning team. No single person's mood decides who teaches your child."
+    },
+    {
+      "pain": "A new head with no private-school experience and no plan",
+      "fear": "Nobody competent is in charge.",
+      "answer": "bina's leadership team is public, with names and roles, and the plan for your child is written down in an Individual Learning Plan you can read."
+    },
+    {
+      "pain": "\"Go look at the website\" was the vision",
+      "fear": "No one can say what the school will look like in a year.",
+      "answer": "This page is the plan: the hours, the week, the teachers' roles and the results, all in one place."
+    },
+    {
+      "pain": "The person really running the school was hidden",
+      "fear": "Decisions happen where we can't see them.",
+      "answer": "You know who teaches your child, who leads your local team, and who to call at bina."
+    },
+    {
+      "pain": "The most-loved teachers were cut to balance the budget",
+      "fear": "We're losing the reason we chose this school.",
+      "answer": "Academics are taught by bina's subject teachers, so local guides can focus on knowing your kids and taking them through the day. We're open to exploring a role for the teachers you love."
+    },
+    {
+      "pain": "The Montessori identity was dropped",
+      "fear": "Losing who we are.",
+      "answer": "Child-led pace, mixed ages and hands-on work are built into the local experiences, and every child learns at their own level in live classes."
+    },
+    {
+      "pain": "Parents were kept out of the classroom",
+      "fear": "We're shut out of our kids' day.",
+      "answer": "You can see what your child is learning, talk to their teachers, and join the local experiences."
+    },
+    {
+      "pain": "Safety concerns, handled quietly",
+      "fear": "Is my child safe, and would I even know?",
+      "answer": "In the local program, a background-checked adult would be present for every in-person moment, and we'd agree with families up front how concerns are shared. Never quietly."
+    },
+    {
+      "pain": "Five kids left in a grade, sometimes all one gender",
+      "fear": "Classes too small and lopsided to learn or make friends.",
+      "answer": "bina matches your child with classmates at their level from hundreds of families, up to 12 in a class, so every class has a real peer group."
+    },
+    {
+      "pain": "Public school tours only in December and January",
+      "fear": "If we don't decide now, we lose a spot.",
+      "answer": "bina has no tour season and no lottery. Your child can try a live class this month and start when you're ready."
+    },
+    {
+      "pain": "Out-of-district transfers and lotteries",
+      "fear": "Even the good public school might say no.",
+      "answer": "There's no district line at bina. A Petaluma address is enough."
+    },
+    {
+      "pain": "A petition to merge K–3 and 4–6 under two teachers",
+      "fear": "A patch that won't hold.",
+      "answer": "Academics stay with kids their own level; only the local experiences mix ages, which is where mixing works best."
+    },
+    {
+      "pain": "The only other private options nearby are religious",
+      "fear": "We don't want our kids taught a faith we don't share.",
+      "answer": "bina is non-religious and welcomes families of every background, from many countries."
+    },
+    {
+      "pain": "The good schools are 30 minutes away",
+      "fear": "Two hours in the car every day, and after-school plans fall apart.",
+      "answer": "No commute: live classes and local experiences both happen in Petaluma."
+    },
+    {
+      "pain": "Friends, birthdays and sports are local",
+      "fear": "Our kids lose their local life.",
+      "answer": "Your Petaluma group of families stays together every school day."
+    },
+    {
+      "pain": "Public school felt generic: 20 minutes of Spanish a week",
+      "fear": "Our kids get a cut-back education.",
+      "answer": "bina runs over 40 clubs and activities, and your school day adds studios, fields and farms across Petaluma."
+    },
+    {
+      "pain": "Not sure about online school",
+      "fear": "Screens all day and no friends.",
+      "answer": "Live teachers, small classes and real classmates, blended every day with outdoors, studios and farms in Petaluma."
+    }
+  ],
+  "teacher": {
+    "_note": "What the local guides do (Akis, 2026-12-07): present the role, not a before/after against the families' current teachers. Guides support, guide, organize and are there all day; they never teach the live classes (describe them as guides only). The day follows schedule.ages.",
+    "eyebrow": "Your local guides",
+    "title": "Local guides support, organize and are there for your children all day",
+    "intro": "A guide your families know stays with the group from pickup to home, so every child has a familiar face all day.",
+    "roles": [
+      {
+        "verb": "Support",
+        "text": "Settle each child into their live classes, keep the room calm and run the breaks between them."
+      },
+      {
+        "verb": "Guide",
+        "text": "Lead the group out into Petaluma every afternoon: the farm, the studio, the library, the park."
+      },
+      {
+        "verb": "Organize",
+        "text": "Run the day: pickup, morning sport, lunch, outings and getting everyone home on time."
+      },
+      {
+        "verb": "Be there",
+        "text": "Know every child, and stay in touch with you and with each child's bina teachers."
+      }
+    ],
+    "day": [
+      {
+        "time": "8:00",
+        "what": "Meets the children at pickup"
+      },
+      {
+        "time": "8:15",
+        "what": "Takes the group to the morning's sport, and joins in"
+      },
+      {
+        "time": "9:00",
+        "what": "Settles everyone into their live classes, keeps the room calm and runs the breaks"
+      },
+      {
+        "time": "12:00",
+        "what": "Lunch and play outside with the group"
+      },
+      {
+        "time": "12:45",
+        "what": "Back at the learning room for the afternoon's classes, there for any child who needs them"
+      },
+      {
+        "time": "2:00",
+        "what": "Takes the group out to the day's experience in Petaluma"
+      },
+      {
+        "time": "3:00",
+        "what": "Sees each child home, or stays on with clubs and care until 5:00"
+      },
+      {
+        "time": "Weekly",
+        "what": "Checks in with each child's bina teachers"
+      }
+    ]
+  },
+  "subjects": {
+    "_source": "Pulled from the Toronto /local level cards (local-markets.json → toronto → levels), Akis 2026-12-07. Ontario references swapped for the US: the Toronto copy names Ontario as the Canadian reference alongside England's National Curriculum and US Common Core, so here only those two are named.",
+    "eyebrow": "Subjects",
+    "title": "Your child learns 11 subjects at every grade",
+    "list": [
+      "Literacy (English)",
+      "Mathematics",
+      "Science",
+      "Social Studies",
+      "SEL & Life Skills",
+      "Computing",
+      "Design Technology",
+      "Visual Arts",
+      "Music",
+      "Drama",
+      "Physical Education"
+    ],
+    "note": "Social Studies covers history, geography, civics and economics.",
+    "levels": [
+      {
+        "title": "Primary school",
+        "grades": "TK to 5th grade",
+        "classSize": "4–8 children per class",
+        "how": [
+          "Hands-on themes, called biomes",
+          "Each ends with a project they present",
+          "Learning by doing, not memorizing",
+          "Two teachers in the room",
+          "A learning plan at their own level"
+        ]
+      },
+      {
+        "title": "Middle school",
+        "grades": "6th to 8th grade",
+        "classSize": "6–12 children per class",
+        "how": [
+          "Mastery-based learning",
+          "They move on once they've mastered it",
+          "Small groups at their level",
+          "One-on-one time with a teacher",
+          "A capstone project in 8th grade"
+        ]
+      }
+    ],
+    "more": {
+      "label": "Learn more about the education",
+      "groups": [
+        {
+          "title": "Taught by theme, not in silos",
+          "items": [
+            "The year runs through 8 themes, called biomes",
+            "Every subject ties into the theme",
+            "Each biome ends with a project that shows what your child has learned",
+            "Skills come back deeper in the next biome"
+          ],
+          "note": "The 8 biomes: Freshwater, Desert, Tundra, Grasslands, Rainforest, Marine, Microbiome and Forest."
+        },
+        {
+          "title": "Two curricula, the earlier timeline",
+          "items": [
+            "US Common Core and England's National Curriculum are our references",
+            "Each topic comes at the earliest grade either of them teaches it",
+            "By the end of 8th grade, students have covered what both expect before high school"
+          ]
+        },
+        {
+          "title": "Money and life skills, step by step",
+          "items": [
+            "At 7: plan a spend-save-share budget",
+            "At 11: learn to spot scams",
+            "At 13: budget for independent living",
+            "Research and presentation skills from the first day of middle school"
+          ]
+        },
+        {
+          "title": "Feelings and friendships count too",
+          "text": "Social and emotional skills are built into every day, using CASEL, the framework many North American schools use."
+        }
+      ]
+    }
+  },
+  "schedule": {
+    "_note": "Model day + week per age group (Akis + Noam call, 2026-12-07): blended only, two age brackets matching the families' current TK–4 / 5–8 split; pickup at the top, home at the bottom so nobody pictures driving; morning movement before live classes (Noam), local experience after the 9:00–2:00 live block, inside the families' current 8:00–3:00 day with care to 5:00. Times are a model, nothing is booked.",
+    "comingSoon": { "_note": "Shown after the grade tabs as a dashed, non-clickable label (Akis, 2026-12-07).", "label": "High school", "sub": "Ages 14–18", "when": "Launching 2027–28" },
+    "ages": [
+      {
+        "id": "younger",
+        "label": "TK–4th grade",
+        "sub": "Ages 4–9",
+        "day": [
+          {
+            "time": "8:00",
+            "title": "We pick them up",
+            "what": "From home or a stop near you."
+          },
+          {
+            "time": "8:15",
+            "title": "Move first",
+            "what": "Swimming, gymnastics or games in the park, with their guide. Every morning starts outside."
+          },
+          {
+            "time": "9:00",
+            "title": "Live classes",
+            "what": "English and math with kids at their level, and a play break outside between classes."
+          },
+          {
+            "time": "12:00",
+            "title": "Lunch and play",
+            "what": "Outside, together, with their guide."
+          },
+          {
+            "time": "12:45",
+            "title": "Live classes",
+            "what": "The afternoon's classes, back at the learning room."
+          },
+          {
+            "time": "2:00",
+            "title": "Out into Petaluma",
+            "what": "The guide takes the group to the day's experience: a farm, a studio, the library."
+          },
+          {
+            "time": "3:00",
+            "title": "Home",
+            "what": "We bring them home."
+          },
+          {
+            "time": "5:00",
+            "title": "Or home after clubs",
+            "what": "Optional: clubs and care until 5:00, then we bring them home.",
+            "optional": true
+          }
+        ],
+        "week": [
+          {
+            "day": "Mon",
+            "move": "Games in the park",
+            "what": "Farm and garden science",
+            "where": "Petaluma Bounty Farm, 55 Shasta Ave",
+            "url": "https://ucanr.edu/node/158074",
+            "status": "Group visit to ask for"
+          },
+          {
+            "day": "Tue",
+            "move": "Swimming",
+            "what": "Music in small groups",
+            "where": "Move Over Mozart",
+            "url": "https://activityhero.com/biz/move-over-mozart",
+            "status": "Offers daytime lessons for homeschoolers"
+          },
+          {
+            "day": "Wed",
+            "move": "Gymnastics",
+            "what": "Read to a Dog",
+            "where": "Petaluma Regional Library",
+            "url": "https://sonomalibrary.org/node/432",
+            "status": "Library runs it Wednesdays at 2:00"
+          },
+          {
+            "day": "Thu",
+            "move": "Trail walk",
+            "what": "Clay: hand-building and wheel",
+            "where": "Petaluma Pottery, 301 2nd St",
+            "url": "https://enrichment.kids/ca/petaluma/petaluma-pottery-clay-classes",
+            "status": "Daytime group to book"
+          },
+          {
+            "day": "Fri",
+            "move": "Ninja and tumbling",
+            "what": "Wetland walk: birds, water, insects",
+            "where": "Petaluma Wetlands Alliance, Shollenberger Park",
+            "url": "https://petalumawetlands.org/",
+            "status": "Docent walk to book"
+          }
+        ]
+      },
+      {
+        "id": "older",
+        "label": "5th–8th grade",
+        "sub": "Ages 10–14",
+        "day": [
+          {
+            "time": "8:00",
+            "title": "We pick them up",
+            "what": "From home or a stop near you."
+          },
+          {
+            "time": "8:15",
+            "title": "Train first",
+            "what": "Swimming, track or team games: the sports they'd get in PE, every morning."
+          },
+          {
+            "time": "9:00",
+            "title": "Live classes",
+            "what": "Math, English and science with kids at their level, with breaks between classes."
+          },
+          {
+            "time": "12:00",
+            "title": "Lunch",
+            "what": "Outside, with their Petaluma group."
+          },
+          {
+            "time": "12:45",
+            "title": "Live classes",
+            "what": "The afternoon's classes, back at the learning room."
+          },
+          {
+            "time": "2:00",
+            "title": "Out into Petaluma",
+            "what": "Bigger projects: robotics, riding, a band, service at the farm."
+          },
+          {
+            "time": "3:00",
+            "title": "Home",
+            "what": "We bring them home."
+          },
+          {
+            "time": "5:00",
+            "title": "Or home after clubs",
+            "what": "Optional: clubs, sports or homework time until 5:00, then we bring them home.",
+            "optional": true
+          }
+        ],
+        "week": [
+          {
+            "day": "Mon",
+            "move": "Soccer and fitness",
+            "what": "Robotics and engineering",
+            "where": "Engineering For Kids (Petaluma)",
+            "url": "https://www.engineeringforkids.com/programs/homeschool",
+            "status": "Runs homeschool programs; ask locally"
+          },
+          {
+            "day": "Tue",
+            "move": "Swimming",
+            "what": "Music in small groups",
+            "where": "Move Over Mozart",
+            "url": "https://activityhero.com/biz/move-over-mozart",
+            "status": "Offers daytime lessons for homeschoolers"
+          },
+          {
+            "day": "Wed",
+            "move": "Track and field",
+            "what": "Illustration and sculpture studio",
+            "where": "Cloudland, 900B Western Ave",
+            "url": "https://enrichment.kids/blog/post/cloudland-a-youth-art-studio-and-gallery-in-petaluma",
+            "status": "Daytime group to book"
+          },
+          {
+            "day": "Thu",
+            "move": "Ninja and tumbling",
+            "what": "Horse riding",
+            "where": "Strides Riding Academy, 100 Lynch Rd",
+            "url": "https://wolf-calliope-nyd8.squarespace.com/programs",
+            "status": "Barn open weekdays 8–6"
+          },
+          {
+            "day": "Fri",
+            "move": "Hike",
+            "what": "Farm and garden science, as service",
+            "where": "Petaluma Bounty Farm, 55 Shasta Ave",
+            "url": "https://ucanr.edu/node/158074",
+            "status": "Group visit to ask for"
+          }
+        ]
+      }
+    ],
+    "note": "A model day, not a timetable yet. Pickup stops, times and places get set with your families, and every place listed is real and in or near Petaluma. Nothing is booked yet: the times are what we'd ask for."
+  },
+  "businessModel": {
+    "_note": "Card 1 of About bina (Akis, 2026-12-07). Akis wrote 'a town of 50,000' (Chris's figure); Petaluma had 59,776 people in the 2020 census, so the copy avoids the number.",
+    "intro": "We chose not to own buildings, so tuition goes into teaching.",
+    "dontPay": ["Buildings and their maintenance", "Campus operating expenses", "Physical assets"],
+    "instead": ["Teachers who can cover several time zones", "Classes formed from children across a whole time zone, not only from one town like Petaluma"]
+  },
+  "growth": {
+    "_note": "Shown as plain figures on the page, no source or estimate notes (Akis, 2026-12-07). 2020–23 were projected back from the 2023–26 growth rate (about 1.8× a year): Stripe billing starts August 2023. 2023–26 = families who paid tuition at any point in each school year (August–July), from Stripe. 2026–27: 260 so far, 350 expected by the end of the year (Akis, 2026-12-07).",
+    "rows": [
+      { "year": "2020–21", "value": 13 },
+      { "year": "2021–22", "value": 24 },
+      { "year": "2022–23", "value": 43 },
+      { "year": "2023–24", "value": 77 },
+      { "year": "2024–25", "value": 166 },
+      { "year": "2025–26", "value": 252 },
+      { "year": "2026–27", "value": 260, "target": 350 }
+    ]
+  },
+  "team": {
+    "_note": "Headshots: the adult portraits in thebinaschool.com/images/about/leaders/ (copied 2026-12-07); never images/about/team/, which holds the staff's childhood photos. The two 'dna' lines answer Chris's worry that the last head of school came from public schools with no private-school experience (Akis, 2026-12-07). Facts from each person's own bio in the Notion People Directory (bina dossier): Ian — 'most recently leading academics at a top international school in Thailand', over 10 years; Kelly — 'taught at IB international schools in Taiwan, Myanmar and Thailand', 10 years; EF + Stanford for Ian and Akis's agency (400+ schools, acquired) from Akis, 2026-12-07. Ian's bio says he 'led Stanford's strategic design of AI-driven and education-focused programs'; it doesn't name EF, so the copy says only 'education roles at EF and Stanford'. The agency is not named on the page.",
+    "dna": [
+      { "claim": "Our school is led by people from top private international schools, EF and Stanford.", "detail": "Ian Sato, our Chief School Officer, led academics at a top international school in Thailand, after education roles at EF and Stanford. Kelly Borges taught at IB international schools in Taiwan, Myanmar and Thailand." },
+      { "claim": "Our leaders have already helped 400+ schools grow.", "detail": "Akis Laopodis, our Chief Revenue Officer, co-founded a school growth agency that helped more than 400 schools grow their enrollment before it was acquired." }
+    ],
+    "source": {
+      "name": "bina — about us",
+      "url": "https://thebinaschool.com/about"
+    },
+    "people": [
+      {
+        "name": "Noam Gerstein",
+        "role": "Founder and CEO",
+        "photo": "/images/petaluma/team/noam-gerstein.webp"
+      },
+      {
+        "name": "Ian Sato",
+        "role": "Chief School Officer",
+        "photo": "/images/petaluma/team/ian-sato.webp"
+      },
+      {
+        "name": "Juli Sontgerath",
+        "role": "Director of Family Experience",
+        "photo": "/images/petaluma/team/juli-sontgerath.webp"
+      },
+      {
+        "name": "Akis Laopodis",
+        "role": "Chief Revenue Officer",
+        "photo": "/images/petaluma/team/akis-laopodis.webp"
+      },
+      {
+        "name": "Monét Smith",
+        "role": "Academic Programs Lead",
+        "photo": "/images/petaluma/team/monet-smith.jpg"
+      },
+      {
+        "name": "Kelly Borges",
+        "role": "Teaching & Learning Lead",
+        "photo": "/images/petaluma/team/kelly-borges.webp"
+      },
+      {
+        "name": "Natalie Paproski-Rubianes",
+        "role": "Curriculum & Content Lead",
+        "photo": "/images/petaluma/team/natalie-paproski-rubianes.jpg"
+      },
+      {
+        "name": "Xiang Wang",
+        "role": "Chief of Staff",
+        "photo": "/images/petaluma/team/xiang-wang.webp"
+      }
+    ]
+  },
+  "_openQuestions": [
+    "The /petaluma public-school comparison puts bina's STAR 'at or above benchmark' 67% (rounded; confirm the unrounded figure in the Star Results Explorer) next to each school's CAASPP 'met or exceeded' %. Different tests: the page labels both metrics and links 'How to read these numbers fairly'. Akis asked for the side-by-side on 2026-12-07.",
+    "/petaluma 'Our actual numbers' shows 2020–23 (13 · 24 · 43) as plain figures, but they are back-projections, not billing records (Stripe starts August 2023). Akis asked to drop the estimate marks on 2026-12-07. Replace with real enrollment counts if they exist.",
+    "/petaluma 2026–27 bar: 260 now, 350 expected (Akis, 2026-12-07; he said 'kids'). The other years count families. Confirm 260/350 are families, or relabel the whole chart to students with student counts."
+  ],
+  "pillars": [
+    { "title": "A global accredited curriculum" },
+    { "title": "Strong academics, and getting stronger" },
+    { "title": "A rich local experiences program" },
+    { "title": "Handpicked local teachers and guides" },
+    { "title": "Your parent community, your town" }
+  ],
+  "compareTable": {
+    "_note": "Each cell: mark = yes | some | no, plus a short line. Sources for every non-bina cell are in the expanders under the table (options, caaspp, privateTesting, tk, religiousSource).",
+    "columns": [
+      {
+        "id": "bina",
+        "name": "bina in Petaluma",
+        "sub": "Global school + local days"
+      },
+      {
+        "id": "public",
+        "name": "Public school",
+        "sub": "Petaluma City Schools or a charter"
+      },
+      {
+        "id": "private",
+        "name": "Private school",
+        "sub": "Nearby, or 30 minutes away"
+      },
+      {
+        "id": "own",
+        "name": "Your teachers start a school",
+        "sub": "A new micro-school"
+      }
+    ],
+    "rows": [
+      {
+        "label": "Strong academics, and improving",
+        "bina": {
+          "mark": "yes",
+          "text": "67% at or above the national reading benchmark; 81% grew in a year"
+        },
+        "public": {
+          "mark": "some",
+          "text": "50% meet the state reading standard, from 9% to 80% by school"
+        },
+        "private": {
+          "mark": "some",
+          "text": "Most publish no results"
+        },
+        "own": {
+          "mark": "no",
+          "text": "No track record yet"
+        }
+      },
+      {
+        "label": "Global, accredited curriculum",
+        "bina": {
+          "mark": "yes",
+          "text": "Cambridge International School, Cognia accredited"
+        },
+        "public": {
+          "mark": "some",
+          "text": "California standards"
+        },
+        "private": {
+          "mark": "some",
+          "text": "Every school within 20 minutes is religious"
+        },
+        "own": {
+          "mark": "no",
+          "text": "Unclear if your teachers create it, or it's a safe accredited solution."
+        }
+      },
+      {
+        "label": "Classes at your child's level",
+        "bina": {
+          "mark": "yes",
+          "text": "Live classes by level, never more than 12"
+        },
+        "public": {
+          "mark": "some",
+          "text": "Grouped by age"
+        },
+        "private": {
+          "mark": "some",
+          "text": "Grouped by age"
+        },
+        "own": {
+          "mark": "no",
+          "text": "Several grades in one room"
+        }
+      },
+      {
+        "label": "Local experiences during the school day",
+        "bina": {
+          "mark": "yes",
+          "text": "Every day: studios, farms, parks, the library"
+        },
+        "public": {
+          "mark": "some",
+          "text": "Mostly on campus; district arts in two 12-week sessions"
+        },
+        "private": {
+          "mark": "some",
+          "text": "Field trips now and then"
+        },
+        "own": {
+          "mark": "some",
+          "text": "If your teachers organize it"
+        }
+      },
+      {
+        "label": "Guides who know every child",
+        "bina": {
+          "mark": "yes",
+          "text": "Local guides your families know"
+        },
+        "public": {
+          "mark": "some",
+          "text": "A new class teacher each year"
+        },
+        "private": {
+          "mark": "some",
+          "text": "A new class teacher each year"
+        },
+        "own": {
+          "mark": "yes",
+          "text": "The teachers you know"
+        }
+      },
+      {
+        "label": "Your parent community in Petaluma",
+        "bina": {
+          "mark": "yes",
+          "text": "Your families stay together"
+        },
+        "public": {
+          "mark": "yes",
+          "text": "A big local school"
+        },
+        "private": {
+          "mark": "some",
+          "text": "Only if the school is local"
+        },
+        "own": {
+          "mark": "yes",
+          "text": "Your same families"
+        }
+      },
+      {
+        "label": "No long drives",
+        "bina": {
+          "mark": "yes",
+          "text": "Everything happens in Petaluma"
+        },
+        "public": {
+          "mark": "some",
+          "text": "Close by, if you get your school: charters go by lottery"
+        },
+        "private": {
+          "mark": "no",
+          "text": "Non-religious options are 35+ minutes away"
+        },
+        "own": {
+          "mark": "yes",
+          "text": "In Petaluma"
+        }
+      },
+      {
+        "label": "Built to last",
+        "bina": {
+          "mark": "yes",
+          "text": "3× more families in two years; no building to keep up"
+        },
+        "public": {
+          "mark": "yes",
+          "text": "Yes"
+        },
+        "private": {
+          "mark": "some",
+          "text": "Small schools are losing families to free TK"
+        },
+        "own": {
+          "mark": "no",
+          "text": "Rent, pay and enrollment rest on a few families"
+        }
+      },
+      {
+        "label": "Cost per year",
+        "bina": {
+          "mark": "some",
+          "text": "$10,769–$11,580, plus the local program"
+        },
+        "public": {
+          "mark": "yes",
+          "text": "Free"
+        },
+        "private": {
+          "mark": "no",
+          "text": "$11,575 to $48,394"
+        },
+        "own": {
+          "mark": "some",
+          "text": "Families share teacher pay and rent"
+        }
+      }
+    ]
+  }
+}
