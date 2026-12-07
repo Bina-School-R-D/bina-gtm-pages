@@ -7,18 +7,42 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import BrandText from '../components/BrandText.astro';
 import { CTA } from '../lib/esa-states.js';
 import d from '../data/petaluma.json';
+import { accreditations } from '../lib/local.js'; // the /local accreditation band, same data (Akis, 2026-12-07)
 
 const r = d.binaResults;
-const c = d.caaspp;
 const tenureMax = Math.max(...r.tenure.rows.map((t) => t.value)); // longest bar fills the row; zero baseline stays
 const growthMax = Math.max(...d.growth.rows.map((g) => g.value));
-// bina next to the average of the public schools near Petaluma (weighted by students tested), on one 0–100% scale.
-const cmp = r.compare;
-const tested = c.schools.reduce((t, s) => t + s.n, 0);
-const localAvg = Math.round(c.schools.reduce((t, s) => t + s.ela * s.n, 0) / tested);
-const byName = [...c.schools].sort((a, b) => a.name.localeCompare(b.name));
+// The two score curves from thebinaschool.com/student-results (Oct vs May, same 108 students), drawn at build
+// time as static SVG with the same look: dashed mint Oct line, solid lagoon May line, no fills.
+const CW = 640, CH = 230, CP = 14;
+function bell(mean: number, sd: number, xMin: number, xMax: number, yMax: number) {
+  const pts: string[] = [];
+  for (let i = 0; i <= 90; i++) {
+    const x = xMin + ((xMax - xMin) * i) / 90;
+    const y = Math.exp(-0.5 * ((x - mean) / sd) ** 2) / (sd * Math.sqrt(2 * Math.PI));
+    pts.push(`${(CP + ((x - xMin) / (xMax - xMin)) * (CW - 2 * CP)).toFixed(1)},${(CH - CP - (y / yMax) * (CH - 2 * CP - 26)).toFixed(1)}`);
+  }
+  return `M${pts.join(' L')}`;
+}
+const curveCharts = r.curves.subjects.map((s) => {
+  const spread = 3 * Math.max(s.oct.sd, s.may.sd);
+  const xMin = Math.min(s.oct.mean, s.may.mean) - spread;
+  const xMax = Math.max(s.oct.mean, s.may.mean) + spread;
+  const yMax = 1 / (Math.min(s.oct.sd, s.may.sd) * Math.sqrt(2 * Math.PI));
+  const xAt = (x: number) => CP + ((x - xMin) / (xMax - xMin)) * (CW - 2 * CP);
+  const peak = (sd: number) => CH - CP - (1 / (sd * Math.sqrt(2 * Math.PI)) / yMax) * (CH - 2 * CP - 26);
+  return {
+    ...s,
+    octLine: bell(s.oct.mean, s.oct.sd, xMin, xMax, yMax),
+    mayLine: bell(s.may.mean, s.may.sd, xMin, xMax, yMax),
+    octX: xAt(s.oct.mean),
+    mayX: xAt(s.may.mean),
+    labelY: Math.min(peak(s.oct.sd), peak(s.may.sd)) - 14,
+  };
+});
 // The comparison table (bina vs public, private, and the families' teachers starting their own school).
 const ct = d.compareTable;
+const sj = d.subjects; // the Subjects section, pulled from the Toronto /local level cards
 const markSymbol: Record<string, string> = { yes: '✓', some: '–', no: '×' };
 const markLabel: Record<string, string> = { yes: 'Yes', some: 'Partly', no: 'No' };
 // The journey bar: the page's sections, in page order (Akis, 2026-12-07). The closing CTA isn't a step.
@@ -26,6 +50,7 @@ const journey = [
   { id: 'why', label: 'Why bina' },
   { id: 'compare', label: 'Compare' },
   { id: 'week', label: 'Your week' },
+  { id: 'subjects', label: 'Subjects' },
   { id: 'teachers', label: 'Your teachers' },
   { id: 'stability', label: 'About bina' },
   { id: 'worries', label: 'FAQs' },
@@ -69,19 +94,42 @@ const journey = [
     </div>
   </section>
 
-  <!-- 1. WHY BINA: what bina is, in five pillars; the academic proof sits in an expander. -->
+  <!-- ACCREDITATIONS: the /local band, copied as is (Akis, 2026-12-07). Deep ocean, dark enough for the white
+       Cambridge logo; logos + note come from local-markets.json, so a change there updates both pages. -->
+  <section class="theme-deep-ocean py-16 sm:py-24">
+    <div class="mx-auto max-w-5xl px-5 text-center">
+      <h2 class="mx-auto mb-10 max-w-3xl text-balance text-title-xl sm:text-title-3xl text-hl">{accreditations.headline}</h2>
+      <ul class="flex flex-wrap items-center justify-center gap-x-14 gap-y-8">
+        {accreditations.items.map((a) => (
+          <li>
+            <img
+              src={a.image}
+              alt={a.name}
+              width={a.width}
+              height={a.height}
+              loading="lazy"
+              decoding="async"
+              class:list={['h-auto', a.variant === 'wide' ? 'w-[240px] sm:w-[272px]' : 'w-[112px] sm:w-[128px]']}
+            />
+          </li>
+        ))}
+      </ul>
+      <p class="mx-auto mt-10 max-w-3xl text-body-lg"><BrandText text={accreditations.note} /></p>
+    </div>
+  </section>
+
+  <!-- 1. WHY BINA: the five reasons, in Akis's order, titles only (2026-12-07); the academic proof sits in an expander. -->
   <section id="why" class="theme-base journey-anchor py-16 sm:py-24">
     <div class="mx-auto max-w-5xl px-5">
       <p class="eyebrow-bina mb-4">Why bina</p>
       <h2 class="text-title-xl sm:text-title-3xl mb-10 max-w-4xl">
         <BrandText text="bina gives your child strong academics, a global curriculum and a school day spent in Petaluma" />
       </h2>
-      <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mb-10">
+      <ol class="grid gap-3 lg:grid-cols-5 mb-10">
         {d.pillars.map((p, i) => (
-          <li class="card-bina-mint p-6 flex flex-col">
-            <span class="mb-4 grid h-9 w-9 place-items-center rounded-full bg-deep-ocean text-mint font-bold">{i + 1}</span>
-            <p class="text-title-sm text-hl mb-2">{p.title}</p>
-            <p class="text-body-lg"><BrandText text={p.text} /></p>
+          <li class="card-bina-mint p-5 lg:p-6 flex items-center gap-4 lg:flex-col lg:items-start">
+            <span class="grid h-9 w-9 flex-none place-items-center rounded-full bg-deep-ocean text-mint font-bold">{i + 1}</span>
+            <p class="text-title-sm text-hl"><BrandText text={p.title} /></p>
           </li>
         ))}
       </ol>
@@ -104,6 +152,42 @@ const journey = [
               </div>
             ))}
           </div>
+          <h3 class="text-title-lg sm:text-title-2xl mb-3 max-w-3xl">The whole school moves forward</h3>
+          <p class="text-body-lg mb-6 max-w-3xl">Each curve shows how scores spread across the school. The May curve sits to the right of October: that shift is a year of learning.</p>
+          <div class="grid gap-6 lg:grid-cols-2 mb-12">
+            {curveCharts.map((c) => (
+              <figure class="rounded-lg border border-mint p-6 sm:p-8">
+                <figcaption class="mb-2 text-title-sm">{c.title} <span class="text-hl">+{c.growth} points</span> on average</figcaption>
+                <p class="text-body-lg mb-4">STAR scaled scores, {r.curves.n} students tested in both months</p>
+                <p class="mb-3 flex gap-5 text-label uppercase md:hidden" aria-hidden="true">
+                  <span class="inline-flex items-center gap-2"><span class="w-6 border-t-2 border-dashed border-mint"></span>{r.curves.from}</span>
+                  <span class="inline-flex items-center gap-2 text-hl"><span class="w-6 border-t-[3px] border-lagoon"></span>{r.curves.to}</span>
+                </p>
+                <svg viewBox={`0 0 ${CW} ${CH}`} role="img" aria-label={`${c.title}: the spread of scores moved right from ${r.curves.from} to ${r.curves.to}; the average grew ${c.growth} points`} class="w-full">
+                  <line x1={CP} y1={CH - CP} x2={CW - CP} y2={CH - CP} stroke="#D8F6C8" stroke-width="1.5" />
+                  <path d={c.octLine} fill="none" stroke="#D8F6C8" stroke-width="4" stroke-dasharray="10 9" stroke-linecap="round" />
+                  <path d={c.mayLine} fill="none" stroke="#55EED4" stroke-width="5" stroke-linecap="round" />
+                  <text x={c.octX - 6} y={c.labelY} text-anchor="end" class="curve-label max-md:hidden">{r.curves.from}</text>
+                  <text x={c.mayX + 6} y={c.labelY} text-anchor="start" class="curve-label curve-label-may max-md:hidden">{r.curves.to}</text>
+                </svg>
+                <table class="mt-6 w-full text-left text-body-lg">
+                  <thead>
+                    <tr class="border-b border-line">
+                      <th class="py-2 pr-3 align-bottom text-label uppercase text-hl">Month</th>
+                      <th class="py-2 pr-3 align-bottom text-label uppercase text-hl">Average score</th>
+                      <th class="py-2 align-bottom text-label uppercase text-hl">Students</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="border-b border-line"><td class="py-3 pr-3 whitespace-nowrap">{r.curves.from}</td><td class="py-3 pr-3">{c.oct.mean}</td><td class="py-3">{r.curves.n}</td></tr>
+                    <tr class="border-b border-line"><td class="py-3 pr-3 whitespace-nowrap">{r.curves.to}</td><td class="py-3 pr-3">{c.may.mean}</td><td class="py-3">{r.curves.n}</td></tr>
+                  </tbody>
+                </table>
+                <p class="mt-4 text-body-lg text-hl">* Average growth (+{c.growth}) is the average of each student's own change, so it can differ slightly from subtracting the averages above.</p>
+              </figure>
+            ))}
+          </div>
+
           <h3 class="text-title-lg sm:text-title-2xl mb-3 max-w-3xl">{r.tenure.title}</h3>
           <p class="text-body-lg mb-6 max-w-3xl">{r.tenure.caption}</p>
           <div class="mb-6 space-y-4">
@@ -125,21 +209,21 @@ const journey = [
     </div>
   </section>
 
-  <!-- 2. COMPARE: one table, bina against the three real alternatives; every figure's source is in the expanders below it. -->
+  <!-- 2. COMPARE: one table, bina against the three real alternatives. The expanders with sources were removed (Akis, 2026-12-07); the sources stay in petaluma.json. -->
   <section id="compare" class="theme-mint journey-anchor py-16 sm:py-24">
     <div class="mx-auto max-w-5xl px-5">
       <p class="eyebrow-bina mb-4">Compare your options</p>
       <h2 class="text-title-xl sm:text-title-3xl mb-4 max-w-4xl">
         <BrandText text="Only bina brings all of this to Petaluma" />
       </h2>
-      <p class="max-w-3xl mb-6">How bina compares with a public school, a private school, and your teachers starting a school of their own.</p>
+      <p class="max-w-3xl mb-6"><BrandText text="How bina compares with public and private schools, as well as your teachers managing the school on their own." /></p>
       <p class="text-body-lg mb-8 flex flex-wrap gap-x-6 gap-y-2" aria-label="Key">
         <span class="inline-flex items-center gap-2"><span class="cx-mark cx-yes">✓</span>Yes</span>
         <span class="inline-flex items-center gap-2"><span class="cx-mark cx-some">–</span>Partly</span>
         <span class="inline-flex items-center gap-2"><span class="cx-mark cx-no">×</span>No</span>
       </p>
 
-      <div class="cx mb-10" role="table" aria-label="bina compared with your other options">
+      <div class="cx" role="table" aria-label="bina compared with your other options">
         <!-- Column names stick under the nav + journey bar while the rows scroll (desktop). -->
         <div class="cx-head" role="row">
           <span role="columnheader"></span>
@@ -167,123 +251,6 @@ const journey = [
           </div>
         ))}
       </div>
-
-      <details class="group border-b border-line">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
-          <span class="text-title-sm font-medium">Public schools near Petaluma: reading results</span>
-          <span class="text-title-lg text-hl group-open:rotate-45 transition-transform">+</span>
-        </summary>
-        <div class="pb-8">
-          <p class="text-body-lg mb-6 max-w-3xl"><BrandText text={`bina: ${cmp.metric}. Public schools: ${cmp.schoolsMetric}, averaged across all ${c.schools.length} within 20 minutes.`} /></p>
-          <div class="space-y-3 mb-6">
-            <div class="card-bina-solid cmp-row px-4 py-4 sm:px-6">
-              <p class="text-body-lg"><span class="text-title-sm"><BrandText text={cmp.name} /></span><br />{cmp.place}</p>
-              <div class="cmp-track">
-                <div class="h-8 flex-none rounded-sm bg-mint" style={`width:calc((100% - 4rem) * ${cmp.value / 100})`}></div>
-                <span class="text-title-sm">{cmp.value}%</span>
-              </div>
-            </div>
-            <div class="cmp-row px-4 py-4 sm:px-6">
-              <p class="text-body-lg"><span class="text-title-sm">Public schools near Petaluma</span><br />Average of {c.schools.length} schools</p>
-              <div class="cmp-track">
-                <div class="h-8 flex-none rounded-sm bg-deep-ocean" style={`width:calc((100% - 4rem) * ${localAvg / 100})`}></div>
-                <span class="text-title-sm text-hl">{localAvg}%</span>
-              </div>
-            </div>
-          </div>
-          <p class="label-bina mb-3">The {c.schools.length} schools in this average, <span class="whitespace-nowrap">A–Z</span></p>
-          <ul class="sm:columns-2 gap-x-10 mb-6">
-            {byName.map((s) => (
-              <li class="flex break-inside-avoid items-baseline justify-between gap-4 border-b border-line py-3 text-body-lg">
-                <span><span class="font-bold">{s.name}</span><br />{s.town}</span>
-                <span class="font-bold text-hl">{Math.round(s.ela)}%</span>
-              </li>
-            ))}
-          </ul>
-          <p class="text-body-lg max-w-3xl">
-            * Bars run from 0 to 100%. The average is weighted by students tested ({tested.toLocaleString('en-US')} students, grades 3–8). Two different tests, so read this as a guide, not a ranking. Schools: <a href={c.source.url}>{c.source.name}</a>. bina: <a href={r.source.url}>{r.source.name}</a>.
-          </p>
-        </div>
-      </details>
-
-      <details class="group border-b border-line">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
-          <span class="text-title-sm font-medium">Private schools near Petaluma: who publishes results</span>
-          <span class="text-title-lg text-hl group-open:rotate-45 transition-transform">+</span>
-        </summary>
-        <div class="pb-8">
-          <p class="text-body-lg mb-6 max-w-3xl">
-            {d.privateTestingWhy.text} {d.privateTestingWhy.sources.map((s, i) => (<>{i > 0 && ' · '}<a href={s.url}>{s.name}</a></>))}
-          </p>
-          <div class="grid gap-4 sm:grid-cols-3">
-            {d.privateTesting.map((p) => (
-              <div class="card-bina-solid p-6 flex flex-col">
-                <p class="text-title-sm mb-1">{p.name}</p>
-                <p class="label-bina mb-3">{p.town}</p>
-                <p class="text-body-lg mb-3">{p.result}</p>
-                <a class="text-body-lg mt-auto" href={p.url}>{p.source}</a>
-              </div>
-            ))}
-          </div>
-        </div>
-      </details>
-
-      <details class="group border-b border-line">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
-          <span class="text-title-sm font-medium">Every school we looked at: costs, hours and sources</span>
-          <span class="text-title-lg text-hl group-open:rotate-45 transition-transform">+</span>
-        </summary>
-        <div class="pb-8">
-          <div class="space-y-4 mb-8 max-w-4xl">
-            <p class="flex items-start gap-3 font-bold"><span class="cx-mark cx-yes mt-0.5">✓</span><span>Every private elementary within 20 minutes of Petaluma is religious. (<a class="font-normal" href={d.religiousSource.url}>{d.religiousSource.name}</a>)</span></p>
-            <p class="flex items-start gap-3 font-bold"><span class="cx-mark cx-yes mt-0.5">✓</span><span>A school 30 minutes away means about 2 hours of driving a day if you do both runs: roughly 360 hours a school year. (Our math: 4 trips × 30 min × 180 school days.)</span></p>
-          </div>
-          <div class="grid gap-4 md:grid-cols-2 mb-6">
-            {d.options.map((o) => (
-              <div class="card-bina-solid p-6 sm:p-8 flex flex-col">
-                {o.highlight && <p class="pill-bina mb-4 self-start">Your Petaluma option</p>}
-                <p class="text-title-sm mb-1"><BrandText text={o.name} /></p>
-                <p class="label-bina mb-5"><BrandText text={o.kind} /></p>
-                <dl class="grid grid-cols-[7.5rem_1fr] gap-x-3 gap-y-2 text-body-lg mb-5">
-                  <dt class="font-bold">Distance</dt><dd>{o.drive}</dd>
-                  <dt class="font-bold">Cost per year</dt><dd><BrandText text={o.tuition} /></dd>
-                  <dt class="font-bold">School day</dt><dd>{o.day}</dd>
-                  <dt class="font-bold">Getting there</dt><dd>{o.transport}</dd>
-                </dl>
-                <p class="text-body-lg font-bold mb-4">{o.tradeoff}</p>
-                <p class="text-body-lg mt-auto">
-                  {o.sources.map((s, i) => (<>{i > 0 && ' · '}<a href={s.url}><BrandText text={s.name} /></a></>))}
-                </p>
-              </div>
-            ))}
-          </div>
-          <p class="text-body-lg">* Drive times: <a href={d.driveSource.url}>{d.driveSource.name}</a>. Tuition is the published 2026–27 rate unless shown; most schools add fees.</p>
-        </div>
-      </details>
-
-      <details class="group border-b border-line">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
-          <span class="text-title-sm font-medium">Why so many small private schools are struggling right now</span>
-          <span class="text-title-lg text-hl group-open:rotate-45 transition-transform">+</span>
-        </summary>
-        <div class="pb-6 text-body-lg max-w-3xl">
-          <p class="mb-3">{d.tk.text}</p>
-          <p>{d.tk.sources.map((s, i) => (<>{i > 0 && ' · '}<a href={s.url}>{s.name}</a></>))}</p>
-        </div>
-      </details>
-
-      <details class="group border-b border-line">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
-          <span class="text-title-sm font-medium">How to read these numbers fairly</span>
-          <span class="text-title-lg text-hl group-open:rotate-45 transition-transform">+</span>
-        </summary>
-        <div class="space-y-3 pb-6 text-body-lg max-w-3xl">
-          <p>bina and the public schools use two different tests, so they can't be ranked against each other directly.</p>
-          <p><BrandText text="bina uses Renaissance STAR, a national test: “at or above benchmark” means scoring at the 40th US percentile or higher, a line 60% of US students clear by definition. bina's 67% is above that." /></p>
-          <p>California's state test (CAASPP) measures whether students meet California's grade-level standard. It is only given at public schools, in grades 3–8.</p>
-          <p><BrandText text="Ask any school you're considering for its last two or three years of results on a national test. bina's are published in full, including the smaller groups and the caveats." /></p>
-        </div>
-      </details>
     </div>
   </section>
 
@@ -293,7 +260,10 @@ const journey = [
   <section id="week" class="theme-base journey-anchor py-16 sm:py-24">
     <div class="mx-auto max-w-5xl px-5">
       <p class="eyebrow-bina mb-4">Your week with bina</p>
-      <h2 class="text-title-xl sm:text-title-3xl mb-8 max-w-4xl">Picked up at 8:00, home by 3:00 or 5:00</h2>
+      <!-- The heading follows the selected grade tab (Akis, 2026-12-07). -->
+      {d.schedule.ages.map((a, i) => (
+        <h2 class="week-title text-title-xl sm:text-title-3xl mb-8 max-w-4xl" data-week={a.id} hidden={i !== 0}>A school day, {a.label}</h2>
+      ))}
 
       <div class="flex flex-wrap gap-3 mb-10" role="tablist" aria-label="Your child's grade">
         {d.schedule.ages.map((a, i) => (
@@ -310,7 +280,6 @@ const journey = [
       </div>
       {d.schedule.ages.map((a, i) => (
         <div id={`panel-${a.id}`} role="tabpanel" aria-labelledby={`tab-${a.id}`} class="week-panel" hidden={i !== 0}>
-          <h3 class="text-title-lg sm:text-title-2xl mb-4">A school day, {a.label}</h3>
           <ol class="mb-14 max-w-3xl">
             {a.day.map((s, k) => (
               <li class:list={['day-row border-b border-line py-4', (s.optional || a.day[k + 1]?.optional) && 'day-row-optional']}>
@@ -318,7 +287,6 @@ const journey = [
                 <span>
                   <span class="flex flex-wrap items-center gap-3 mb-1">
                     <span class="text-title-sm">{s.title}</span>
-                    {s.ride && <span class="pill-bina">We drive</span>}
                   </span>
                   <span class="text-body-lg block"><BrandText text={s.what} /></span>
                 </span>
@@ -326,21 +294,80 @@ const journey = [
             ))}
           </ol>
 
-          <h3 class="text-title-lg sm:text-title-2xl mb-6">Their week in Petaluma</h3>
+          <h3 class="text-title-lg sm:text-title-2xl mb-6">A sample week in Petaluma</h3>
+          <!-- Each card spans 4 rows of one shared grid (subgrid), so day, morning, title and link line up
+               across the cards in a row however the text wraps (Akis, 2026-12-07). -->
           <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {a.week.map((day) => (
-              <div class="card-bina-solid p-5 flex flex-col">
-                <p class="label-bina mb-3">{day.day}</p>
-                <p class="text-body-lg mb-3">Morning: {day.move}</p>
-                <p class="text-title-sm mb-3">{day.what}</p>
-                <p class="text-body-lg mb-3"><a href={day.url}>{day.where}</a></p>
-                <p class="text-body-lg mt-auto">{day.status}</p>
+              <div class="card-bina-solid p-5 row-span-4 grid grid-rows-subgrid gap-y-3">
+                <p class="label-bina">{day.day}</p>
+                <p class="text-body-lg">Morning: {day.move}</p>
+                <p class="text-title-sm">{day.what}</p>
+                <p class="text-body-lg"><a href={day.url} target="_blank" rel="noopener">{day.where}</a></p>
               </div>
             ))}
           </div>
         </div>
       ))}
       <p class="text-body-lg text-hl mt-8 max-w-3xl">* {d.schedule.note}</p>
+    </div>
+  </section>
+
+  <!-- 3b. SUBJECTS: pulled from the Toronto /local level cards, adapted for California (Akis, 2026-12-07).
+       The 11 subjects first, then the two levels, the detail in one expander. -->
+  <section id="subjects" class="theme-mint journey-anchor py-16 sm:py-24">
+    <div class="mx-auto max-w-5xl px-5">
+      <p class="eyebrow-bina mb-4">{sj.eyebrow}</p>
+      <h2 class="text-title-xl sm:text-title-3xl mb-8 max-w-4xl">{sj.title}</h2>
+      <ul class="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3 mb-4">
+        {sj.list.map((x) => (
+          <li class="flex items-center gap-3">
+            <span class="grid h-7 w-7 flex-none place-items-center rounded-full bg-deep-ocean text-body-md font-bold text-mint" aria-hidden="true">✓</span>
+            <span class="text-title-sm">{x}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="text-body-lg text-hl mb-12">* {sj.note}</p>
+
+      <div class="grid gap-4 md:grid-cols-2 mb-10">
+        {sj.levels.map((l) => (
+          <div class="card-bina-solid p-6 sm:p-8">
+            <p class="label-bina mb-2">{l.title}</p>
+            <h3 class="text-title-lg sm:text-title-2xl mb-2">{l.grades}</h3>
+            <p class="text-title-sm mb-6">{l.classSize}</p>
+            <p class="label-bina mb-3">How they learn</p>
+            <ul class="grid gap-2 text-body-lg">
+              {l.how.map((x) => (
+                <li class="flex items-start gap-3"><span class="mt-[0.55em] h-1.5 w-1.5 flex-none rounded-full bg-mint" aria-hidden="true"></span><span>{x}</span></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <details class="group border-b border-line">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
+          <span class="text-title-sm font-medium">{sj.more.label}</span>
+          <span class="text-title-lg text-hl group-open:rotate-45 transition-transform">+</span>
+        </summary>
+        <div class="grid gap-8 pb-8 sm:grid-cols-2">
+          {sj.more.groups.map((g) => (
+            <div>
+              <p class="text-title-sm mb-3">{g.title}</p>
+              {g.items ? (
+                <ul class="grid gap-2 text-body-lg">
+                  {g.items.map((x) => (
+                    <li class="flex items-start gap-3"><span class="mt-[0.55em] h-1.5 w-1.5 flex-none rounded-full bg-black" aria-hidden="true"></span><span>{x}</span></li>
+                  ))}
+                </ul>
+              ) : (
+                <p class="text-body-lg">{g.text}</p>
+              )}
+              {g.note && <p class="text-body-lg text-hl mt-3">* {g.note}</p>}
+            </div>
+          ))}
+        </div>
+      </details>
     </div>
   </section>
 
@@ -522,10 +549,6 @@ const journey = [
     .cx-bina-bottom { border-radius: 0 0 16px 16px; border-bottom-color: transparent; }
     .cx-colname { display: none; }
   }
-  /* bina vs local public schools: name left, bar right (stacked on phones). */
-  .cmp-row { display: grid; grid-template-columns: 1fr; align-items: center; gap: 0.5rem; }
-  @media (min-width: 640px) { .cmp-row { grid-template-columns: 16rem 1fr; gap: 1rem; } }
-  .cmp-track { display: flex; align-items: center; gap: 0.75rem; }
 
   /* Journey bar: a mint track through the badge centres; the lagoon fill grows to the current step. */
   .journey-track, .journey-fill { position: absolute; top: 50%; height: 2px; left: 2rem; pointer-events: none; }
@@ -544,6 +567,9 @@ const journey = [
   .journey-step:hover .journey-label { text-decoration: underline 3px; text-underline-offset: 0.25em; }
   /* Sections land right under both sticky bars (main nav + journey bar; the script measures the bar). */
   .journey-anchor { scroll-margin-top: var(--journey-bottom, 140px); }
+  /* Score-curve labels: drawn at 640 units in a half-width card (~0.65x), so 22 units lands at 14px+ on desktop. */
+  .curve-label { font-family: var(--font-display); font-weight: 700; font-size: 22px; fill: var(--color-mint); }
+  .curve-label-may { fill: var(--color-lagoon); }
   @media (prefers-reduced-motion: reduce) { .journey-step { transition: none; } }
   .journey-scroll { scrollbar-width: none; }
   .journey-scroll::-webkit-scrollbar { display: none; }
@@ -596,6 +622,9 @@ const journey = [
       tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
       document.querySelectorAll<HTMLElement>('.week-panel').forEach((p) => {
         p.hidden = p.id !== `panel-${tab.dataset.tab}`;
+      });
+      document.querySelectorAll<HTMLElement>('.week-title').forEach((h) => {
+        h.hidden = h.dataset.week !== tab.dataset.tab;
       });
     });
   });

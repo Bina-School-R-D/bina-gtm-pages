@@ -2,15 +2,17 @@
 
 ## /petaluma — share page for Petaluma families (`noindex`, branch `feat/petaluma-page`)
 
-Restructured to: Why bina (5 pillars) → one comparison table (bina vs public, private, "your teachers start a school") → a model school day + week per grade group (TK–4th, 5th–8th). Open before sharing with Chris:
+Restructured to: hero → accreditation band (from /local) → Why bina (5 reasons, titles only; STAR results + score curves in a toggle) → one comparison table (bina vs public, private, "your teachers start a school"; no expanders) → a model school day + week per grade group (TK–4th, 5th–8th) → Subjects (from the Toronto /local level cards). Open before sharing with Chris:
 - **Model day times** (8:00 pickup → 8:15 sport → 9:00 live classes → 12:00 lunch → 12:45 live classes → 2:00 out into Petaluma → 3:00 home, optional 5:00): built from the families' current school's public hours (classes ~8:30–3:00, care to 5:00). Ask Chris for their exact start time, drop-off window, lunch/recess times and field trips per year, then adjust `schedule.ages` in `petaluma.json`.
-- **Pickup promise**: "We pick them up from home or a stop near you" + "We drive" on the 3:00 step commit us to rides. Confirm before sharing.
-- **Comparison table**: keep or drop the cost row; sign off on the "Your teachers start a school" column claims.
-- **STAR data**: page uses May 2026 (67% at/above the reading benchmark). Fall 2026 is provisional (72% on track, only 72% tested): swap in once final?
-- **Reading comparison**: bina's national STAR vs schools' state CAASPP is a cross-test comparison (caveat in `_openQuestions` + the "How to read these numbers" expander).
+- **Pickup promise**: "We pick them up from home or a stop near you" (8:00) and "We bring them home" (3:00) still commit us to rides ("We drive" tag and "You don't drive anywhere all day" removed). Confirm before sharing.
+- **Comparison table**: no sources on the page since the expanders went (they stay in `petaluma.json`); add a one-line "Sources" row? "Non-religious options are 35+ minutes away" is unsourced (the drive-time sources say 28–34 min off-peak). Teachers cell under "Global, accredited curriculum" says "Unclear…" but keeps a × mark. Keep or drop the cost row; sign off on the "Your teachers start a school" column (its header still says "start a school"; the intro now says "managing the school on their own").
+- **STAR results toggle**: shows the 2025–26 tiles + the /student-results reading and math curves + the time-at-bina bars. Akis asked for the Fall 2026 headline numbers from the STAR Results Explorer: they are computed live in the explorer (not in its HTML), marked provisional (export Oct 27, window still open), and its summer-slide card is "Internal only" in its own method notes. Need the 5 numbers from Akis + a call on publishing provisional figures.
+- **Score curves caveat**: they show raw scaled-score growth; the explorer shows 2025–26 math −4.5 NCE vs national peers (significant), reading +2.3 (not significant).
+- **Reading comparison**: bina's national STAR vs schools' state CAASPP is a cross-test comparison; the caveat now lives only in `_openQuestions` (the "How to read these numbers" expander was removed).
+- **Subjects**: same "11 subjects at every grade" check as /local; confirm "US Common Core and England's National Curriculum are our references" is how bina describes it for US families.
 - **Local experiences**: confirm providers and slots before the page promises any.
 - **Text can't be selected** on the page (Akis): not investigated yet.
-- Open (Akis): name real locations or say "selected locations"; keep the closing block's 2 buttons?
+- Open (Akis): name real locations or say "selected locations"; keep the closing block's 2 buttons? All links in a new tab, or only the week cards?
 
 ## /local — Toronto page (`live: false`, localhost only)
 

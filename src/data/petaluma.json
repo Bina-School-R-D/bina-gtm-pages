@@ -1,6 +1,16 @@
 {
   "_note": "Data for /petaluma (noindex share page for Petaluma families, built 2026-12-07). Every external figure carries its source name + URL. Ads/emails/call notes: Notion page 'School closures — Petaluma' under Growth. Never name the families' current school on this page.",
   "binaResults": {
+    "curves": {
+      "_note": "The two score-curve charts on thebinaschool.com/student-results (same data as src/data/student-results.json). STAR scaled scores, the 108 students tested in both Oct 2025 and May 2026 at the same level.",
+      "n": 108,
+      "from": "Oct '25",
+      "to": "May '26",
+      "subjects": [
+        { "key": "reading", "title": "Reading", "growth": 48, "oct": { "mean": 962, "sd": 107 }, "may": { "mean": 1009, "sd": 94 } },
+        { "key": "math", "title": "Math", "growth": 32, "oct": { "mean": 949, "sd": 89 }, "may": { "mean": 981, "sd": 101 } }
+      ]
+    },
     "source": {
       "name": "bina student results (Renaissance STAR, 2025–26)",
       "url": "https://thebinaschool.com/student-results"
@@ -735,6 +745,87 @@
       }
     ]
   },
+  "subjects": {
+    "_source": "Pulled from the Toronto /local level cards (local-markets.json → toronto → levels), Akis 2026-12-07. Ontario references swapped for the US: the Toronto copy names Ontario as the Canadian reference alongside England's National Curriculum and US Common Core, so here only those two are named.",
+    "eyebrow": "Subjects",
+    "title": "Your child learns 11 subjects at every grade",
+    "list": [
+      "Literacy (English)",
+      "Mathematics",
+      "Science",
+      "Social Studies",
+      "SEL & Life Skills",
+      "Computing",
+      "Design Technology",
+      "Visual Arts",
+      "Music",
+      "Drama",
+      "Physical Education"
+    ],
+    "note": "Social Studies covers history, geography, civics and economics.",
+    "levels": [
+      {
+        "title": "Primary school",
+        "grades": "TK to 5th grade",
+        "classSize": "4–8 children per class",
+        "how": [
+          "Hands-on themes, called biomes",
+          "Each ends with a project they present",
+          "Learning by doing, not memorizing",
+          "Two teachers in the room",
+          "A learning plan at their own level"
+        ]
+      },
+      {
+        "title": "Middle school",
+        "grades": "6th to 8th grade",
+        "classSize": "6–12 children per class",
+        "how": [
+          "Mastery-based learning",
+          "They move on once they've mastered it",
+          "Small groups at their level",
+          "One-on-one time with a teacher",
+          "A capstone project in 8th grade"
+        ]
+      }
+    ],
+    "more": {
+      "label": "Learn more about the education",
+      "groups": [
+        {
+          "title": "Taught by theme, not in silos",
+          "items": [
+            "The year runs through 8 themes, called biomes",
+            "Every subject ties into the theme",
+            "Each biome ends with a project that shows what your child has learned",
+            "Skills come back deeper in the next biome"
+          ],
+          "note": "The 8 biomes: Freshwater, Desert, Tundra, Grasslands, Rainforest, Marine, Microbiome and Forest."
+        },
+        {
+          "title": "Two curricula, the earlier timeline",
+          "items": [
+            "US Common Core and England's National Curriculum are our references",
+            "Each topic comes at the earliest grade either of them teaches it",
+            "By the end of 8th grade, students have covered what both expect before high school"
+          ]
+        },
+        {
+          "title": "Money and life skills, step by step",
+          "items": [
+            "At 7: plan a spend-save-share budget",
+            "At 11: learn to spot scams",
+            "At 13: budget for independent living",
+            "Research and presentation skills from the first day of middle school"
+          ]
+        },
+        {
+          "title": "Feelings and friendships count too",
+          "text": "Social and emotional skills are built into every day, using CASEL, the framework many North American schools use."
+        }
+      ]
+    }
+  },
   "schedule": {
     "_note": "Model day + week per age group (Akis + Noam call, 2026-12-07): blended only, two age brackets matching the families' current TK–4 / 5–8 split; pickup at the top, home at the bottom so nobody pictures driving; morning movement before live classes (Noam), local experience after the 9:00–2:00 live block, inside the families' current 8:00–3:00 day with care to 5:00. Times are a model, nothing is booked.",
     "ages": [
@@ -746,7 +837,7 @@
           {
             "time": "8:00",
             "title": "We pick them up",
-            "what": "From home or a stop near you. You don't drive anywhere all day."
+            "what": "From home or a stop near you."
           },
           {
             "time": "8:15",
@@ -776,8 +867,7 @@
           {
             "time": "3:00",
             "title": "Home",
-            "what": "We bring them home.",
-            "ride": true
+            "what": "We bring them home."
           },
           {
             "time": "5:00",
@@ -837,7 +927,7 @@
           {
             "time": "8:00",
             "title": "We pick them up",
-            "what": "From home or a stop near you. You don't drive anywhere all day."
+            "what": "From home or a stop near you."
           },
           {
             "time": "8:15",
@@ -867,8 +957,7 @@
           {
             "time": "3:00",
             "title": "Home",
-            "what": "We bring them home.",
-            "ride": true
+            "what": "We bring them home."
           },
           {
             "time": "5:00",
@@ -1006,26 +1095,11 @@
     "The /petaluma public-school comparison puts bina's STAR 'at or above benchmark' 67% (rounded; confirm the unrounded figure in the Star Results Explorer) next to each school's CAASPP 'met or exceeded' %. Different tests: the page labels both metrics and links 'How to read these numbers fairly'. Akis asked for the side-by-side on 2026-12-07."
   ],
   "pillars": [
-    {
-      "title": "Strong academics, and getting stronger",
-      "text": "67% of students read at or above the national benchmark, and 81% grew their reading score in one school year."
-    },
-    {
-      "title": "A global, accredited curriculum",
-      "text": "A Cambridge International School, Cognia accredited. Live classes at your child's level, never more than 12."
-    },
-    {
-      "title": "Local experiences every school day",
-      "text": "Studios, farms, wetlands and parks across Petaluma, during the school day, not squeezed in after it."
-    },
-    {
-      "title": "Local guides who know every child",
-      "text": "A guide your families know takes the group through the day: out to the day's experience, through breaks and lunch, and back to class."
-    },
-    {
-      "title": "Your parent community, in your town",
-      "text": "Your Petaluma families stay together, and nobody drives 30–40 minutes for every activity."
-    }
+    { "title": "A global accredited curriculum" },
+    { "title": "Strong academics, and getting stronger" },
+    { "title": "A rich local experiences program" },
+    { "title": "Handpicked local teachers and guides" },
+    { "title": "Your parent community, your town" }
   ],
   "compareTable": {
     "_note": "Each cell: mark = yes | some | no, plus a short line. Sources for every non-bina cell are in the expanders under the table (options, caaspp, privateTesting, tk, religiousSource).",
@@ -1087,7 +1161,7 @@
         },
         "own": {
           "mark": "no",
-          "text": "Your teachers write it; not accredited"
+          "text": "Unclear if your teachers create it, or it's a safe accredited solution."
         }
       },
       {
@@ -1178,7 +1252,7 @@
         },
         "private": {
           "mark": "no",
-          "text": "Non-religious options are 28–34 minutes away"
+          "text": "Non-religious options are 35+ minutes away"
         },
         "own": {
           "mark": "yes",
