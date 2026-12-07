@@ -1,5 +1,12 @@
 # priorities.md — bina-gtm-pages
 
+## /petaluma — share page for Petaluma families (`noindex`, branch `feat/petaluma-page`)
+
+Rework in progress, going section by section in journey order, starting with the hero:
+- **Wrong pitch on the page.** The real model: bina picks kids up and runs a full day at selected locations across the area (local experiences, plus hours at a location where each child is on their own device in their own live class). The page still says "online mornings + local afternoons" in the hero, the week section, about 7 worry answers and the teacher section.
+- **Too much text.** Proof-heavy but text-light: one claim + one visual per section, sources collapsed.
+- Open (Akis): who drives; when the device hours fall; name real locations or say "selected locations"; keep the closing block's 2 buttons?
+
 ## /local — Toronto page (`live: false`, localhost only)
 
 Confirm before the page goes live (details in `_openQuestions` of `local-markets.json` / `testimonials.json`):
