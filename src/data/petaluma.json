@@ -9,6 +9,11 @@
       "name": "Renaissance STAR assessments",
       "url": "https://www.renaissance.com/products/star-assessments/"
     },
+    "starReach": {
+      "text": "more than 34,000 US schools and districts",
+      "name": "Renaissance: Star Assessments state approvals (vendor's own figure, checked 2026-12-07)",
+      "url": "https://www.renaissance.com/resources/state-approvals/"
+    },
     "stats": [
       {
         "value": "67%",
@@ -56,6 +61,13 @@
           "value": 10.7
         }
       ]
+    },
+    "compare": {
+      "value": 67,
+      "name": "bina",
+      "place": "Your Petaluma option",
+      "metric": "% of students at or above the US reading benchmark (national STAR test, May 2026)",
+      "schoolsMetric": "% of students meeting California's reading standard (state test, spring 2026)"
     }
   },
   "caaspp": {
@@ -92,7 +104,8 @@
         "ela": 80.3,
         "math": 76.9,
         "n": 234,
-        "cds": "70847-000&lstSchool=6114755"
+        "cds": "70847-000&lstSchool=6114755",
+        "town": "Petaluma"
       },
       {
         "name": "Meadow Elementary",
@@ -101,7 +114,8 @@
         "ela": 72.9,
         "math": 68.0,
         "n": 218,
-        "cds": "70995-000&lstSchool=6110324"
+        "cds": "70995-000&lstSchool=6110324",
+        "town": "Petaluma"
       },
       {
         "name": "Grant Elementary",
@@ -110,7 +124,8 @@
         "ela": 72.4,
         "math": 70.3,
         "n": 221,
-        "cds": "70854-000&lstSchool=6051940"
+        "cds": "70854-000&lstSchool=6051940",
+        "town": "Petaluma"
       },
       {
         "name": "River Montessori Elementary (charter)",
@@ -119,7 +134,8 @@
         "ela": 67.9,
         "math": 55.4,
         "n": 56,
-        "cds": "70847-000&lstSchool=0119750"
+        "cds": "70847-000&lstSchool=0119750",
+        "town": "Petaluma"
       },
       {
         "name": "Corona Creek Elementary",
@@ -128,7 +144,8 @@
         "ela": 67.4,
         "math": 58.4,
         "n": 221,
-        "cds": "70995-000&lstSchool=6114409"
+        "cds": "70995-000&lstSchool=6114409",
+        "town": "Petaluma"
       },
       {
         "name": "Mary Collins at Cherry Valley (charter, K–8)",
@@ -137,7 +154,8 @@
         "ela": 66.7,
         "math": 52.3,
         "n": 321,
-        "cds": "70862-000&lstSchool=6051932"
+        "cds": "70862-000&lstSchool=6051932",
+        "town": "Petaluma"
       },
       {
         "name": "Liberty Elementary (charter)",
@@ -146,7 +164,8 @@
         "ela": 66.4,
         "math": 83.7,
         "n": 104,
-        "cds": "70797-000&lstSchool=6051833"
+        "cds": "70797-000&lstSchool=6051833",
+        "town": "Petaluma"
       },
       {
         "name": "McNear Elementary",
@@ -155,7 +174,8 @@
         "ela": 58.3,
         "math": 56.6,
         "n": 187,
-        "cds": "70854-000&lstSchool=6051973"
+        "cds": "70854-000&lstSchool=6051973",
+        "town": "Petaluma"
       },
       {
         "name": "La Tercera Elementary",
@@ -164,7 +184,8 @@
         "ela": 57.8,
         "math": 43.9,
         "n": 180,
-        "cds": "70847-000&lstSchool=6051916"
+        "cds": "70847-000&lstSchool=6051916",
+        "town": "Petaluma"
       },
       {
         "name": "Dunham Charter",
@@ -173,7 +194,8 @@
         "ela": 57.4,
         "math": 50.0,
         "n": 68,
-        "cds": "70672-000&lstSchool=0122440"
+        "cds": "70672-000&lstSchool=0122440",
+        "town": "Petaluma"
       },
       {
         "name": "Wilson Elementary",
@@ -182,7 +204,8 @@
         "ela": 51.9,
         "math": 46.2,
         "n": 133,
-        "cds": "71019-000&lstSchool=6052344"
+        "cds": "71019-000&lstSchool=6052344",
+        "town": "Petaluma"
       },
       {
         "name": "Old Adobe Elementary (charter)",
@@ -191,7 +214,8 @@
         "ela": 51.1,
         "math": 43.6,
         "n": 133,
-        "cds": "70847-000&lstSchool=6051924"
+        "cds": "70847-000&lstSchool=6051924",
+        "town": "Petaluma"
       },
       {
         "name": "Two Rock Elementary",
@@ -200,7 +224,8 @@
         "ela": 48.8,
         "math": 48.8,
         "n": 82,
-        "cds": "70979-000&lstSchool=6052310"
+        "cds": "70979-000&lstSchool=6052310",
+        "town": "Petaluma"
       },
       {
         "name": "Valley Vista Public Waldorf (charter, K–8)",
@@ -209,7 +234,8 @@
         "ela": 48.6,
         "math": 29.6,
         "n": 251,
-        "cds": "70854-000&lstSchool=0165241"
+        "cds": "70854-000&lstSchool=0165241",
+        "town": "Petaluma"
       },
       {
         "name": "University Elementary at La Fiesta",
@@ -218,7 +244,8 @@
         "ela": 46.3,
         "math": 35.3,
         "n": 123,
-        "cds": "73882-000&lstSchool=0128330"
+        "cds": "73882-000&lstSchool=0128330",
+        "town": "Rohnert Park"
       },
       {
         "name": "McKinley Elementary",
@@ -227,7 +254,8 @@
         "ela": 43.9,
         "math": 37.6,
         "n": 198,
-        "cds": "70854-000&lstSchool=6051965"
+        "cds": "70854-000&lstSchool=6051965",
+        "town": "Petaluma"
       },
       {
         "name": "Penngrove Elementary (charter)",
@@ -236,7 +264,8 @@
         "ela": 43.8,
         "math": 38.5,
         "n": 240,
-        "cds": "70854-000&lstSchool=6051981"
+        "cds": "70854-000&lstSchool=6051981",
+        "town": "Penngrove"
       },
       {
         "name": "Loma Vista Immersion Academy (charter)",
@@ -245,7 +274,8 @@
         "ela": 39.4,
         "math": 40.7,
         "n": 216,
-        "cds": "70847-000&lstSchool=0127555"
+        "cds": "70847-000&lstSchool=0127555",
+        "town": "Petaluma"
       },
       {
         "name": "Pathways Charter (independent study)",
@@ -254,7 +284,8 @@
         "ela": 37.1,
         "math": 25.2,
         "n": 167,
-        "cds": "70730-000&lstSchool=6120588"
+        "cds": "70730-000&lstSchool=6120588",
+        "town": "Rohnert Park"
       },
       {
         "name": "Thomas Page Academy (K–8)",
@@ -263,7 +294,8 @@
         "ela": 34.0,
         "math": 12.6,
         "n": 271,
-        "cds": "73882-000&lstSchool=6060669"
+        "cds": "73882-000&lstSchool=6060669",
+        "town": "Cotati"
       },
       {
         "name": "Miwok Valley Elementary (charter)",
@@ -272,7 +304,8 @@
         "ela": 32.1,
         "math": 30.0,
         "n": 159,
-        "cds": "70847-000&lstSchool=6072136"
+        "cds": "70847-000&lstSchool=6072136",
+        "town": "Petaluma"
       },
       {
         "name": "Cinnabar Charter",
@@ -281,7 +314,8 @@
         "ela": 29.9,
         "math": 18.7,
         "n": 107,
-        "cds": "70649-000&lstSchool=6051635"
+        "cds": "70649-000&lstSchool=6051635",
+        "town": "Petaluma"
       },
       {
         "name": "Richard Crane Elementary",
@@ -290,7 +324,8 @@
         "ela": 26.5,
         "math": 14.0,
         "n": 136,
-        "cds": "73882-000&lstSchool=0135053"
+        "cds": "73882-000&lstSchool=0135053",
+        "town": "Rohnert Park"
       },
       {
         "name": "John Reed Primary",
@@ -299,7 +334,8 @@
         "ela": 22.4,
         "math": 19.7,
         "n": 183,
-        "cds": "73882-000&lstSchool=6051676"
+        "cds": "73882-000&lstSchool=6051676",
+        "town": "Rohnert Park"
       },
       {
         "name": "McDowell Elementary",
@@ -308,10 +344,12 @@
         "ela": 9.2,
         "math": 12.6,
         "n": 174,
-        "cds": "70854-000&lstSchool=6051957"
+        "cds": "70854-000&lstSchool=6051957",
+        "town": "Petaluma"
       }
     ],
-    "urlPrefix": "https://caaspp-elpac.ets.org/caaspp/DashViewReportSB?ps=true&lstTestYear=2026&lstTestType=B&lstGroup=1&lstSubGroup=1&lstGrade=13&lstSchoolType=A&lstCounty=49&lstDistrict="
+    "urlPrefix": "https://caaspp-elpac.ets.org/caaspp/DashViewReportSB?ps=true&lstTestYear=2026&lstTestType=B&lstGroup=1&lstSubGroup=1&lstGrade=13&lstSchoolType=A&lstCounty=49&lstDistrict=",
+    "townNote": "Town = the school's ZIP code in the CAASPP 2025–26 entities file (94952/94954 Petaluma, 94951 Penngrove, 94928 Rohnert Park, 94931 Cotati)."
   },
   "privateTesting": [
     {
@@ -374,7 +412,7 @@
   "options": [
     {
       "name": "bina + a local Petaluma team",
-      "kind": "Accredited online school + local educators",
+      "kind": "Accredited global school + local guides",
       "drive": "Your home or a local learning room",
       "tuition": "bina $10,769–$11,580/yr + the local program (cost designed with families)",
       "day": "8:00–3:00, care to 5:00 (your current hours)",
@@ -579,17 +617,17 @@
     {
       "pain": "The most-loved teachers were cut to balance the budget",
       "fear": "We're losing the reason we chose this school.",
-      "answer": "Academics are taught by bina's subject teachers, so local educators can focus on what they do best with your kids. We're open to exploring a role for the teachers you love."
+      "answer": "Academics are taught by bina's subject teachers, so local guides can focus on knowing your kids and taking them through the day. We're open to exploring a role for the teachers you love."
     },
     {
       "pain": "The Montessori identity was dropped",
       "fear": "Losing who we are.",
-      "answer": "Child-led pace, mixed ages and hands-on work are built into the afternoons, and every child learns at their own level in the mornings."
+      "answer": "Child-led pace, mixed ages and hands-on work are built into the local experiences, and every child learns at their own level in live classes."
     },
     {
       "pain": "Parents were kept out of the classroom",
       "fear": "We're shut out of our kids' day.",
-      "answer": "You can see what your child is learning, talk to their teachers, and join the local afternoons."
+      "answer": "You can see what your child is learning, talk to their teachers, and join the local experiences."
     },
     {
       "pain": "Safety concerns, handled quietly",
@@ -614,7 +652,7 @@
     {
       "pain": "A petition to merge K–3 and 4–6 under two teachers",
       "fear": "A patch that won't hold.",
-      "answer": "Academics stay with kids their own level; only the afternoon activities mix ages, which is where mixing works best."
+      "answer": "Academics stay with kids their own level; only the local experiences mix ages, which is where mixing works best."
     },
     {
       "pain": "The only other private options nearby are religious",
@@ -624,22 +662,22 @@
     {
       "pain": "The good schools are 30 minutes away",
       "fear": "Two hours in the car every day, and after-school plans fall apart.",
-      "answer": "No commute for academics; afternoons happen in Petaluma."
+      "answer": "No commute: live classes and local experiences both happen in Petaluma."
     },
     {
       "pain": "Friends, birthdays and sports are local",
       "fear": "Our kids lose their local life.",
-      "answer": "Your Petaluma group of families stays together every afternoon."
+      "answer": "Your Petaluma group of families stays together every school day."
     },
     {
       "pain": "Public school felt generic: 20 minutes of Spanish a week",
       "fear": "Our kids get a cut-back education.",
-      "answer": "bina runs over 40 clubs and activities, and your local afternoons add studios, fields and farms every day."
+      "answer": "bina runs over 40 clubs and activities, and your school day adds studios, fields and farms across Petaluma."
     },
     {
       "pain": "Not sure about online school",
       "fear": "Screens all day and no friends.",
-      "answer": "Live teachers, small classes and real classmates in the mornings; outdoors, studios and farms in the afternoons."
+      "answer": "Live teachers, small classes and real classmates, blended every day with outdoors, studios and farms in Petaluma."
     }
   ],
   "teacher": {
@@ -652,12 +690,12 @@
       {
         "topic": "Class makeup",
         "before": "Whoever is left in two grades, sometimes five children",
-        "after": "Academics: age and level matched online. Afternoons: a mixed-age group the local educator knows well"
+        "after": "Academics: age and level matched online. Local experiences: a mixed-age group the guide knows well"
       },
       {
         "topic": "What they spend the day on",
         "before": "Lesson plans, grading, covering gaps when specialists are cut",
-        "after": "Hands-on work, outdoor learning, arts, community and knowing each child"
+        "after": "Guiding the group through the day: experiences in town, breaks, lunch, community, and knowing each child"
       },
       {
         "topic": "Partnership",
@@ -672,24 +710,24 @@
     ],
     "day": [
       {
-        "time": "7:45",
-        "what": "Set up the learning room and plan the afternoon"
+        "time": "Morning",
+        "what": "Opens the learning room and welcomes the group"
       },
       {
-        "time": "8:00",
-        "what": "Welcome, outdoor play and morning circle"
+        "time": "Classes",
+        "what": "Children join their bina live classes; the guide keeps the room calm and runs movement breaks"
       },
       {
-        "time": "9:00",
-        "what": "Children join their bina live classes; the educator helps small groups, runs movement breaks and lunch outside"
+        "time": "Midday",
+        "what": "Takes the group out to the day's experience: studio, field, farm or stage, mixed ages"
       },
       {
-        "time": "2:00",
-        "what": "Leads the afternoon: studio, field, farm or stage, mixed ages"
+        "time": "Lunch",
+        "what": "Lunch and play outside with the group"
       },
       {
-        "time": "3:00",
-        "what": "Pickup, or the activity continues until 5:00"
+        "time": "End of day",
+        "what": "Hands each child back to their family, or stays on until 5:00"
       },
       {
         "time": "Weekly",
@@ -698,29 +736,7 @@
     ]
   },
   "schedule": {
-    "frame": [
-      {
-        "time": "8:00–9:00",
-        "what": "Arrive, play outside, morning circle",
-        "who": "Local educator · mixed ages"
-      },
-      {
-        "time": "9:00–2:00",
-        "what": "bina live classes, with breaks and lunch",
-        "who": "bina teachers · same age and level"
-      },
-      {
-        "time": "2:00–3:00",
-        "what": "Afternoon activity (see the week below)",
-        "who": "Local educator + local partner · mixed ages"
-      },
-      {
-        "time": "3:00–5:00",
-        "what": "Pickup, or stay: the activity runs longer, free play, homework help",
-        "who": "Local educator"
-      }
-    ],
-    "frameNote": "Same hours as your family keeps now: 8:00–3:00, with care to 5:00. Where the morning happens (a home, a library room or a rented space) is something we'd decide with you.",
+    "frameNote": "Same hours your family keeps now. Where the group meets each morning (a home, a library room or a rented space) is something we'd decide with you.",
     "versions": [
       {
         "id": "arts",
@@ -851,7 +867,7 @@
         "days": [
           {
             "day": "Mon",
-            "what": "Farm and garden afternoon: animals, planting, cooking",
+            "what": "Farm and garden: animals, planting, cooking",
             "where": "Sunbeam Nature School, 1002 Bodega Ave",
             "url": "https://enrichment.kids/ca/petaluma/afternoon-program-at-sunbeam",
             "status": "Runs Mon–Fri 12:30–5:00"
@@ -887,7 +903,33 @@
         ]
       }
     ],
-    "note": "Every place listed is real and in or near Petaluma. Nothing is booked yet: times are what we'd ask for, and the list is a starting point to shape with your families and educators."
+    "note": "Every place listed is real and in or near Petaluma. Nothing is booked yet: times are what we'd ask for, and the list is a starting point to shape with your families and educators.",
+    "dayShape": [
+      {
+        "step": "Meet up",
+        "what": "The group meets its local guide at the learning room."
+      },
+      {
+        "step": "Live class",
+        "what": "Each child joins their own bina class, with kids at their level."
+      },
+      {
+        "step": "Out into Petaluma",
+        "what": "The guide takes the group to the day's experience: a studio, a farm, a park or the library."
+      },
+      {
+        "step": "Lunch and play",
+        "what": "Outside, together."
+      },
+      {
+        "step": "Live class",
+        "what": "Back at the learning room for the next class."
+      },
+      {
+        "step": "Home",
+        "what": "Pickup at your usual time, or stay until 5:00."
+      }
+    ]
   },
   "growth": {
     "source": "bina's own billing records (Stripe). Families who paid tuition at any point in each school year (August–July).",
@@ -965,6 +1007,229 @@
       {
         "name": "Xiang Wang",
         "role": "Chief of Staff"
+      }
+    ]
+  },
+  "_openQuestions": [
+    "The /petaluma public-school comparison puts bina's STAR 'at or above benchmark' 67% (rounded; confirm the unrounded figure in the Star Results Explorer) next to each school's CAASPP 'met or exceeded' %. Different tests: the page labels both metrics and links 'How to read these numbers fairly'. Akis asked for the side-by-side on 2026-12-07."
+  ],
+  "pillars": [
+    {
+      "title": "Strong academics, and getting stronger",
+      "text": "67% of students read at or above the national benchmark, and 81% grew their reading score in one school year."
+    },
+    {
+      "title": "A global, accredited curriculum",
+      "text": "A Cambridge International School, Cognia accredited. Live classes at your child's level, never more than 12."
+    },
+    {
+      "title": "Local experiences every school day",
+      "text": "Studios, farms, wetlands and parks across Petaluma, during the school day, not squeezed in after it."
+    },
+    {
+      "title": "Local guides who know every child",
+      "text": "A guide your families know takes the group through the day: out to the day's experience, through breaks and lunch, and back to class."
+    },
+    {
+      "title": "Your parent community, in your town",
+      "text": "Your Petaluma families stay together, and nobody drives 30–40 minutes for every activity."
+    }
+  ],
+  "compareTable": {
+    "_note": "Each cell: mark = yes | some | no, plus a short line. Sources for every non-bina cell are in the expanders under the table (options, caaspp, privateTesting, tk, religiousSource).",
+    "columns": [
+      {
+        "id": "bina",
+        "name": "bina in Petaluma",
+        "sub": "Global school + local days"
+      },
+      {
+        "id": "public",
+        "name": "Public school",
+        "sub": "Petaluma City Schools or a charter"
+      },
+      {
+        "id": "private",
+        "name": "Private school",
+        "sub": "Nearby, or 30 minutes away"
+      },
+      {
+        "id": "own",
+        "name": "Your teachers start a school",
+        "sub": "A new micro-school"
+      }
+    ],
+    "rows": [
+      {
+        "label": "Strong academics, and improving",
+        "bina": {
+          "mark": "yes",
+          "text": "67% at or above the national reading benchmark; 81% grew in a year"
+        },
+        "public": {
+          "mark": "some",
+          "text": "50% meet the state reading standard, from 9% to 80% by school"
+        },
+        "private": {
+          "mark": "some",
+          "text": "Most publish no results"
+        },
+        "own": {
+          "mark": "no",
+          "text": "No track record yet"
+        }
+      },
+      {
+        "label": "Global, accredited curriculum",
+        "bina": {
+          "mark": "yes",
+          "text": "Cambridge International School, Cognia accredited"
+        },
+        "public": {
+          "mark": "some",
+          "text": "California standards"
+        },
+        "private": {
+          "mark": "some",
+          "text": "Every school within 20 minutes is religious"
+        },
+        "own": {
+          "mark": "no",
+          "text": "Your teachers write it; not accredited"
+        }
+      },
+      {
+        "label": "Classes at your child's level",
+        "bina": {
+          "mark": "yes",
+          "text": "Live classes by level, never more than 12"
+        },
+        "public": {
+          "mark": "some",
+          "text": "Grouped by age"
+        },
+        "private": {
+          "mark": "some",
+          "text": "Grouped by age"
+        },
+        "own": {
+          "mark": "no",
+          "text": "Several grades in one room"
+        }
+      },
+      {
+        "label": "Local experiences during the school day",
+        "bina": {
+          "mark": "yes",
+          "text": "Every day: studios, farms, parks, the library"
+        },
+        "public": {
+          "mark": "some",
+          "text": "Mostly on campus; district arts in two 12-week sessions"
+        },
+        "private": {
+          "mark": "some",
+          "text": "Field trips now and then"
+        },
+        "own": {
+          "mark": "some",
+          "text": "If your teachers organize it"
+        }
+      },
+      {
+        "label": "Guides who know every child",
+        "bina": {
+          "mark": "yes",
+          "text": "Local guides your families know"
+        },
+        "public": {
+          "mark": "some",
+          "text": "A new class teacher each year"
+        },
+        "private": {
+          "mark": "some",
+          "text": "A new class teacher each year"
+        },
+        "own": {
+          "mark": "yes",
+          "text": "The teachers you know"
+        }
+      },
+      {
+        "label": "Your parent community in Petaluma",
+        "bina": {
+          "mark": "yes",
+          "text": "Your families stay together"
+        },
+        "public": {
+          "mark": "yes",
+          "text": "A big local school"
+        },
+        "private": {
+          "mark": "some",
+          "text": "Only if the school is local"
+        },
+        "own": {
+          "mark": "yes",
+          "text": "Your same families"
+        }
+      },
+      {
+        "label": "No long drives",
+        "bina": {
+          "mark": "yes",
+          "text": "Everything happens in Petaluma"
+        },
+        "public": {
+          "mark": "some",
+          "text": "Close by, if you get your school: charters go by lottery"
+        },
+        "private": {
+          "mark": "no",
+          "text": "Non-religious options are 28–34 minutes away"
+        },
+        "own": {
+          "mark": "yes",
+          "text": "In Petaluma"
+        }
+      },
+      {
+        "label": "Built to last",
+        "bina": {
+          "mark": "yes",
+          "text": "3× more families in two years; no building to keep up"
+        },
+        "public": {
+          "mark": "yes",
+          "text": "Yes"
+        },
+        "private": {
+          "mark": "some",
+          "text": "Small schools are losing families to free TK"
+        },
+        "own": {
+          "mark": "no",
+          "text": "Rent, pay and enrollment rest on a few families"
+        }
+      },
+      {
+        "label": "Cost per year",
+        "bina": {
+          "mark": "some",
+          "text": "$10,769–$11,580, plus the local program"
+        },
+        "public": {
+          "mark": "yes",
+          "text": "Free"
+        },
+        "private": {
+          "mark": "no",
+          "text": "$11,575 to $48,394"
+        },
+        "own": {
+          "mark": "some",
+          "text": "Families share teacher pay and rent"
+        }
       }
     ]
   }

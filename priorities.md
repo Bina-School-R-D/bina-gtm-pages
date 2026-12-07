@@ -2,10 +2,14 @@
 
 ## /petaluma — share page for Petaluma families (`noindex`, branch `feat/petaluma-page`)
 
-Rework in progress, going section by section in journey order, starting with the hero:
-- **Wrong pitch on the page.** The real model: bina picks kids up and runs a full day at selected locations across the area (local experiences, plus hours at a location where each child is on their own device in their own live class). The page still says "online mornings + local afternoons" in the hero, the week section, about 7 worry answers and the teacher section.
-- **Too much text.** Proof-heavy but text-light: one claim + one visual per section, sources collapsed.
-- Open (Akis): who drives; when the device hours fall; name real locations or say "selected locations"; keep the closing block's 2 buttons?
+Restructured to: Why bina (5 pillars) → one comparison table (bina vs public, private, "your teachers start a school") → a school day that blends live classes and local experiences. Open before sharing with Chris:
+- **Day order + live-class hours**: the 6-step day (meet up → live class → out into Petaluma → lunch → live class → home) is a draft. Confirm order and times.
+- **Comparison table**: keep or drop the cost row; sign off on the "Your teachers start a school" column claims.
+- **STAR data**: page uses May 2026 (67% at/above the reading benchmark). Fall 2026 is provisional (72% on track, only 72% tested): swap in once final?
+- **Reading comparison**: bina's national STAR vs schools' state CAASPP is a cross-test comparison (caveat in `_openQuestions` + the "How to read these numbers" expander).
+- **Local experiences**: confirm providers and slots before the page promises any.
+- **Text can't be selected** on the page (Akis): not investigated yet.
+- Open (Akis): who drives; name real locations or say "selected locations"; keep the closing block's 2 buttons?
 
 ## /local — Toronto page (`live: false`, localhost only)
 
