@@ -11,6 +11,7 @@ Restructured to: hero → accreditation band (from /local) → Why bina (5 reaso
 - **Reading comparison**: bina's national STAR vs schools' state CAASPP is a cross-test comparison; the caveat now lives only in `_openQuestions` (the "How to read these numbers" expander was removed).
 - **Subjects**: same "11 subjects at every grade" check as /local; confirm "US Common Core and England's National Curriculum are our references" is how bina describes it for US families.
 - **Local experiences**: confirm providers and slots before the page promises any.
+- **Guides section**: now shows what guides do (support · guide · organize · be there) + a guide's day. The open-door card no longer says "Nothing here is an offer of employment"; confirm that's fine (legal), and that the guide's day matches the model-day times once Chris confirms them.
 - **Text can't be selected** on the page (Akis): not investigated yet.
 - Open (Akis): name real locations or say "selected locations"; keep the closing block's 2 buttons? All links in a new tab, or only the week cards?
 

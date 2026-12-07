@@ -42,6 +42,7 @@ const curveCharts = r.curves.subjects.map((s) => {
 });
 // The comparison table (bina vs public, private, and the families' teachers starting their own school).
 const ct = d.compareTable;
+const tg = d.teacher; // the local guides section
 const sj = d.subjects; // the Subjects section, pulled from the Toronto /local level cards
 const markSymbol: Record<string, string> = { yes: '✓', some: '–', no: '×' };
 const markLabel: Record<string, string> = { yes: 'Yes', some: 'Partly', no: 'No' };
@@ -51,7 +52,7 @@ const journey = [
   { id: 'compare', label: 'Compare' },
   { id: 'week', label: 'Your week' },
   { id: 'subjects', label: 'Subjects' },
-  { id: 'teachers', label: 'Your teachers' },
+  { id: 'teachers', label: 'Your guides' },
   { id: 'stability', label: 'About bina' },
   { id: 'worries', label: 'FAQs' },
 ];
@@ -371,53 +372,40 @@ const journey = [
     </div>
   </section>
 
-  <!-- 4. TEACHERS -->
+  <!-- 4. LOCAL GUIDES: what the guides do (Akis, 2026-12-07), not a before/after against the families' teachers.
+       Guides support, guide, organize and are there all day; never describe them as teaching the classes. -->
   <section id="teachers" class="theme-lagoon journey-anchor py-16 sm:py-24">
     <div class="mx-auto max-w-5xl px-5">
-      <p class="eyebrow-bina mb-4">For the teachers you love</p>
-      <h2 class="text-title-xl sm:text-title-3xl mb-4 max-w-4xl">Great local educators get to spend their day on what made them great</h2>
-      <p class="max-w-3xl mb-10">
-        <BrandText text="bina's subject teachers take on lesson planning for every subject. Local educators lead the hands-on, outdoor and community side, and know every child." />
-      </p>
+      <p class="eyebrow-bina mb-4">{tg.eyebrow}</p>
+      <h2 class="text-title-xl sm:text-title-3xl mb-4 max-w-4xl">{tg.title}</h2>
+      <p class="max-w-3xl mb-10"><BrandText text={tg.intro} /></p>
 
-      <div class="overflow-x-auto mb-14">
-        <table class="w-full min-w-[36rem] text-left text-body-lg">
-          <thead>
-            <tr class="border-b-2 border-line">
-              <th class="label-bina py-3 pr-4 w-[22%]"></th>
-              <th class="label-bina py-3 pr-4">At a small private school today</th>
-              <th class="label-bina py-3"><BrandText text="As a bina local educator" /></th>
-            </tr>
-          </thead>
-          <tbody>
-            {d.teacher.rows.map((t) => (
-              <tr class="border-b border-line align-top">
-                <td class="py-4 pr-4 font-bold">{t.topic}</td>
-                <td class="py-4 pr-4">{t.before}</td>
-                <td class="py-4"><BrandText text={t.after} /></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-14">
+        {tg.roles.map((x) => (
+          <li class="card-bina-solid p-6">
+            <p class="text-title-sm text-hl mb-2">{x.verb}</p>
+            <p class="text-body-lg"><BrandText text={x.text} /></p>
+          </li>
+        ))}
+      </ul>
 
-      <h3 class="text-title-lg sm:text-title-2xl mb-6">A local educator's day</h3>
-      <ol class="space-y-4 mb-14 max-w-3xl">
-        {d.teacher.day.map((s) => (
-          <li class="grid grid-cols-[7rem_1fr] gap-4 border-b border-line pb-4">
-            <span class="font-bold">{s.time}</span>
-            <span class="text-body-lg"><BrandText text={s.what} /></span>
+      <h3 class="text-title-lg sm:text-title-2xl mb-6">A guide's day</h3>
+      <ol class="mb-14 max-w-3xl">
+        {tg.day.map((x) => (
+          <li class="grid grid-cols-[5.5rem_1fr] gap-4 border-b border-line py-4">
+            <span class="text-title-sm">{x.time}</span>
+            <span class="text-body-lg"><BrandText text={x.what} /></span>
           </li>
         ))}
       </ol>
 
       <div class="card-bina-solid p-6 sm:p-10">
         <p class="label-bina text-hl mb-3">An open door</p>
-        <h3 class="text-title-lg sm:text-title-2xl mb-4"><BrandText text="Could your teachers work with bina? We're open to exploring it." /></h3>
+        <h3 class="text-title-lg sm:text-title-2xl mb-4"><BrandText text="Your teachers as your children's guides: let's explore it together" /></h3>
         <p class="text-body-lg mb-3">
-          <BrandText text="bina hasn't done this before, and we won't pretend otherwise. But we'd like to sit down with your families and your educators to see what a local role could look like: what they need, what your community needs, and how to make it last." />
+          <BrandText text="bina brings the accredited curriculum, the live classes and a whole school behind them. Your educators bring what no one else can: the children they already know. With your families, we'd explore what the role could look like: what your educators need, what your community needs, and how to make it last." />
         </p>
-        <p class="text-body-lg">Nothing here is an offer of employment. It's an invitation to talk.</p>
+        <p class="text-body-lg font-bold">The first step is a conversation with your families and your educators.</p>
       </div>
     </div>
   </section>

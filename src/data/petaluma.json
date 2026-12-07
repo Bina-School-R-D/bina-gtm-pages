@@ -691,57 +691,60 @@
     }
   ],
   "teacher": {
-    "rows": [
+    "_note": "What the local guides do (Akis, 2026-12-07): present the role, not a before/after against the families' current teachers. Guides support, guide, organize and are there all day; they never teach the live classes (describe them as guides only). The day follows schedule.ages.",
+    "eyebrow": "Your local guides",
+    "title": "Local guides support, organize and are there for your children all day",
+    "intro": "A guide your families know stays with the group from pickup to home, so every child has a familiar face all day.",
+    "roles": [
       {
-        "topic": "Who plans academics",
-        "before": "One teacher plans every subject for two combined grades",
-        "after": "bina's subject teachers plan and teach reading, math, science and more, live"
+        "verb": "Support",
+        "text": "Settle each child into their live classes, keep the room calm and run the breaks between them."
       },
       {
-        "topic": "Class makeup",
-        "before": "Whoever is left in two grades, sometimes five children",
-        "after": "Academics: age and level matched online. Local experiences: a mixed-age group the guide knows well"
+        "verb": "Guide",
+        "text": "Lead the group out into Petaluma every afternoon: the farm, the studio, the library, the park."
       },
       {
-        "topic": "What they spend the day on",
-        "before": "Lesson plans, grading, covering gaps when specialists are cut",
-        "after": "Guiding the group through the day: experiences in town, breaks, lunch, community, and knowing each child"
+        "verb": "Organize",
+        "text": "Run the day: pickup, morning sport, lunch, outings and getting everyone home on time."
       },
       {
-        "topic": "Partnership",
-        "before": "Mostly alone in the classroom",
-        "after": "Works with each child's bina teachers on one shared learning plan"
-      },
-      {
-        "topic": "Stability",
-        "before": "Depends on one school's budget and enrollment",
-        "after": "To be explored together. This would be new for bina too"
+        "verb": "Be there",
+        "text": "Know every child, and stay in touch with you and with each child's bina teachers."
       }
     ],
     "day": [
       {
-        "time": "Morning",
-        "what": "Opens the learning room and welcomes the group"
+        "time": "8:00",
+        "what": "Meets the children at pickup"
       },
       {
-        "time": "Classes",
-        "what": "Children join their bina live classes; the guide keeps the room calm and runs movement breaks"
+        "time": "8:15",
+        "what": "Takes the group to the morning's sport, and joins in"
       },
       {
-        "time": "Midday",
-        "what": "Takes the group out to the day's experience: studio, field, farm or stage, mixed ages"
+        "time": "9:00",
+        "what": "Settles everyone into their live classes, keeps the room calm and runs the breaks"
       },
       {
-        "time": "Lunch",
+        "time": "12:00",
         "what": "Lunch and play outside with the group"
       },
       {
-        "time": "End of day",
-        "what": "Hands each child back to their family, or stays on until 5:00"
+        "time": "12:45",
+        "what": "Back at the learning room for the afternoon's classes, there for any child who needs them"
+      },
+      {
+        "time": "2:00",
+        "what": "Takes the group out to the day's experience in Petaluma"
+      },
+      {
+        "time": "3:00",
+        "what": "Sees each child home, or stays on with clubs and care until 5:00"
       },
       {
         "time": "Weekly",
-        "what": "Check-in with each child's bina teachers"
+        "what": "Checks in with each child's bina teachers"
       }
     ]
   },
