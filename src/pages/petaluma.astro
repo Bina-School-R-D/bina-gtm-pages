@@ -7,7 +7,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import BrandText from '../components/BrandText.astro';
 import { CTA } from '../lib/esa-states.js';
 import d from '../data/petaluma.json';
-import { accreditations } from '../lib/local.js'; // the /local accreditation band, same data (Akis, 2026-12-07)
+import { accreditations } from '../lib/local.js';
+import pmap from '../data/petaluma-map.json'; // the learning-room ideas map (OpenStreetMap data, built 2026-12-08) // the /local accreditation band, same data (Akis, 2026-12-07)
 
 const r = d.binaResults;
 const tenureMax = Math.max(...r.tenure.rows.map((t) => t.value)); // longest bar fills the row; zero baseline stays
@@ -44,6 +45,34 @@ const curveCharts = r.curves.subjects.map((s) => {
 const ct = d.compareTable;
 const tg = d.teacher; // the local guides section
 const sj = d.subjects; // the Subjects section, pulled from the Toronto /local level cards
+// The sample week as a real calendar (Akis, 2026-12-08): 8:00–5:30 in 5-minute grid rows, one column per weekday.
+// Row 1 is the day header, so 8:00 is row 2. Times come from the model day (`schedule.ages[].day`).
+const CAL_START = 8, CAL_END = 17;
+const calRow = (t: string) => { const [h, m] = t.split(':').map(Number); return (h - CAL_START) * 12 + m / 5 + 2; };
+const calHours = Array.from({ length: CAL_END - CAL_START + 1 }, (_, i) => CAL_START + i);
+const hourLabel = (h: number) => `${h > 12 ? h - 12 : h} ${h >= 12 ? 'PM' : 'AM'}`;
+// 'ride-optional' = the 5:00 bus for kids who stayed for clubs: dashed like the clubs, with the bus icon.
+type CalEvent = { from: string; to: string; kind: 'ride' | 'ride-optional' | 'class' | 'out' | 'optional'; title: string; where?: string; url?: string };
+const weekEvents = (age: (typeof d.schedule.ages)[number], wd: (typeof d.schedule.ages)[number]['week'][number]): CalEvent[] => {
+  const t = (time: string) => age.day.find((x) => x.time === time)?.title ?? '';
+  return [
+    // The pickup bus runs 8:00–8:20 (Akis, 2026-12-08).
+    { from: '8:00', to: '8:20', kind: 'ride', title: 'Pickup, 8:00–8:20' },
+    { from: '8:20', to: '9:00', kind: 'out', title: wd.move },
+    { from: '12:00', to: '12:45', kind: 'out', title: t('12:00') },
+    { from: '12:45', to: '14:00', kind: 'class', title: t('12:45') },
+    // Classes run straight into the afternoon activity; the bus comes at 3:00 for those going home, the rest stay
+    // for clubs (Akis, 2026-12-08). The place shows by name only (the street is behind the link) so it fits the block.
+    { from: '14:00', to: '15:00', kind: 'out', title: wd.what, where: wd.where.split(',')[0], url: wd.url },
+    { from: '15:00', to: '15:30', kind: 'ride', title: 'Bus home, or stay for clubs' },
+    { from: '15:30', to: '17:00', kind: 'optional', title: 'Clubs and care' },
+    { from: '17:00', to: '17:30', kind: 'ride-optional', title: 'Bus home, 5:00' },
+  ];
+};
+// The morning live classes are the same every weekday, so they show as one block across Mon–Fri, with the
+// learning-room ideas as tags inside it, once instead of five times (Akis, 2026-12-08).
+const morningClasses = { from: '9:00', to: '12:00' };
+const clock = (t: string) => { const [h, m] = t.split(':').map(Number); return `${h > 12 ? h - 12 : h}:${String(m).padStart(2, '0')}`; };
 const markSymbol: Record<string, string> = { yes: '✓', some: '–', no: '×' };
 const markLabel: Record<string, string> = { yes: 'Yes', some: 'Partly', no: 'No' };
 // The journey bar: the page's sections, in page order (Akis, 2026-12-07). The closing CTA isn't a step.
@@ -63,16 +92,16 @@ const journey = [
   description="For Petaluma families planning next school year: bina's results, a week in Petaluma, local school comparisons and sources."
   noindex={true}
   flushFooter={true}
+  legalFooter={true}
 >
-  <!-- JOURNEY BAR: sticks under the main nav; the lagoon line fills up to the step you're reading. -->
-  <nav class="journey theme-black sticky top-20 z-40 border-t border-line" aria-label="Your journey through this page">
+  <!-- JOURNEY STEPS: inside the main nav, between the logo and the CTA; no second bar and no connecting lines
+       (Akis, 2026-12-08). Every name always shows; the current one is highlighted. Phones hide the steps. -->
+  <nav slot="nav-center" class="journey min-w-0" aria-label="Your journey through this page">
     <div class="journey-scroll overflow-x-auto">
-      <ol class="journey-row relative mx-auto flex min-w-max max-w-5xl items-center justify-between gap-6 px-5 py-3">
-        <span class="journey-track" aria-hidden="true"></span>
-        <span class="journey-fill" aria-hidden="true"></span>
+      <ol class="journey-row flex min-w-max items-center gap-1">
         {journey.map((j, i) => (
-          <li class="relative">
-            <a href={`#${j.id}`} data-step={j.id} data-state="next" class="journey-step no-underline flex items-center gap-2 rounded-full py-1 pl-1 pr-4 font-display text-body-lg font-semibold whitespace-nowrap">
+          <li>
+            <a href={`#${j.id}`} data-step={j.id} data-state="next" class="journey-step no-underline flex items-center gap-2 rounded-full p-1 font-display text-body-lg font-semibold whitespace-nowrap">
               <span class="journey-badge grid h-7 w-7 flex-none place-items-center rounded-full text-body-md font-bold"><span class="journey-num">{i + 1}</span><span class="journey-check" aria-hidden="true">✓</span></span>
               <span class="journey-label">{j.label}</span>
             </a>
@@ -116,27 +145,40 @@ const journey = [
     </div>
   </section>
 
-  <!-- 1. WHY BINA: the five reasons, in Akis's order, titles only (2026-12-07); the academic proof sits in an expander. -->
+  <!-- 1. WHY BINA: the five reasons, in Akis's order, titles only (2026-12-07). Lagoon cards with the main site's value-card
+       cut-outs, floating gently (Akis, 2026-12-08), so they read apart from the mint stat cards below. The academic
+       results are open under them, no expander (Akis, 2026-12-08). -->
   <section id="why" class="theme-base journey-anchor py-16 sm:py-24">
     <div class="mx-auto max-w-5xl px-5">
       <h2 class="text-title-xl sm:text-title-3xl mb-10 max-w-4xl">
         <BrandText text="What bina offers to Petaluma families" />
       </h2>
-      <ol class="grid gap-3 lg:grid-cols-5 mb-10">
+      <ol class="pillar-list grid gap-3 sm:grid-cols-2 lg:grid-cols-5 mb-16">
         {d.pillars.map((p, i) => (
-          <li class="card-bina-mint p-5 lg:p-6 flex items-center gap-4 lg:flex-col lg:items-start">
-            <span class="grid h-9 w-9 flex-none place-items-center rounded-full bg-deep-ocean text-mint font-bold">{i + 1}</span>
-            <p class="text-title-sm text-hl"><BrandText text={p.title} /></p>
+          <li class:list={['pillar flex flex-col overflow-hidden rounded-lg bg-lagoon text-black', i === d.pillars.length - 1 && 'sm:col-span-2 lg:col-span-1']} style={`--i:${i}`}>
+            <span class="flex items-center gap-3 p-5 lg:flex-col lg:items-start lg:p-6">
+              <span class="grid h-9 w-9 flex-none place-items-center rounded-full bg-black text-lagoon font-bold">{i + 1}</span>
+              <span class="text-title-sm"><BrandText text={p.title} /></span>
+            </span>
+            <!-- The art sits on the card's bottom edge with no padding: flat-cut images run edge to edge. -->
+            <span class:list={['pillar-art mt-auto flex h-40 items-end justify-center lg:h-44', p.bleed && 'pillar-bleed']} aria-hidden="true">
+              <img
+                src={p.image}
+                alt=""
+                width={p.width}
+                height={p.height}
+                loading="lazy"
+                decoding="async"
+                class:list={['block h-full w-full', p.cover ? 'object-cover' : 'object-contain object-bottom']}
+                style={p.focus ? `object-position:${p.focus}` : undefined}
+              />
+            </span>
           </li>
         ))}
       </ol>
 
-      <details class="group border-b border-line">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
-          <span class="text-title-sm font-medium">See the academic results</span>
-          <span class="text-title-lg text-hl group-open:rotate-45 transition-transform">+</span>
-        </summary>
-        <div class="pb-8">
+      <div>
+          <h3 class="text-title-lg sm:text-title-2xl mb-3 max-w-3xl">Our academic results</h3>
           <p class="text-body-lg mb-6 max-w-3xl">
             Measured with Renaissance STAR, the independent test used by <a href={r.starReach.url}>{r.starReach.text}</a>.
           </p>
@@ -201,8 +243,7 @@ const journey = [
           <p class="text-body-lg text-hl">
             * Source: <a href={r.source.url}>{r.source.name}</a>. About the test: <a href={r.starInfo.url}>{r.starInfo.name}</a>.
           </p>
-        </div>
-      </details>
+      </div>
     </div>
   </section>
 
@@ -256,15 +297,30 @@ const journey = [
     </div>
   </section>
 
-  <!-- 3. YOUR WEEK: a model day + week per age group (blended only; Akis + Noam, 2026-12-07). Pickup at the top,
-       home at the bottom: nobody should picture driving between places. Morning movement, the live-class block,
-       then the day's Petaluma experience, all inside the families' current 8:00–3:00 day with care to 5:00. -->
+  <!-- GALLERY: just photos, no text on them (Akis, 2026-12-08): student work, family meetups and class moments in a
+       mixed-size mosaic (big, tall, wide and small tiles; see _layout in petaluma.json). Tiles rise in on scroll; the
+       photo zooms gently on hover. No scrollbars. Deep ocean breaks the mint comparison from the dark week. -->
+  <section class="gallery theme-deep-ocean relative overflow-hidden py-16 sm:py-24">
+    <img src="/images/petaluma/deco/swallow-cap.webp" alt="" width="384" height="209" loading="lazy" decoding="async" class="gallery-bird" aria-hidden="true" />
+    <div class="relative mx-auto max-w-5xl px-5">
+      <h2 class="text-title-xl sm:text-title-3xl mb-10 max-w-3xl"><BrandText text={d.gallery.title} /></h2>
+      <ul class="pillar-list gallery-mosaic">
+        {d.gallery.items.map((g, i) => (
+          <li class:list={['pillar gallery-tile', g.size && `gallery-${g.size}`]} style={`--i:${i % 8}`}>
+            <img src={g.image} alt={g.alt} width={g.width} height={g.height} loading="lazy" decoding="async" class="gallery-img" style={g.focus ? `object-position:${g.focus}` : undefined} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. YOUR WEEK: one week calendar per age group, switched by the grade tabs (blended only; Akis + Noam,
+       2026-12-07; calendar only since 2026-12-08). Bus pickup, morning movement, the live-class blocks, then the day's
+       Petaluma experience, inside the families' current 8:00–3:00 day; bus home at 3:00, or clubs and the 5:00 bus. -->
   <section id="week" class="theme-base journey-anchor py-16 sm:py-24">
     <div class="mx-auto max-w-5xl px-5">
-      <!-- The heading follows the selected grade tab (Akis, 2026-12-07). -->
-      {d.schedule.ages.map((a, i) => (
-        <h2 class="week-title text-title-xl sm:text-title-3xl mb-8 max-w-4xl" data-week={a.id} hidden={i !== 0}>A school day, {a.label}</h2>
-      ))}
+      <!-- One heading for both grade tabs (Akis, 2026-12-08). -->
+      <h2 class="text-title-xl sm:text-title-3xl mb-8 max-w-4xl">A school day</h2>
 
       <div class="flex flex-wrap gap-3 mb-10">
         <div class="flex flex-wrap gap-3" role="tablist" aria-label="Your child's grade">
@@ -285,32 +341,75 @@ const journey = [
       </div>
       {d.schedule.ages.map((a, i) => (
         <div id={`panel-${a.id}`} role="tabpanel" aria-labelledby={`tab-${a.id}`} class="week-panel" hidden={i !== 0}>
-          <ol class="mb-14 max-w-3xl">
-            {a.day.map((s, k) => (
-              <li class:list={['day-row border-b border-line py-4', (s.optional || a.day[k + 1]?.optional) && 'day-row-optional']}>
-                <span class="text-title-sm text-hl">{s.time}</span>
-                <span>
-                  <span class="flex flex-wrap items-center gap-3 mb-1">
-                    <span class="text-title-sm">{s.title}</span>
+          <!-- The calendar is the whole section now (Akis, 2026-12-08): the hour-by-hour list was removed, and each
+               grade tab shows its own week. A week view like a real calendar: hour labels 8 AM–5 PM, a column per
+               weekday, each block as tall as it lasts. Phones scroll it sideways with the hours pinned on the left. -->
+          <div class="cal-scroll overflow-x-auto overflow-y-hidden">
+            <div class="cal" role="table" aria-label={`A sample week in Petaluma, ${a.label}`}>
+              <span class="cal-corner" aria-hidden="true"></span>
+              {a.week.map((wd, c) => (
+                <span class="cal-day text-title-sm" role="columnheader" style={`grid-column:${c + 2}`}>{wd.day}</span>
+              ))}
+              {calHours.map((h) => (
+                <span class="cal-hour text-label" aria-hidden="true" style={`grid-row:${calRow(`${h}:00`)}`}>{hourLabel(h)}</span>
+              ))}
+              <div
+                role="cell"
+                class="cal-event cal-class cal-span"
+                style={`grid-column:2 / -1;grid-row:${calRow(morningClasses.from)}/${calRow(morningClasses.to)}`}
+              >
+                <span class="sr-only">Monday to Friday {clock(morningClasses.from)}–{clock(morningClasses.to)}: </span>
+                <div class="cal-span-text">
+                  <span class="cal-title">{a.day.find((x) => x.time === '9:00')?.title}, Monday to Friday</span>
+                  <span class="cal-ideas-label">
+                    <svg class="cal-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+                    {d.schedule.classroomIdeas.label}
                   </span>
-                  <span class="text-body-lg block"><BrandText text={s.what} /></span>
-                </span>
-              </li>
-            ))}
-          </ol>
-
-          <h3 class="text-title-lg sm:text-title-2xl mb-6">A sample week in Petaluma</h3>
-          <!-- Each card spans 4 rows of one shared grid (subgrid), so day, morning, title and link line up
-               across the cards in a row however the text wraps (Akis, 2026-12-07). -->
-          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {a.week.map((day) => (
-              <div class="card-bina-solid p-5 row-span-4 grid grid-rows-subgrid gap-y-3">
-                <p class="label-bina">{day.day}</p>
-                <p class="text-body-lg">Morning: {day.move}</p>
-                <p class="text-title-sm">{day.what}</p>
-                <p class="text-body-lg"><a href={day.url} target="_blank" rel="noopener">{day.where}</a></p>
+                  <span class="sr-only">{d.schedule.classroomIdeas.places.map((p) => p.name).join(', ')}, {d.schedule.classroomIdeas.more}.</span>
+                </div>
+                <!-- The ideas on a simple map of Petaluma (Akis, 2026-12-08): OpenStreetMap roads, the river and 101,
+                     drawn in the card's own colors; the labels are HTML so they stay 16px at any size. -->
+                <div class="cal-map" aria-hidden="true">
+                  <svg viewBox={`0 0 ${pmap.width} ${pmap.height}`} preserveAspectRatio="none" class="cal-map-lines">
+                    <path d={pmap.paths.roads} fill="none" stroke="#000000" stroke-width="1" vector-effect="non-scaling-stroke" />
+                    <path d={pmap.paths.highway} fill="none" stroke="#000000" stroke-width="4" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+                    <path d={pmap.paths.river} fill="none" stroke="#025EB9" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+                  </svg>
+                  {pmap.labels.river && <span class="cal-map-river" style={`left:${pmap.labels.river[0]}%;top:${pmap.labels.river[1]}%`}>Petaluma River</span>}
+                  {pmap.labels.highway && <span class="cal-map-hwy" style={`left:${pmap.labels.highway[0]}%;top:${pmap.labels.highway[1]}%`}>101</span>}
+                  {pmap.pins.map((p) => (
+                    <span class:list={['cal-map-pin', `cal-map-pin-${p.side}`]} style={`left:${p.xy[0]}%;top:${p.xy[1]}%`}>
+                      <span class="cal-map-dot"></span>
+                      <span class="cal-map-label">{p.name}</span>
+                    </span>
+                  ))}
+                  <span class="cal-map-credit">{pmap.attribution}</span>
+                </div>
               </div>
-            ))}
+              {a.week.map((wd, c) =>
+                weekEvents(a, wd).map((e) => (
+                  <div
+                    role="cell"
+                    class:list={['cal-event', `cal-${e.kind}`]}
+                    style={`grid-column:${c + 2};grid-row:${calRow(e.from)}/${calRow(e.to)}`}
+                  >
+                    <span class="sr-only">{wd.day} {clock(e.from)}–{clock(e.to)}: </span>
+                    {(e.kind === 'ride' || e.kind === 'ride-optional') && (
+                      <svg class="cal-bus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v11"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="M3 17h18v2H3z"/><circle cx="7.5" cy="19.5" r="1.5"/><circle cx="16.5" cy="19.5" r="1.5"/><path d="M7 14h1M16 14h1"/></svg>
+                    )}
+                    <span class:list={['cal-title', e.url && 'cal-two-lines']}>{e.title}</span>
+                    {e.url && (
+                      // The 2:00 activity: title and place each get two lines in every card, so the cards line up
+                      // across the week; the place carries a pin (Akis, 2026-12-08).
+                      <span class="cal-place">
+                        <svg class="cal-place-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+                        <a href={e.url} target="_blank" rel="noopener" class="cal-two-lines">{e.where}</a>
+                      </span>
+                    )}
+                  </div>
+                ))
+              )}
+            </div>
           </div>
         </div>
       ))}
@@ -333,9 +432,12 @@ const journey = [
       </ul>
       <p class="text-body-lg text-hl mb-12">* {sj.note}</p>
 
-      <div class="grid gap-4 md:grid-cols-2 mb-10">
-        {sj.levels.map((l) => (
-          <div class="card-bina-solid p-6 sm:p-8">
+      <!-- Level cards end in a main-site cut-out on the bottom edge, no padding around it, like the Why bina and guides
+           cards (Akis, 2026-12-08). -->
+      <div class="pillar-list grid gap-4 md:grid-cols-2 mb-10">
+        {sj.levels.map((l, i) => (
+          <div class="pillar card-bina-solid flex flex-col overflow-hidden" style={`--i:${i}`}>
+            <div class="p-6 pb-4 sm:p-8 sm:pb-4">
             <p class="label-bina mb-2">{l.title}</p>
             <h3 class="text-title-lg sm:text-title-2xl mb-2">{l.grades}</h3>
             <p class="text-title-sm mb-6">{l.classSize}</p>
@@ -345,6 +447,10 @@ const journey = [
                 <li class="flex items-start gap-3"><span class="mt-[0.55em] h-1.5 w-1.5 flex-none rounded-full bg-mint" aria-hidden="true"></span><span>{x}</span></li>
               ))}
             </ul>
+            </div>
+            <span class="pillar-art pillar-bleed mt-auto flex h-56 items-end justify-center sm:h-64" aria-hidden="true">
+              <img src={l.image} alt="" width={l.width} height={l.height} loading="lazy" decoding="async" class="block h-full w-full object-contain object-bottom" />
+            </span>
           </div>
         ))}
       </div>
@@ -382,11 +488,19 @@ const journey = [
       <h2 class="text-title-xl sm:text-title-3xl mb-4 max-w-4xl">{tg.title}</h2>
       <p class="max-w-3xl mb-10"><BrandText text={tg.intro} /></p>
 
-      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-14">
-        {tg.roles.map((x) => (
-          <li class="card-bina-solid p-6">
-            <p class="text-title-sm text-hl mb-2">{x.verb}</p>
-            <p class="text-body-lg"><BrandText text={x.text} /></p>
+      <!-- Each role card carries a main-site cut-out on its bottom edge, the same treatment as the Why bina cards
+           (rise in on scroll, gentle float, no padding around the art, only around the text; Akis, 2026-12-08). Black cards: the
+           cut-outs are made for dark. -->
+      <ul class="pillar-list grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-14">
+        {tg.roles.map((x, i) => (
+          <li class="pillar card-bina-solid flex flex-col overflow-hidden" style={`--i:${i}`}>
+            <span class="block p-6 pb-4">
+              <span class="block text-title-sm text-hl mb-2">{x.verb}</span>
+              <span class="block text-body-lg"><BrandText text={x.text} /></span>
+            </span>
+            <span class:list={['pillar-art mt-auto flex h-40 items-end justify-center', x.bleed && 'pillar-bleed']} aria-hidden="true">
+              <img src={x.image} alt="" width={x.width} height={x.height} loading="lazy" decoding="async" class="block h-full w-full object-contain object-bottom" />
+            </span>
           </li>
         ))}
       </ul>
@@ -483,7 +597,7 @@ const journey = [
   <section id="worries" class="theme-mint journey-anchor py-16 sm:py-24">
     <div class="mx-auto max-w-5xl px-5">
       <h2 class="text-title-xl sm:text-title-3xl mb-4 max-w-4xl">
-        <BrandText text="Everything that can go wrong at a small school, and how bina is built so it doesn't happen to your family" />
+        <BrandText text="Frequently asked questions" />
       </h2>
       <p class="max-w-3xl mb-8">Tap any line to see the worry behind it and how bina answers it.</p>
       <div>
@@ -503,16 +617,15 @@ const journey = [
     </div>
   </section>
 
-  <!-- CLOSING CTA -->
+  <!-- CLOSING CTA: repeats the hero line (Akis, 2026-12-08); one button. -->
   <section class="theme-base py-16 sm:py-24">
     <div class="mx-auto max-w-5xl px-5">
       <div id="talk" class="theme-tangerine rounded-lg px-6 py-12 sm:px-12 sm:py-16 text-center">
-        <h2 class="cta-title text-title-xl sm:text-title-3xl">Let's design this with your families</h2>
+        <h2 class="cta-title text-title-xl sm:text-title-3xl">Keep your kids in Petaluma. Give them a world-class school.</h2>
         <p class="cta-copy">
           <BrandText text="Bring your questions, your teachers and your ideas. We'll come to you, meet your community, and build the week together." />
         </p>
         <div class="cta-actions">
-          <a href="https://thebinaschool.com/student-results" class="btn-bina-secondary">See full results</a>
           <a href={CTA} class="btn-bina">Talk to bina</a>
         </div>
       </div>
@@ -523,9 +636,46 @@ const journey = [
 <style>
   .week-panel[hidden] { display: none; }
   /* Model day: time left, step right (same at every width). */
-  .day-row { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; align-items: baseline; }
   /* The optional 5:00 pickup: dotted lines around it, so scanners see it's an option, not the default. */
-  .day-row-optional { border-bottom-style: dashed; border-bottom-width: 2px; }
+  /* Sample-week calendar. 28px per quarter hour in 5-minute rows: 8:00–5:30 is 114 rows (the last bus leaves at 5:00). Mint = live classes, lagoon = out in
+     Petaluma, dashed mint = optional; no hour lines: the blocks themselves make the rows (Akis, 2026-12-08); rides (pickup 8:00–8:20, the bus home at 3:00) are sky blue with a bus icon (the 3:00 'Home' line was removed, Akis 2026-12-08). */
+  .cal { display: grid; grid-template-columns: 4rem repeat(5, minmax(9rem, 1fr)); grid-template-rows: auto repeat(114, calc(1.75rem / 3)) 1rem; min-width: 52rem; position: relative; }
+  .cal-corner { grid-column: 1; grid-row: 1; }
+  .cal-day { grid-row: 1; padding: 0 0.375rem 0.75rem; }
+  .cal-hour { grid-column: 1; transform: translateY(-0.55rem); padding-right: 0.5rem; position: sticky; left: 0; z-index: 2; background-color: var(--color-primary-base); align-self: start; }
+  .cal-event { z-index: 1; margin: 2px 4px; border-radius: 8px; padding: 0.25rem 0.5rem; overflow: hidden; display: flex; flex-direction: column; gap: 0.125rem; font-size: 1rem; line-height: 1.25; }
+  .cal-title { font-weight: 600; }
+  /* Exactly two lines, reserved even when the text is shorter, so titles and places line up across the week. */
+  .cal-two-lines { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; min-height: 2.5em; }
+  .cal-place { display: flex; align-items: flex-start; gap: 0.25rem; margin-top: 0.25rem; }
+  .cal-place-pin { width: 1.125rem; height: 1.125rem; flex: none; margin-top: 0.0625rem; }
+  /* The Mon–Fri morning block: title, then the learning-room ideas as deep ocean tags (deep ocean + mint is the
+     mint card's own badge pairing). Ideas, not booked places: names only, no links or addresses. */
+  .cal-span { padding: 1rem 1.25rem; flex-direction: row; align-items: center; gap: 1.5rem; }
+  .cal-span-text { display: flex; flex-direction: column; gap: 0.5rem; flex: 1; min-width: 0; max-width: 20rem; }
+  /* The map: lines fade out at the edges (mask), pins are deep ocean dots with deep ocean / mint name tags. */
+  .cal-map { position: relative; flex: none; height: 100%; aspect-ratio: 520 / 360; margin-left: auto; }
+  .cal-map-lines { position: absolute; inset: 0; width: 100%; height: 100%;
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%);
+    mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%); }
+  .cal-map-pin { position: absolute; display: flex; align-items: center; gap: 0.375rem; transform: translateY(-50%); white-space: nowrap; }
+  .cal-map-pin-right { transform: translate(-0.5rem, -50%); }
+  .cal-map-pin-left { flex-direction: row-reverse; transform: translate(calc(-100% + 0.5rem), -50%); }
+  .cal-map-dot { width: 1rem; height: 1rem; border-radius: 9999px; background-color: var(--color-deep-ocean); box-shadow: 0 0 0 3px var(--color-mint); flex: none; }
+  .cal-map-label { border-radius: 9999px; padding: 0.25rem 0.75rem; background-color: var(--color-deep-ocean); color: var(--color-mint); font-weight: 600; }
+  .cal-map-river { position: absolute; transform: translate(calc(-100% - 0.75rem), -50%); color: var(--color-deep-ocean); font-weight: 600; white-space: nowrap; }
+  .cal-map-hwy { position: absolute; transform: translate(-50%, -50%); border-radius: 8px; padding: 0 0.5rem; background-color: var(--color-black); color: var(--color-mint); font-weight: 700; }
+  .cal-map-credit { position: absolute; right: 0; bottom: -0.25rem; font-size: 0.875rem; }
+  .cal-ideas-label { display: inline-flex; align-items: center; gap: 0.375rem; margin-top: 0.25rem; }
+  .cal-pin { width: 1.25rem; height: 1.25rem; flex: none; }
+  .cal-class { background-color: var(--color-mint); color: var(--color-black); }
+  .cal-out { background-color: var(--color-lagoon); color: var(--color-black); }
+  .cal-optional { border: 2px dashed var(--color-mint); color: var(--color-mint); }
+  .cal-ride-optional { flex-direction: row; align-items: center; gap: 0.5rem; border: 2px dashed var(--color-mint); color: var(--color-mint); }
+  /* Rides (pickup, the drive out): sky blue with a school-bus icon (Akis, 2026-12-08). Sky blue is a fourth
+     color in this dark section; no color key (removed, Akis 2026-12-08): the blocks name themselves. */
+  .cal-ride { flex-direction: row; align-items: center; gap: 0.5rem; background-color: var(--color-sky-blue); color: var(--color-black); }
+  .cal-bus { width: 1.5rem; height: 1.5rem; flex: none; }
   /* Comparison table. Phones: each row is a block, cells stacked with their column name.
      From 640px: cells in a 2×2 grid. From 1024px: a real table row, column names in a sticky header. */
   .cx-head { display: none; }
@@ -542,7 +692,7 @@ const journey = [
   @media (min-width: 640px) { .cx-cells { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1024px) {
     .cx-head, .cx-row { display: grid; grid-template-columns: 12rem repeat(4, minmax(0, 1fr)); }
-    .cx-head { position: sticky; top: var(--journey-bottom, 140px); z-index: 10; background-color: var(--t-bg); }
+    .cx-head { position: sticky; top: var(--journey-bottom, 80px); z-index: 10; background-color: var(--t-bg); }
     .cx-head > * { padding: 1rem; border-bottom: 2px solid var(--t-line); }
     /* Three shared rows (logo · name · subline) via subgrid, so every column name sits on one line
        at the bottom of its row and every subline starts at the same height (Akis, 2026-12-08). */
@@ -562,10 +712,12 @@ const journey = [
     .cx-colname { display: none; }
   }
 
-  /* Journey bar: a mint track through the badge centres; the lagoon fill grows to the current step. */
-  .journey-track, .journey-fill { position: absolute; top: 50%; height: 2px; left: 2rem; pointer-events: none; }
-  .journey-track { right: 2rem; background-color: var(--color-mint); }
-  .journey-fill { width: 0; background-color: var(--color-lagoon); height: 4px; margin-top: -1px; transition: width 0.3s ease-out; }
+  /* Journey steps in the main nav: every name always shows; the step you're reading is highlighted
+     (Akis, 2026-12-08). When the row is wider than the space, it scrolls sideways and keeps the current step in
+     view. Phones (under 640px) hide the steps: the logo and CTA fill the bar. */
+  .journey { display: none; }
+  @media (min-width: 640px) { .journey { display: block; } }
+  .journey-label { padding-right: 0.625rem; }
   /* Three states, all black / mint / lagoon: steps ahead = mint badge with its number; steps read =
      lagoon badge with a check; the step you're on = the whole step filled lagoon (Akis, 2026-12-07). */
   .journey-step { position: relative; z-index: 1; background-color: var(--color-black); color: var(--color-mint); transition: background-color 0.2s ease-out, color 0.2s ease-out; }
@@ -577,29 +729,55 @@ const journey = [
   .journey-step[data-state='current'] { background-color: var(--color-lagoon); color: var(--color-black); }
   .journey-step[data-state='current'] .journey-badge { background-color: var(--color-black); color: var(--color-lagoon); }
   .journey-step:hover .journey-label { text-decoration: underline 3px; text-underline-offset: 0.25em; }
-  /* Sections land right under both sticky bars (main nav + journey bar; the script measures the bar). */
-  .journey-anchor { scroll-margin-top: var(--journey-bottom, 140px); }
+  /* Sections land right under the sticky main nav (80px). */
+  .journey-anchor { scroll-margin-top: var(--journey-bottom, 80px); }
   /* Score-curve labels: drawn at 640 units in a half-width card (~0.65x), so 22 units lands at 14px+ on desktop. */
   .curve-label { font-family: var(--font-display); font-weight: 700; font-size: 22px; fill: var(--color-mint); }
   .curve-label-may { fill: var(--color-lagoon); }
   @media (prefers-reduced-motion: reduce) { .journey-step { transition: none; } }
   .journey-scroll { scrollbar-width: none; }
   .journey-scroll::-webkit-scrollbar { display: none; }
-  @media (prefers-reduced-motion: reduce) { .journey-fill { transition: none; } }
+  /* Gallery mosaic: 2 columns on phones, 4 from 768px; big = 2×2, tall = 1×2, wide = 2×1, the rest 1×1; dense
+     placement fills every cell (see _layout in petaluma.json). */
+  .gallery-mosaic { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 9.5rem; grid-auto-flow: dense; gap: 0.75rem; }
+  @media (min-width: 768px) { .gallery-mosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 11rem; gap: 1rem; } }
+  .gallery-tile { position: relative; overflow: hidden; border-radius: 16px; }
+  .gallery-big { grid-column: span 2; grid-row: span 2; }
+  .gallery-wide { grid-column: span 2; }
+  .gallery-tall { grid-row: span 2; }
+  .gallery-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+  .gallery-tile:hover .gallery-img { transform: scale(1.05); }
+  @media (prefers-reduced-motion: reduce) { .gallery-img { transition: none; } .gallery-tile:hover .gallery-img { transform: none; } }
+  .gallery-bird { position: absolute; top: 2.5rem; right: max(1rem, calc(50% - 34rem)); width: 9rem; height: auto; animation: pillar-float 6s ease-in-out infinite; pointer-events: none; }
+  @media (max-width: 639px) { .gallery-bird { width: 6rem; top: 1rem; } }
+  @media (prefers-reduced-motion: reduce) { .gallery-bird { animation: none; } }
+  /* Why-bina cards: rise in one after another when the section scrolls in, then the art floats a few pixels. */
+  /* Hidden only once the script has armed the list, so the cards still show without JavaScript. */
+  .pillars-anim .pillar { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; transition-delay: calc(var(--i) * 90ms); }
+  .pillars-anim.pillars-in .pillar { opacity: 1; transform: none; }
+  .pillar-art img { animation: pillar-float 6s ease-in-out infinite; animation-delay: calc(var(--i) * -1.2s); }
+  /* Flat-cut art must keep touching the card edge, so it breathes (slow zoom from the bottom) instead of floating. */
+  .pillar-bleed img { transform-origin: 50% 100%; animation-name: pillar-breathe; animation-duration: 8s; }
+  @keyframes pillar-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @keyframes pillar-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+  @media (prefers-reduced-motion: reduce) {
+    .pillars-anim .pillar { opacity: 1; transform: none; transition: none; }
+    .pillar-art img { animation: none; }
+  }
   .week-tab[aria-selected='true'] { background-color: var(--color-lagoon); color: var(--color-black); border-color: var(--color-lagoon); }
 </style>
 
 <script>
-  // Journey bar: the current step is the last section whose top has passed under the two sticky bars.
+  // Journey steps: the current step is the last section whose top has passed under the sticky main nav.
   const steps = [...document.querySelectorAll<HTMLAnchorElement>('.journey-step')];
-  const fill = document.querySelector<HTMLElement>('.journey-fill');
   const scroller = document.querySelector<HTMLElement>('.journey-scroll');
   const targets = steps.map((s) => document.getElementById(s.dataset.step!)!);
-  const bar = document.querySelector<HTMLElement>('.journey')!;
+  const mainNav = document.querySelector<HTMLElement>('body > nav');
   let current = -2;
-  const measure = () => document.documentElement.style.setProperty('--journey-bottom', `${80 + bar.offsetHeight}px`);
+  const navHeight = () => mainNav?.offsetHeight ?? 80;
+  const measure = () => document.documentElement.style.setProperty('--journey-bottom', `${navHeight()}px`);
   const update = () => {
-    const line = 80 + bar.offsetHeight + 24;
+    const line = navHeight() + 24;
     let idx = -1;
     targets.forEach((t, i) => { if (t.getBoundingClientRect().top <= line) idx = i; });
     // At the very bottom the closing block may never reach the line: count it as reached.
@@ -610,11 +788,6 @@ const journey = [
       s.dataset.state = i < idx ? 'done' : i === idx ? 'current' : 'next';
       if (i === idx) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current');
     });
-    if (fill) {
-      const badge = idx >= 0 ? steps[idx].querySelector<HTMLElement>('.journey-badge') : null;
-      const row = fill.parentElement!.getBoundingClientRect();
-      fill.style.width = badge ? `${Math.max(badge.getBoundingClientRect().left + badge.offsetWidth / 2 - row.left - fill.offsetLeft, 0)}px` : '0px';
-    }
     if (idx >= 0 && scroller && scroller.scrollWidth > scroller.clientWidth) {
       const li = steps[idx].parentElement!;
       // Instant, not smooth: a smooth scroll here cancels the page's own smooth jump on phones.
@@ -628,15 +801,22 @@ const journey = [
   measure();
   update();
 
+  // Image cards (Why bina, the guides' roles) rise in once their list scrolls into view (CSS keeps them visible
+  // with reduced motion).
+  document.querySelectorAll<HTMLElement>('.pillar-list').forEach((list) => {
+    list.classList.add('pillars-anim');
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { list.classList.add('pillars-in'); io.disconnect(); }
+    }, { threshold: 0.2 });
+    io.observe(list);
+  });
+
   const tabs = document.querySelectorAll<HTMLButtonElement>('.week-tab');
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
       document.querySelectorAll<HTMLElement>('.week-panel').forEach((p) => {
         p.hidden = p.id !== `panel-${tab.dataset.tab}`;
-      });
-      document.querySelectorAll<HTMLElement>('.week-title').forEach((h) => {
-        h.hidden = h.dataset.week !== tab.dataset.tab;
       });
     });
   });
