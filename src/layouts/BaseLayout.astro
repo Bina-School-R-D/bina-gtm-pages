@@ -17,6 +17,8 @@ interface Props {
   bare?: boolean;
   /** With `bare`: keep the site footer (and the Follow-us rail) — /calendar, Zeyu 2026-11-10. */
   footer?: boolean;
+  /** Replace the site footer and the Follow-us rail with one legal line (copyright + Privacy) — /petaluma, Akis 2026-12-08. */
+  legalFooter?: boolean;
 }
 
 const {
@@ -28,6 +30,7 @@ const {
   flushFooter = false,
   bare = false,
   footer = false,
+  legalFooter = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -240,11 +243,13 @@ const socials = [
   </head>
   <body>
     {!bare && (
-    <nav class="theme-black sticky top-0 z-50 flex h-20 items-center justify-between px-5 sm:px-10">
-      <a href="https://thebinaschool.com" aria-label="bina — home">
+    <nav class="theme-black sticky top-0 z-50 flex h-20 items-center justify-between gap-4 px-5 sm:px-10">
+      <a href="https://thebinaschool.com" aria-label="bina — home" class="flex-none">
         <img src="/images/navbar-logo-2026.svg" alt="bina" width="147" height="62" class="h-9 w-auto" />
       </a>
-      <a href={ctaHref} class="btn-bina btn-sm">{ctaLabel}</a>
+      {/* Optional in-page navigation between the logo and the CTA (the /petaluma journey steps, Akis 2026-12-08). */}
+      {Astro.slots.has('nav-center') && <div class="flex min-w-0 flex-1 justify-center"><slot name="nav-center" /></div>}
+      <a href={ctaHref} class="btn-bina btn-sm flex-none">{ctaLabel}</a>
     </nav>
     )}
 
@@ -252,7 +257,17 @@ const socials = [
       <slot />
     </main>
 
-    {(!bare || footer) && (
+    {legalFooter && (
+    <!-- Legal-only footer: the copyright holder from thebinaschool.com/imprint, and the Privacy link. -->
+    <footer class:list={['theme-black py-6', flushFooter ? 'mt-0' : 'mt-20']}>
+      <div class="mx-auto flex max-w-5xl flex-wrap gap-x-6 gap-y-2 px-5 text-body-md">
+        <p>© {new Date().getFullYear()} <BrandText text="bina school, Inc." /></p>
+        <a href={`${M}/privacy`} class="footer-link font-semibold text-mint">Privacy</a>
+      </div>
+    </footer>
+    )}
+
+    {(!bare || footer) && !legalFooter && (
     <!-- Footer (Zeyu, 2026-11-06): the main site's grouped footer — tagline column, one column per
          group (2 on phones, 3 from 640px, tagline + 5 from 1024px), the legal links in one row above
          the peeking logo (no divider line), and the Follow-us rail. Black / mint / lagoon: mint

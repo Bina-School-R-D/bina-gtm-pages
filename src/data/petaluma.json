@@ -694,21 +694,35 @@
     "_note": "What the local guides do (Akis, 2026-12-07): present the role, not a before/after against the families' current teachers. Guides support, guide, organize and are there all day; they never teach the live classes (describe them as guides only). The day follows schedule.ages.",
     "title": "Local guides support, organize and are there for your children all day",
     "intro": "A guide your families know stays with the group from pickup to home, so every child has a familiar face all day.",
+    "_rolesImages": "Role images (Akis, 2026-12-08): thebinaschool.com cut-outs, trimmed and resized to 512px in public/images/petaluma/guides/. Support = /teachers why-teacher-and-kid; Guide = /teachers why-kids-and-igloo, cropped to the guide and kids (igloo dropped); Organize = /open-house isright-card1; Be there = /open-house whyfamilies-card1 (flat bottom edge, so `bleed`).",
     "roles": [
       {
         "verb": "Support",
+        "image": "/images/petaluma/guides/support.webp",
+        "width": 512,
+        "height": 294,
         "text": "Settle each child into their live classes, keep the room calm and run the breaks between them."
       },
       {
         "verb": "Guide",
+        "image": "/images/petaluma/guides/guide.webp",
+        "width": 512,
+        "height": 309,
         "text": "Lead the group out into Petaluma every afternoon: the farm, the studio, the library, the park."
       },
       {
         "verb": "Organize",
+        "image": "/images/petaluma/guides/organize.webp",
+        "width": 512,
+        "height": 290,
         "text": "Run the day: pickup, morning sport, lunch, outings and getting everyone home on time."
       },
       {
         "verb": "Be there",
+        "image": "/images/petaluma/guides/be-there.webp",
+        "width": 512,
+        "height": 347,
+        "bleed": true,
         "text": "Know every child, and stay in touch with you and with each child's bina teachers."
       }
     ],
@@ -764,9 +778,13 @@
       "Physical Education"
     ],
     "note": "Social Studies covers history, geography, civics and economics.",
+    "_levelsImages": "Level card images (Akis, 2026-12-08): the main site's hero cut-outs, children seen from behind; primary = thebinaschool.com/primary-school hero-kids, middle = /middle-school hero-teens-photo. Trimmed and resized in public/images/petaluma/levels/; flat bottom edge, so they sit flush on the card's bottom edge.",
     "levels": [
       {
         "title": "Primary school",
+        "image": "/images/petaluma/levels/primary.webp",
+        "width": 800,
+        "height": 566,
         "grades": "TK to 5th grade",
         "classSize": "4–8 children per class",
         "how": [
@@ -779,6 +797,9 @@
       },
       {
         "title": "Middle school",
+        "image": "/images/petaluma/levels/middle.webp",
+        "width": 640,
+        "height": 641,
         "grades": "6th to 8th grade",
         "classSize": "6–12 children per class",
         "how": [
@@ -829,6 +850,16 @@
   },
   "schedule": {
     "_note": "Model day + week per age group (Akis + Noam call, 2026-12-07): blended only, two age brackets matching the families' current TK–4 / 5–8 split; pickup at the top, home at the bottom so nobody pictures driving; morning movement before live classes (Noam), local experience after the 9:00–2:00 live block, inside the families' current 8:00–3:00 day with care to 5:00. Times are a model, nothing is booked.",
+    "classroomIdeas": {
+      "_note": "Where the 9:00–12:00 live classes could happen (Akis, 2026-12-08). Ideas, not booked places, so the calendar shows names only, no addresses or map links. Addresses kept here for reference.",
+      "label": "Where they could happen: a few ideas on the map, and more to choose with you",
+      "places": [
+        { "name": "Petaluma Library", "address": "Petaluma Branch, Sonoma County Library, 100 Fairground Dr, Petaluma, CA 94952 (OpenStreetMap, 2026-12-08)" },
+        { "name": "Petaluma Community Center", "address": "320 N McDowell Blvd, Petaluma, CA 94954" },
+        { "name": "Petaluma Arts Center", "address": "230 Lakeville St, Petaluma, CA 94952" }
+      ],
+      "more": "and more"
+    },
     "comingSoon": { "_note": "Shown after the grade tabs as a dashed, non-clickable label (Akis, 2026-12-07).", "label": "High school", "sub": "Ages 14–18", "when": "Launching 2027–28" },
     "ages": [
       {
@@ -1090,13 +1121,38 @@
     "/petaluma 'Our actual numbers' shows 2020–23 (13 · 24 · 43) as plain figures, but they are back-projections, not billing records (Stripe starts August 2023). Akis asked to drop the estimate marks on 2026-12-07. Replace with real enrollment counts if they exist.",
     "/petaluma 2026–27 bar: 260 now, 350 expected (Akis, 2026-12-07; he said 'kids'). The other years count families. Confirm 260/350 are families, or relabel the whole chart to students with student counts."
   ],
+  "_pillarsImages": "Pillar images (Akis, 2026-12-08): the thebinaschool.com homepage value-card cut-outs (public/images/landing/cards/*-512.webp, transparent), copied to public/images/petaluma/why/. Globe = card3-community, progress = card2-progress, local = card2-structure, guides = the thebinaschool.com/teachers hero group (images/teachers/hero/hero-teachers-group-1200.webp, resized to 512; Akis, 2026-12-08), community = card1-small-class-sizes. Kids are seen from behind or with faces covered, never alone. Every image sits on the card's bottom edge with no padding. `bleed: true` = the cut-out has a flat edge, so it zooms instead of floating (it must keep touching the edge); `cover: true` + `focus` fills the art box and keeps the subject in frame.",
   "pillars": [
-    { "title": "A global accredited curriculum" },
-    { "title": "Strong academics, and getting stronger" },
-    { "title": "A rich local experiences program" },
-    { "title": "Handpicked local teachers and guides" },
-    { "title": "Your parent community, your town" }
+    { "title": "A global accredited curriculum", "image": "/images/petaluma/why/curriculum-globe.webp", "width": 477, "height": 911 },
+    { "title": "Strong academics, and getting stronger", "image": "/images/petaluma/why/academics-progress.webp", "width": 512, "height": 512 },
+    { "title": "A rich local experiences program", "image": "/images/petaluma/why/local-experiences.webp", "width": 512, "height": 742, "bleed": true, "cover": true, "focus": "50% 40%" },
+    { "title": "Handpicked local teachers and guides", "image": "/images/petaluma/why/guides.webp", "width": 512, "height": 395, "bleed": true },
+    { "title": "Your parent community, your town", "image": "/images/petaluma/why/community.webp", "width": 512, "height": 318, "bleed": true }
   ],
+  "gallery": {
+    "_source": "Photos and captions from the thebinaschool.com/brochure 'Made by bina students' section (images/brochure/work-1…9.webp), pulled 2026-12-08 (Akis). work-7 left out: it shows a child's first name. Gallery only (Akis, 2026-12-08): no visible text on the photos; each caption is the photo's alt text. Deco: the main site's curriculum swallow (landing/decorative/curriculum-swallow-large-384.webp) in public/images/petaluma/deco/.",
+    "_meetups": "Family meetup photos from Juli (Akis, 2026-12-08): meetup-park = Slack DM photo (place inferred from the Manhattan skyline, not confirmed); nature-center-circle and nature-center-talk = Orlando meetup, 2026-11-29 (Pixel photos, cropped, EXIF/GPS stripped). Only photos where children are seen from behind are used (bina imagery rule); the other Orlando photos show faces. The orange-shirt educator is the venue's, not bina staff: never caption him as a bina guide.",
+    "_added": "jelly-cells, spacesuits, whiteboard-maths, auslan-poster: photos Akis shared in chat (2026-12-08), faces already blurred or cropped out; baked-in rounded corners trimmed. nature-center-circle/talk re-cut as portraits for the tall tiles.",
+    "_layout": "Mixed-size mosaic (Akis, 2026-12-08). size: big = 2×2, tall = 1×2, wide = 2×1, none = 1×1; focus = object-position. Order matters: 2 big + 3 tall + 4 wide + 6 small = 28 cells = 7 full rows of 4 (14 of 2 on phones) with dense placement. Keep that count when swapping photos, then check the screenshot for holes.",
+    "title": "Life at bina",
+    "items": [
+      { "image": "/images/petaluma/life/meetup-park.webp", "width": 837, "height": 822, "alt": "bina kids at a family meetup, with New York across the river", "size": "big", "focus": "50% 60%" },
+      { "image": "/images/petaluma/life/nature-center-circle.webp", "width": 768, "height": 1023, "alt": "bina families at a nature center meetup in Orlando", "size": "tall" },
+      { "image": "/images/petaluma/student-work/work-2.webp", "width": 515, "height": 288, "alt": "A hand-made \"Don't waste water\" poster" },
+      { "image": "/images/petaluma/student-work/work-8.webp", "width": 511, "height": 288, "alt": "Children watching a penguin swim at an aquarium" },
+      { "image": "/images/petaluma/life/jelly-cells.webp", "width": 974, "height": 528, "alt": "A child building a jelly model of a cell beside a plant and animal cells lesson", "size": "wide", "focus": "50% 55%" },
+      { "image": "/images/petaluma/student-work/work-3.webp", "width": 511, "height": 288, "alt": "A color-walking water experiment across a row of glasses", "size": "wide" },
+      { "image": "/images/petaluma/life/nature-center-talk.webp", "width": 720, "height": 1128, "alt": "A wildlife talk at the Orlando meetup", "size": "tall" },
+      { "image": "/images/petaluma/student-work/work-4.webp", "width": 513, "height": 288, "alt": "A home-made wooden car with a small motor" },
+      { "image": "/images/petaluma/life/spacesuits.webp", "width": 974, "height": 528, "alt": "Three children in spacesuit helmets at a museum exhibit", "size": "big" },
+      { "image": "/images/petaluma/student-work/work-5.webp", "width": 511, "height": 288, "alt": "A clay coral-reef diorama in a box" },
+      { "image": "/images/petaluma/life/whiteboard-maths.webp", "width": 785, "height": 425, "alt": "Whiteboards with decimals and negative numbers worked out by a student", "size": "wide", "focus": "50% 75%" },
+      { "image": "/images/petaluma/student-work/work-9.webp", "width": 516, "height": 291, "alt": "A handwritten story and notes about beavers" },
+      { "image": "/images/petaluma/life/auslan-poster.webp", "width": 786, "height": 425, "alt": "A student ticking off missions on a poster about AUSLAN sign language", "size": "tall", "focus": "65% 50%" },
+      { "image": "/images/petaluma/student-work/work-1.webp", "width": 511, "height": 288, "alt": "A child lighting a forest diorama with a torch", "size": "wide" },
+      { "image": "/images/petaluma/student-work/work-6.webp", "width": 513, "height": 288, "alt": "A child at her desk in a live online class" }
+    ]
+  },
   "compareTable": {
     "_note": "Each cell: mark = yes | some | no, plus a short line. Sources for every non-bina cell are in the expanders under the table (options, caaspp, privateTesting, tk, religiousSource).",
     "columns": [
