@@ -92,39 +92,35 @@ const journey = [
       <p class="max-w-3xl">
         <BrandText text="bina is an accredited global school for ages 4–15. In Petaluma, your child's school day blends local activities with live classes alongside kids at their level." />
       </p>
-    </div>
-  </section>
-
-  <!-- ACCREDITATIONS: the /local band, copied as is (Akis, 2026-12-07). Deep ocean, dark enough for the white
-       Cambridge logo; logos + note come from local-markets.json, so a change there updates both pages. -->
-  <section class="theme-deep-ocean py-16 sm:py-24">
-    <div class="mx-auto max-w-5xl px-5 text-center">
-      <h2 class="mx-auto mb-10 max-w-3xl text-balance text-title-xl sm:text-title-3xl text-hl">{accreditations.headline}</h2>
-      <ul class="flex flex-wrap items-center justify-center gap-x-14 gap-y-8">
-        {accreditations.items.map((a) => (
-          <li>
-            <img
-              src={a.image}
-              alt={a.name}
-              width={a.width}
-              height={a.height}
-              loading="lazy"
-              decoding="async"
-              class:list={['h-auto', a.variant === 'wide' ? 'w-[240px] sm:w-[272px]' : 'w-[112px] sm:w-[128px]']}
-            />
-          </li>
-        ))}
-      </ul>
-      <p class="mx-auto mt-10 max-w-3xl text-body-lg"><BrandText text={accreditations.note} /></p>
+      <!-- ACCREDITATIONS, merged into the hero (Akis, 2026-12-08). A black card, the sky-blue theme's own card,
+           because the logos (thebinaschool.com *-v2.png) are made for a dark background: the Cambridge one is white.
+           Logos + note come from local-markets.json, the same data as the /local band. -->
+      <div class="card-bina-solid mt-10 max-w-4xl p-6 sm:p-8">
+        <h2 class="text-title-sm mb-6">{accreditations.headline}</h2>
+        <ul class="flex flex-wrap items-center gap-x-12 gap-y-6">
+          {accreditations.items.map((a) => (
+            <li>
+              <img
+                src={a.image}
+                alt={a.name}
+                width={a.width}
+                height={a.height}
+                decoding="async"
+                class:list={['h-auto', a.variant === 'wide' ? 'w-[200px] sm:w-[232px]' : 'w-[88px] sm:w-[104px]']}
+              />
+            </li>
+          ))}
+        </ul>
+        <p class="mt-6 text-body-lg"><BrandText text={accreditations.note} /></p>
+      </div>
     </div>
   </section>
 
   <!-- 1. WHY BINA: the five reasons, in Akis's order, titles only (2026-12-07); the academic proof sits in an expander. -->
   <section id="why" class="theme-base journey-anchor py-16 sm:py-24">
     <div class="mx-auto max-w-5xl px-5">
-      <p class="eyebrow-bina mb-4"><BrandText text="Why bina" /></p>
       <h2 class="text-title-xl sm:text-title-3xl mb-10 max-w-4xl">
-        <BrandText text="bina gives your child strong academics, a global curriculum and a school day spent in Petaluma" />
+        <BrandText text="What bina offers to Petaluma families" />
       </h2>
       <ol class="grid gap-3 lg:grid-cols-5 mb-10">
         {d.pillars.map((p, i) => (
@@ -213,9 +209,8 @@ const journey = [
   <!-- 2. COMPARE: one table, bina against the three real alternatives. The expanders with sources were removed (Akis, 2026-12-07); the sources stay in petaluma.json. -->
   <section id="compare" class="theme-mint journey-anchor py-16 sm:py-24">
     <div class="mx-auto max-w-5xl px-5">
-      <p class="eyebrow-bina mb-4">Compare your options</p>
       <h2 class="text-title-xl sm:text-title-3xl mb-4 max-w-4xl">
-        <BrandText text="Only bina brings all of this to Petaluma" />
+        <BrandText text="How bina compares to your school options" />
       </h2>
       <p class="max-w-3xl mb-6"><BrandText text="How bina compares with public and private schools, as well as your teachers managing the school on their own." /></p>
       <p class="text-body-lg mb-8 flex flex-wrap gap-x-6 gap-y-2" aria-label="Key">
@@ -230,8 +225,14 @@ const journey = [
           <span role="columnheader"></span>
           {ct.columns.map((col) => (
             <span role="columnheader" class:list={['cx-cell', col.id === 'bina' && 'cx-bina cx-bina-top']}>
-              <span class="block text-title-sm"><BrandText text={col.name} /></span>
-              <span class="block text-body-lg">{col.sub}</span>
+              {col.id === 'bina' && (
+                // Logo rule: deep ocean isn't a logo background, so the wordmark sits in its black container.
+                <span class="cx-hlogo mb-3 inline-flex rounded-sm bg-black px-3 py-2">
+                  <img src="/images/navbar-logo-2026.svg" alt="" width="147" height="62" decoding="async" class="h-7 w-auto" />
+                </span>
+              )}
+              <span class="cx-hname block text-title-sm"><BrandText text={col.name} /></span>
+              <span class="cx-hsub block text-body-lg">{col.sub}</span>
             </span>
           ))}
         </div>
@@ -260,7 +261,6 @@ const journey = [
        then the day's Petaluma experience, all inside the families' current 8:00–3:00 day with care to 5:00. -->
   <section id="week" class="theme-base journey-anchor py-16 sm:py-24">
     <div class="mx-auto max-w-5xl px-5">
-      <p class="eyebrow-bina mb-4"><BrandText text="Your week with bina" /></p>
       <!-- The heading follows the selected grade tab (Akis, 2026-12-07). -->
       {d.schedule.ages.map((a, i) => (
         <h2 class="week-title text-title-xl sm:text-title-3xl mb-8 max-w-4xl" data-week={a.id} hidden={i !== 0}>A school day, {a.label}</h2>
@@ -322,7 +322,6 @@ const journey = [
        The 11 subjects first, then the two levels, the detail in one expander. -->
   <section id="subjects" class="theme-mint journey-anchor py-16 sm:py-24">
     <div class="mx-auto max-w-5xl px-5">
-      <p class="eyebrow-bina mb-4"><BrandText text={sj.eyebrow} /></p>
       <h2 class="text-title-xl sm:text-title-3xl mb-8 max-w-4xl">{sj.title}</h2>
       <ul class="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3 mb-4">
         {sj.list.map((x) => (
@@ -380,7 +379,6 @@ const journey = [
        Guides support, guide, organize and are there all day; never describe them as teaching the classes. -->
   <section id="teachers" class="theme-lagoon journey-anchor py-16 sm:py-24">
     <div class="mx-auto max-w-5xl px-5">
-      <p class="eyebrow-bina mb-4"><BrandText text={tg.eyebrow} /></p>
       <h2 class="text-title-xl sm:text-title-3xl mb-4 max-w-4xl">{tg.title}</h2>
       <p class="max-w-3xl mb-10"><BrandText text={tg.intro} /></p>
 
@@ -417,7 +415,6 @@ const journey = [
   <!-- 5. ABOUT BINA (STABILITY) -->
   <section id="stability" class="theme-base journey-anchor py-16 sm:py-24">
     <div class="mx-auto max-w-5xl px-5">
-      <p class="eyebrow-bina mb-4"><BrandText text="About bina" /></p>
       <h2 class="text-title-xl sm:text-title-3xl mb-8 max-w-4xl">
         <BrandText text="bina doesn't depend on a building, a big donor or one person" />
       </h2>
@@ -485,7 +482,6 @@ const journey = [
   <!-- 6. FAQS (PARENT PAINS) -->
   <section id="worries" class="theme-mint journey-anchor py-16 sm:py-24">
     <div class="mx-auto max-w-5xl px-5">
-      <p class="eyebrow-bina mb-4">What you've been through</p>
       <h2 class="text-title-xl sm:text-title-3xl mb-4 max-w-4xl">
         <BrandText text="Everything that can go wrong at a small school, and how bina is built so it doesn't happen to your family" />
       </h2>
@@ -548,6 +544,13 @@ const journey = [
     .cx-head, .cx-row { display: grid; grid-template-columns: 12rem repeat(4, minmax(0, 1fr)); }
     .cx-head { position: sticky; top: var(--journey-bottom, 140px); z-index: 10; background-color: var(--t-bg); }
     .cx-head > * { padding: 1rem; border-bottom: 2px solid var(--t-line); }
+    /* Three shared rows (logo · name · subline) via subgrid, so every column name sits on one line
+       at the bottom of its row and every subline starts at the same height (Akis, 2026-12-08). */
+    .cx-head { grid-template-rows: auto auto auto; }
+    .cx-head > * { grid-row: span 3; display: grid; grid-template-rows: subgrid; }
+    .cx-hlogo { grid-row: 1; justify-self: start; align-self: end; }
+    .cx-hname { grid-row: 2; align-self: end; }
+    .cx-hsub { grid-row: 3; align-self: start; }
     .cx-row { padding: 0; border-bottom: 0; }
     .cx-cells { display: contents; }
     .cx-label { margin: 0; padding: 1.25rem 1rem 1.25rem 0; border-bottom: 1px solid var(--t-line); }

@@ -692,7 +692,6 @@
   ],
   "teacher": {
     "_note": "What the local guides do (Akis, 2026-12-07): present the role, not a before/after against the families' current teachers. Guides support, guide, organize and are there all day; they never teach the live classes (describe them as guides only). The day follows schedule.ages.",
-    "eyebrow": "Your local guides",
     "title": "Local guides support, organize and are there for your children all day",
     "intro": "A guide your families know stays with the group from pickup to home, so every child has a familiar face all day.",
     "roles": [
@@ -750,7 +749,6 @@
   },
   "subjects": {
     "_source": "Pulled from the Toronto /local level cards (local-markets.json → toronto → levels), Akis 2026-12-07. Ontario references swapped for the US: the Toronto copy names Ontario as the Canadian reference alongside England's National Curriculum and US Common Core, so here only those two are named.",
-    "eyebrow": "Subjects",
     "title": "Your child learns 11 subjects at every grade",
     "list": [
       "Literacy (English)",
@@ -1119,8 +1117,8 @@
       },
       {
         "id": "own",
-        "name": "Your teachers start a school",
-        "sub": "A new micro-school"
+        "name": "Your teachers",
+        "sub": "Start a new microschool inside your old school"
       }
     ],
     "rows": [
