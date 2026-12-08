@@ -6,8 +6,8 @@
       "_show": "Math only on /petaluma (Akis, 2026-12-08): reading is already told by the percentile picture and the time-at-bina bars above it. The reading entry stays as source data.",
       "show": "math",
       "panelTitle": "Math, October to May",
-      "title": "In math, scores rose 32 points on average in one school year",
-      "text": "The curve shows the 108 students who took the math test in October and again in May, lower scores on the left, higher on the right. In May it moved right: a school year of learning.",
+      "title": "In math, students gained 32 points on average in one school year",
+      "text": "Each curve shows the same 108 students, from lower scores on the left to higher on the right. By May the curve had moved right: a school year of learning.",
       "n": 108,
       "from": "Oct '25",
       "to": "May '26",
@@ -29,21 +29,22 @@
       "name": "Renaissance: Star Assessments state approvals (vendor's own figure, checked 2026-12-07)",
       "url": "https://www.renaissance.com/resources/state-approvals/"
     },
-    "_structure": "Results reframed after the Akis + Noam call (2026-12-08). Noam: scores rising over a year only shows children got older; what a parent needs is where their child stands against US children the same grade, and that the longer they stay the further ahead they get. So every number is 'better than N of 100 US students in the same grade' (the percentile of an NCE score), never 'at or above the US national benchmark' or raw NCE points. Order: where they stand (100-dot picture) → the longer they stay, the further ahead (tenure bars on a 0–100 scale, US average row first) → math growth this year (the math curve only, Akis 2026-12-08). Not used yet, no data: 'native English speakers or not' and 'even if they start behind' (see _openQuestions).",
+    "_structure": "Results reframed after the Akis + Noam call (2026-12-08). Noam: scores rising over a year only shows children got older; what a parent needs is where their child stands against US children the same grade, and that the longer they stay the further ahead they get. So every number is 'better than N of 100 US students in the same grade' (the percentile of an NCE score), never 'at or above the US national benchmark' or raw NCE points. Order (Juli, school closure sync 2026-12-08: lead with the students who've stayed longer): the longer they stay, the further ahead (tenure bars on a 0–100 scale, US average row first, full width) → the whole school (100-dot picture) beside math growth this year (the math curve only). Not used yet, no data: 'native English speakers or not' and 'even if they start behind' (see _openQuestions).",
     "lead": {
       "_note": "63 = the percentile of the students' average NCE: the four tenure groups' NCE means weighted by n, (30×55.4 + 82×57.1 + 50×57.2 + 11×60.7) / 173 = 57.06, and PR = Φ((NCE − 50) / 21.06) = 63.1. The page recomputes it from tenure.rows at build time and fails the build if it no longer matches `value`. Covers the 173 students with 3+ months at bina, not all 195 tested. The on-page footnote explaining this was removed (Akis, 2026-12-08).",
       "value": 63,
+      "panelTitle": "Reading, the whole school",
       "title": "The average bina student reads better than 63 of 100 US students in the same grade",
-      "text": "Picture 100 US students in your child's grade, ranked by reading score. The average US student reads better than 50 of them. The average bina student reads better than 63.",
-      "legend": "Each dot is one US student in your child's grade. The average bina student reads better than the 63 filled ones."
+      "text": "Line up 100 US students in your child's grade by reading score. The average US student reads better than 50 of them. The average bina student reads better than 63.",
+      "legend": "Each dot is one US student in your child's grade. The filled ones are the 63 the average bina student reads better than."
     },
     "tenure": {
-      "title": "The longer children stay at bina, the further ahead of the US average they read",
+      "title": "On an independent national test, the longer children stay at bina, the further ahead they read",
       "_percentile": "Each row's `percentile` = Φ(value / 21.06), the percentile of the group's average NCE; the page recomputes it and fails the build on a mismatch.",
       "panelTitle": "Reading, by time at bina",
-      "panelText": "Spring 2026, against 100 US students in the same grade",
-      "us": { "label": "Average US student", "sub": "in the same grade", "percentile": 50 },
-      "note": "Each group is different children, tested once in spring 2026, not the same children followed over time. Scores on STAR's national scale (NCE +5.4, +7.1, +7.2 and +10.7 above the US average of 50), shown as percentiles. The 2–3 year group is small: 11 students.",
+      "panelText": "How many of 100 US students in the same grade they read better than, spring 2026",
+      "us": { "label": "The average US student", "sub": "in the same grade", "percentile": 50 },
+      "note": "Different children in each group, all tested in spring 2026, not the same children followed over time. The 2–3 year group is small: 11 students. Bars are STAR's national scores (NCE +5.4, +7.1, +7.2 and +10.7 above the US average of 50), shown out of 100.",
       "rows": [
         {
           "label": "3–6 months",
@@ -597,95 +598,91 @@
       }
     ]
   },
-  "pains": [
+  "_faq": "FAQs rewritten as benefits (Noam: lead with benefits, not his concerns; Juli: never quote Chris's words back, school closure sync 2026-12-08). Each heading is a benefit; the old worry is kept in _worry for context only, never shown. The petition item ('A petition to merge K–3 and 4–6 under two teachers') is folded into the peer-group answer, so the parent behind it never feels targeted. Juli reviews the wording; Montessori and safeguarding lines need her and Noam's OK; the safeguarding answer still needs one concrete digital-safety practice from them.",
+  "faqs": [
     {
-      "pain": "One donor kept the budget afloat",
-      "fear": "Will this school still exist next year?",
-      "answer": "bina is paid for by tuition from hundreds of families, not one donor, and owns no buildings. No single cheque decides whether school opens in September."
+      "_worry": "One donor kept the budget afloat — \"Will this school still exist next year?\"",
+      "title": "Hundreds of families keep the budget afloat",
+      "answer": "bina is paid for by tuition from hundreds of families and owns no buildings, so no single donor decides whether school opens in September."
     },
     {
-      "pain": "A leader who fired teachers on impulse",
-      "fear": "Nothing here is stable.",
-      "answer": "bina is a team of 70+ people, with teacher leads and a teaching & learning team. No single person's mood decides who teaches your child."
+      "_worry": "A leader who fired teachers on impulse — \"Nothing here is stable.\"",
+      "title": "Decisions guided by data",
+      "answer": "We follow every child's progress with independent tests and a written learning plan. Teaching decisions are made by teacher leads and a teaching & learning team, in a school of 70+ people."
     },
     {
-      "pain": "A new head with no private-school experience and no plan",
-      "fear": "Nobody competent is in charge.",
-      "answer": "bina's leadership team is public, with names and roles, and the plan for your child is written down in an Individual Learning Plan you can read."
+      "_worry": "A new head with no private-school experience and no plan — \"Nobody competent is in charge.\"",
+      "title": "Years of global school and leadership experience",
+      "answer": "Our leaders come from Stanford, EF and top private international schools, and they've been running bina successfully for years. Your child's plan is written down in an Individual Learning Plan you can read."
     },
     {
-      "pain": "\"Go look at the website\" was the vision",
-      "fear": "No one can say what the school will look like in a year.",
-      "answer": "This page is the plan: the hours, the week, the teachers' roles and the results, all in one place."
+      "_worry": "\"Go look at the website\" was the vision — \"No one can say what the school will look like in a year.\"",
+      "title": "A clear vision of where education is headed",
+      "answer": "We believe in an education that is deeply human, guided by data and focused on the whole child, and we know how to build it: live teachers, small classes, a written plan for every child and real life in your town."
     },
     {
-      "pain": "The person really running the school was hidden",
-      "fear": "Decisions happen where we can't see them.",
-      "answer": "You know who teaches your child, who leads your local team, and who to call at bina."
+      "_worry": "The person really running the school was hidden — \"Decisions happen where we can't see them.\"",
+      "title": "You know who runs everything, and you can reach them",
+      "answer": "You know who teaches each class, who runs the activities and who leads the school, and you can always reach them directly."
     },
     {
-      "pain": "The most-loved teachers were cut to balance the budget",
-      "fear": "We're losing the reason we chose this school.",
+      "_worry": "The most-loved teachers were cut to balance the budget — \"We're losing the reason we chose this school.\"",
+      "title": "Open to the educators your children love",
       "answer": "Academics are taught by bina's subject teachers, so local guides can focus on knowing your kids and taking them through the day. We're open to exploring a role for the teachers you love."
     },
     {
-      "pain": "The Montessori identity was dropped",
-      "fear": "Losing who we are.",
-      "answer": "Child-led pace, mixed ages and hands-on work are built into the local experiences, and every child learns at their own level in live classes."
+      "_worry": "The Montessori identity was dropped — \"Losing who we are.\"",
+      "title": "Montessori principles, and plenty of time outdoors",
+      "answer": "Children work at their own pace and level, learn hands-on, and spend real time outdoors in mixed-age groups during the local experiences. We share Montessori's principles rather than recreating a Montessori classroom."
     },
     {
-      "pain": "Parents were kept out of the classroom",
-      "fear": "We're shut out of our kids' day.",
+      "_worry": "Parents were kept out of the classroom — \"We're shut out of our kids' day.\"",
+      "title": "Parents are welcome in your child's learning",
       "answer": "You can see what your child is learning, talk to their teachers, and join the local experiences."
     },
     {
-      "pain": "Safety concerns, handled quietly",
-      "fear": "Is my child safe, and would I even know?",
-      "answer": "In the local program, a background-checked adult would be present for every in-person moment, and we'd agree with families up front how concerns are shared. Never quietly."
+      "_worry": "Safety concerns, handled quietly — \"Is my child safe, and would I even know?\"",
+      "title": "Safety and safeguarding built into every step",
+      "answer": "Safeguarding is built into every step at bina, in live classes online and in person. In Petaluma, a background-checked adult would be with the children at every in-person moment, and we'd agree with your families up front how any concern is raised and shared."
     },
     {
-      "pain": "Five kids left in a grade, sometimes all one gender",
-      "fear": "Classes too small and lopsided to learn or make friends.",
-      "answer": "bina matches your child with classmates at their level from hundreds of families, up to 12 in a class, so every class has a real peer group."
+      "_worry": "Five kids left in a grade, sometimes all one gender — \"Classes too small and lopsided to learn or make friends.\" + the dropped petition item: A petition to merge K–3 and 4–6 under two teachers — \"A patch that won't hold.\"",
+      "title": "A real peer group at your child's level",
+      "answer": "bina matches your child with classmates at their level from hundreds of families, up to 12 in a class, so every class has a real peer group. Only the local experiences mix ages, which is where mixing works best."
     },
     {
-      "pain": "Public school tours only in December and January",
-      "fear": "If we don't decide now, we lose a spot.",
+      "_worry": "Public school tours only in December and January — \"If we don't decide now, we lose a spot.\"",
+      "title": "Start whenever you're ready",
       "answer": "bina has no tour season and no lottery. Your child can try a live class this month and start when you're ready."
     },
     {
-      "pain": "Out-of-district transfers and lotteries",
-      "fear": "Even the good public school might say no.",
-      "answer": "There's no district line at bina. A Petaluma address is enough."
+      "_worry": "Out-of-district transfers and lotteries — \"Even the good public school might say no.\"",
+      "title": "No district lines and no lotteries",
+      "answer": "A Petaluma address is enough."
     },
     {
-      "pain": "A petition to merge K–3 and 4–6 under two teachers",
-      "fear": "A patch that won't hold.",
-      "answer": "Academics stay with kids their own level; only the local experiences mix ages, which is where mixing works best."
-    },
-    {
-      "pain": "The only other private options nearby are religious",
-      "fear": "We don't want our kids taught a faith we don't share.",
+      "_worry": "The only other private options nearby are religious — \"We don't want our kids taught a faith we don't share.\"",
+      "title": "Non-religious and open to every family",
       "answer": "bina is non-religious and welcomes families of every background, from many countries."
     },
     {
-      "pain": "The good schools are 30 minutes away",
-      "fear": "Two hours in the car every day, and after-school plans fall apart.",
-      "answer": "No commute: live classes and local experiences both happen in Petaluma."
+      "_worry": "The good schools are 30 minutes away — \"Two hours in the car every day, and after-school plans fall apart.\"",
+      "title": "School in Petaluma, with no commute",
+      "answer": "Live classes and local experiences both happen in Petaluma."
     },
     {
-      "pain": "Friends, birthdays and sports are local",
-      "fear": "Our kids lose their local life.",
-      "answer": "Your Petaluma group of families stays together every school day."
+      "_worry": "Friends, birthdays and sports are local — \"Our kids lose their local life.\"",
+      "title": "Friends, birthdays and sports stay local",
+      "answer": "Your Petaluma group of families stays together every school day, so friendships, birthdays and sports stay in town."
     },
     {
-      "pain": "Public school felt generic: 20 minutes of Spanish a week",
-      "fear": "Our kids get a cut-back education.",
+      "_worry": "Public school felt generic: 20 minutes of Spanish a week — \"Our kids get a cut-back education.\"",
+      "title": "A full week: 40+ clubs and real experiences",
       "answer": "bina runs over 40 clubs and activities, and your school day adds studios, fields and farms across Petaluma."
     },
     {
-      "pain": "Not sure about online school",
-      "fear": "Screens all day and no friends.",
+      "_worry": "Not sure about online school — \"Screens all day and no friends.\"",
+      "title": "Live teachers online, real life in Petaluma",
       "answer": "Live teachers, small classes and real classmates, blended every day with outdoors, studios and farms in Petaluma."
     }
   ],
@@ -693,6 +690,8 @@
     "_note": "What the local guides do (Akis, 2026-12-07): present the role, not a before/after against the families' current teachers. Guides support, guide, organize and are there all day; they never teach the live classes (describe them as guides only). The day follows schedule.ages.",
     "title": "Local guides support, organize and are there for your children all day",
     "intro": "A guide your families know stays with the group from pickup to home, so every child has a familiar face all day.",
+    "_backing": "Who families turn to (school closure sync, 2026-12-08): Akis asked who plays the head-of-school role; Noam: 'Juli and Juli's team is there to support every step of the way.' Juli is named (Akis chose option A); she's on the team list as Director of Family Experience.",
+    "backing": "Behind every guide: Juli Sontgerath, our Director of Family Experience, and her team support your families and your guides at every step.",
     "_rolesImages": "Role images (Akis, 2026-12-08): thebinaschool.com cut-outs, trimmed and resized to 512px in public/images/petaluma/guides/. Support = /teachers why-teacher-and-kid; Guide = /teachers why-kids-and-igloo, cropped to the guide and kids (igloo dropped); Organize = /open-house isright-card1; Be there = /open-house whyfamilies-card1 (flat bottom edge, so `bleed`).",
     "roles": [
       {
@@ -762,7 +761,8 @@
   },
   "subjects": {
     "_source": "Pulled from the Toronto /local level cards (local-markets.json → toronto → levels), Akis 2026-12-07. Ontario references swapped for the US: the Toronto copy names Ontario as the Canadian reference alongside England's National Curriculum and US Common Core, so here only those two are named.",
-    "title": "All the academics your child needs, and more",
+    "_title": "Noam, 2026-12-08: 'a full, rich and rigorous academic program' instead of a subject count.",
+    "title": "A full, rich and rigorous academic program",
     "list": [
       "Literacy (English)",
       "Mathematics",
@@ -820,8 +820,7 @@
             "Every subject ties into the theme",
             "Each biome ends with a project that shows what your child has learned",
             "Skills come back deeper in the next biome"
-          ],
-          "note": "The 8 biomes: Freshwater, Desert, Tundra, Grasslands, Rainforest, Marine, Microbiome and Forest."
+          ]
         },
         {
           "title": "Two curricula, the earlier timeline",
@@ -850,12 +849,13 @@
   "schedule": {
     "_note": "Model day + week per age group (Akis + Noam call, 2026-12-07): blended only, two age brackets matching the families' current TK–4 / 5–8 split; pickup at the top, home at the bottom so nobody pictures driving; morning movement before live classes (Noam), local experience after the 9:00–2:00 live block, inside the families' current 8:00–3:00 day with care to 5:00. Times are a model, nothing is booked.",
     "classroomIdeas": {
-      "_note": "Where the 9:00–12:00 live classes could happen (Akis, 2026-12-08). Ideas, not booked places, so the calendar shows names only, no addresses or map links. Addresses kept here for reference.",
+      "_note": "Where the 9:00–12:00 live classes could happen (Akis, 2026-12-08). Community Center dropped (publicly owned, the wrong signal for private-school families — Noam, school closure sync 2026-12-08); Active Wellness Center and the Historical Library & Museum added. Ideas, not booked places, so the calendar shows names only, no addresses or map links. Addresses kept here for reference.",
       "label": "Where they could happen: a few ideas on the map, and more to choose with you",
       "places": [
+        { "name": "Active Wellness Center", "address": "Active at Petaluma, 1201 Redwood Way, Petaluma, CA 94954 (heated lap and recreational pools, studios, remote work spaces; https://activewellnesscenter.com/petaluma/about/). Noam, 2026-12-08: it has a pool." },
         { "name": "Petaluma Library", "address": "Petaluma Branch, Sonoma County Library, 100 Fairground Dr, Petaluma, CA 94952 (OpenStreetMap, 2026-12-08)" },
-        { "name": "Petaluma Community Center", "address": "320 N McDowell Blvd, Petaluma, CA 94954" },
-        { "name": "Petaluma Arts Center", "address": "230 Lakeville St, Petaluma, CA 94952" }
+        { "name": "Petaluma Arts Center", "address": "230 Lakeville St, Petaluma, CA 94952" },
+        { "name": "Historical Museum", "address": "Petaluma Historical Library & Museum, 20 4th St, Petaluma, CA 94952. Noam, 2026-12-08: 'does not look shabby'." }
       ],
       "more": "and more"
     },
@@ -928,10 +928,11 @@
           {
             "day": "Wed",
             "move": "Gymnastics",
-            "what": "Read to a Dog",
-            "where": "Petaluma Regional Library",
-            "url": "https://sonomalibrary.org/node/432",
-            "status": "Library runs it Wednesdays at 2:00"
+            "_what": "Replaced 'Read to a Dog' (library, Noam: '??', 2026-12-08). Museum: live animal ambassadors; weekday school tours by reservation, its own Wednesday tours start at 11:40 (reserve-a-tour page, checked 2026-12-08), so 2:00 is a slot we'd ask for.",
+            "what": "Live animals and nature science",
+            "where": "Petaluma Wildlife Museum, 201 Fair St",
+            "url": "https://www.petalumawildlifemuseum.org/reserve-a-tour.html",
+            "status": "School tours on weekdays; we'd ask for 2:00"
           },
           {
             "day": "Thu",
@@ -1155,7 +1156,7 @@
     ]
   },
   "compareTable": {
-    "_note": "Each cell: mark = yes | some | no, plus a short line. Sources for every non-bina cell are in the expanders under the table (options, caaspp, privateTesting, tk, religiousSource).",
+    "_note": "Each cell: mark = yes | some | no, plus a short line. Sources for every non-bina cell are in the expanders under the table (options, caaspp, privateTesting, tk, religiousSource). Cell wording after Noam's notes (2026-12-08): 'about half' = the unweighted mean of the 25 local public schools in caaspp.schools (49.3%; California is also 49.3%, Petaluma City Schools 46.5%); 'Only California standards'; 'students in a group'; 'sports'; 'a chance to stay together' (each family decides); 'we do it for you' (commute). The 'Your teachers start a new microschool' column was removed (Juli + Noam, school closure sync 2026-12-08): Chris will forward this page, and the parent running the petition must not feel attacked or that Chris spoke badly about her plan. Its cells are in git history (PR #94).",
     "columns": [
       {
         "id": "bina",
@@ -1171,11 +1172,6 @@
         "id": "private",
         "name": "Private school",
         "sub": "Nearby, or 30 minutes away"
-      },
-      {
-        "id": "own",
-        "name": "Your teachers",
-        "sub": "Start a new microschool inside your old school"
       }
     ],
     "rows": [
@@ -1187,15 +1183,11 @@
         },
         "public": {
           "mark": "some",
-          "text": "50% meet the state reading standard, from 9% to 80% by school"
+          "text": "About half of students meet California's reading standard; depending on the school, 9% to 80%"
         },
         "private": {
           "mark": "some",
           "text": "Most publish no results"
-        },
-        "own": {
-          "mark": "no",
-          "text": "No track record yet"
         }
       },
       {
@@ -1206,22 +1198,18 @@
         },
         "public": {
           "mark": "some",
-          "text": "California standards"
+          "text": "Only California standards"
         },
         "private": {
           "mark": "some",
           "text": "Every school within 20 minutes is religious"
-        },
-        "own": {
-          "mark": "no",
-          "text": "Unclear if your teachers create it, or it's a safe accredited solution."
         }
       },
       {
         "label": "Classes at your child's level",
         "bina": {
           "mark": "yes",
-          "text": "Live classes by level, never more than 12"
+          "text": "Live classes by level, never more than 12 students in a group"
         },
         "public": {
           "mark": "some",
@@ -1230,17 +1218,13 @@
         "private": {
           "mark": "some",
           "text": "Grouped by age"
-        },
-        "own": {
-          "mark": "no",
-          "text": "Several grades in one room"
         }
       },
       {
         "label": "Local experiences during the school day",
         "bina": {
           "mark": "yes",
-          "text": "Every day: studios, farms, parks, the library"
+          "text": "Every day: sports, studios, farms, parks, the library"
         },
         "public": {
           "mark": "some",
@@ -1249,10 +1233,6 @@
         "private": {
           "mark": "some",
           "text": "Field trips now and then"
-        },
-        "own": {
-          "mark": "some",
-          "text": "If your teachers organize it"
         }
       },
       {
@@ -1268,17 +1248,13 @@
         "private": {
           "mark": "some",
           "text": "A new class teacher each year"
-        },
-        "own": {
-          "mark": "yes",
-          "text": "The teachers you know"
         }
       },
       {
         "label": "Your parent community in Petaluma",
         "bina": {
           "mark": "yes",
-          "text": "Your families stay together"
+          "text": "A chance for your families to stay together"
         },
         "public": {
           "mark": "yes",
@@ -1287,17 +1263,13 @@
         "private": {
           "mark": "some",
           "text": "Only if the school is local"
-        },
-        "own": {
-          "mark": "yes",
-          "text": "Your same families"
         }
       },
       {
         "label": "No long drives",
         "bina": {
           "mark": "yes",
-          "text": "Everything happens in Petaluma"
+          "text": "You don't need to commute: we do it for you"
         },
         "public": {
           "mark": "some",
@@ -1306,10 +1278,6 @@
         "private": {
           "mark": "no",
           "text": "Non-religious options are 35+ minutes away"
-        },
-        "own": {
-          "mark": "yes",
-          "text": "In Petaluma"
         }
       },
       {
@@ -1325,10 +1293,6 @@
         "private": {
           "mark": "some",
           "text": "Small schools are losing families to free TK"
-        },
-        "own": {
-          "mark": "no",
-          "text": "Rent, pay and enrollment rest on a few families"
         }
       },
       {
@@ -1344,10 +1308,6 @@
         "private": {
           "mark": "no",
           "text": "$11,575 to $48,394"
-        },
-        "own": {
-          "mark": "some",
-          "text": "Families share teacher pay and rent"
         }
       }
     ]
