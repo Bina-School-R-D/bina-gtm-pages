@@ -3,6 +3,11 @@
   "binaResults": {
     "curves": {
       "_note": "The two score-curve charts on thebinaschool.com/student-results (same data as src/data/student-results.json). STAR scaled scores, the 108 students tested in both Oct 2025 and May 2026 at the same level.",
+      "_show": "Math only on /petaluma (Akis, 2026-12-08): reading is already told by the percentile picture and the time-at-bina bars above it. The reading entry stays as source data.",
+      "show": "math",
+      "panelTitle": "Math, October to May",
+      "title": "In math, scores rose 32 points on average in one school year",
+      "text": "The curve shows the 108 students who took the math test in October and again in May, lower scores on the left, higher on the right. In May it moved right: a school year of learning.",
       "n": 108,
       "from": "Oct '25",
       "to": "May '26",
@@ -24,49 +29,43 @@
       "name": "Renaissance: Star Assessments state approvals (vendor's own figure, checked 2026-12-07)",
       "url": "https://www.renaissance.com/resources/state-approvals/"
     },
-    "stats": [
-      {
-        "value": "67%",
-        "claim": "of bina students read at or above the US national benchmark",
-        "detail": "195 students tested in May 2026. Nationally, 60% of students clear this line by definition (40th percentile or higher)."
-      },
-      {
-        "value": "+48",
-        "claim": "reading points gained per student in one school year",
-        "detail": "Average STAR scaled-score growth, Oct 2025 to May 2026, 108 students tested at both points."
-      },
-      {
-        "value": "81%",
-        "claim": "of students grew their reading score from fall to spring",
-        "detail": "Same STAR reading assessment, fall vs spring 2025–26."
-      },
-      {
-        "value": "+32",
-        "claim": "math points gained per student in one school year",
-        "detail": "Average STAR math scaled-score growth, Oct 2025 to May 2026, 108 students."
-      }
-    ],
+    "_structure": "Results reframed after the Akis + Noam call (2026-12-08). Noam: scores rising over a year only shows children got older; what a parent needs is where their child stands against US children the same grade, and that the longer they stay the further ahead they get. So every number is 'better than N of 100 US students in the same grade' (the percentile of an NCE score), never 'at or above the US national benchmark' or raw NCE points. Order: where they stand (100-dot picture) → the longer they stay, the further ahead (tenure bars on a 0–100 scale, US average row first) → math growth this year (the math curve only, Akis 2026-12-08). Not used yet, no data: 'native English speakers or not' and 'even if they start behind' (see _openQuestions).",
+    "lead": {
+      "_note": "63 = the percentile of the students' average NCE: the four tenure groups' NCE means weighted by n, (30×55.4 + 82×57.1 + 50×57.2 + 11×60.7) / 173 = 57.06, and PR = Φ((NCE − 50) / 21.06) = 63.1. The page recomputes it from tenure.rows at build time and fails the build if it no longer matches `value`. Covers the 173 students with 3+ months at bina, not all 195 tested. The on-page footnote explaining this was removed (Akis, 2026-12-08).",
+      "value": 63,
+      "title": "The average bina student reads better than 63 of 100 US students in the same grade",
+      "text": "Picture 100 US students in your child's grade, ranked by reading score. The average US student reads better than 50 of them. The average bina student reads better than 63.",
+      "legend": "Each dot is one US student in your child's grade. The average bina student reads better than the 63 filled ones."
+    },
     "tenure": {
       "title": "The longer children stay at bina, the further ahead of the US average they read",
-      "caption": "Average STAR reading score in NCE points above the US national average (50), spring 2026, by time at bina.",
+      "_percentile": "Each row's `percentile` = Φ(value / 21.06), the percentile of the group's average NCE; the page recomputes it and fails the build on a mismatch.",
+      "panelTitle": "Reading, by time at bina",
+      "panelText": "Spring 2026, against 100 US students in the same grade",
+      "us": { "label": "Average US student", "sub": "in the same grade", "percentile": 50 },
+      "note": "Each group is different children, tested once in spring 2026, not the same children followed over time. Scores on STAR's national scale (NCE +5.4, +7.1, +7.2 and +10.7 above the US average of 50), shown as percentiles. The 2–3 year group is small: 11 students.",
       "rows": [
         {
           "label": "3–6 months",
+          "percentile": 60,
           "n": 30,
           "value": 5.4
         },
         {
           "label": "7–12 months",
+          "percentile": 63,
           "n": 82,
           "value": 7.1
         },
         {
           "label": "1–2 years",
+          "percentile": 63,
           "n": 50,
           "value": 7.2
         },
         {
           "label": "2–3 years",
+          "percentile": 69,
           "n": 11,
           "value": 10.7
         }
@@ -763,7 +762,7 @@
   },
   "subjects": {
     "_source": "Pulled from the Toronto /local level cards (local-markets.json → toronto → levels), Akis 2026-12-07. Ontario references swapped for the US: the Toronto copy names Ontario as the Canadian reference alongside England's National Curriculum and US Common Core, so here only those two are named.",
-    "title": "Your child learns 11 subjects at every grade",
+    "title": "All the academics your child needs, and more",
     "list": [
       "Literacy (English)",
       "Mathematics",
@@ -1064,9 +1063,9 @@
     ]
   },
   "team": {
-    "_note": "Headshots: the adult portraits in thebinaschool.com/images/about/leaders/ (copied 2026-12-07); never images/about/team/, which holds the staff's childhood photos. The two 'dna' lines answer Chris's worry that the last head of school came from public schools with no private-school experience (Akis, 2026-12-07). Facts from each person's own bio in the Notion People Directory (bina dossier): Ian — 'most recently leading academics at a top international school in Thailand', over 10 years; Kelly — 'taught at IB international schools in Taiwan, Myanmar and Thailand', 10 years; EF + Stanford for Ian and Akis's agency (400+ schools, acquired) from Akis, 2026-12-07. Ian's bio says he 'led Stanford's strategic design of AI-driven and education-focused programs'; it doesn't name EF, so the copy says only 'education roles at EF and Stanford'. The agency is not named on the page.",
+    "_note": "Headshots: the adult portraits in thebinaschool.com/images/about/leaders/ (copied 2026-12-07); never images/about/team/, which holds the staff's childhood photos. The two 'dna' lines answer Chris's worry that the last head of school came from public schools with no private-school experience (Akis, 2026-12-07). Facts from each person's own bio in the Notion People Directory (bina dossier): Ian — 'most recently leading academics at a top international school in Thailand', over 10 years; Kelly — 'taught at IB international schools in Taiwan, Myanmar and Thailand', 10 years; EF + Stanford for Ian and Akis's agency (400+ schools, acquired) from Akis, 2026-12-07. Ian's bio says he 'led Stanford's strategic design of AI-driven and education-focused programs'; it doesn't name EF (EF from Akis). The agency is not named on the page. After the Akis + Noam call (2026-12-08): Stanford first and highlighted (California families care about it), no country names ('top international schools' is enough).",
     "dna": [
-      { "claim": "Our school is led by people from top private international schools, EF and Stanford.", "detail": "Ian Sato, our Chief School Officer, led academics at a top international school in Thailand, after education roles at EF and Stanford. Kelly Borges taught at IB international schools in Taiwan, Myanmar and Thailand." },
+      { "claim": "Our school is led by people from Stanford, EF and top private international schools.", "highlight": "Stanford", "detail": "Ian Sato, our Chief School Officer, led Stanford's design of AI-driven and education-focused programs, held education roles at EF, and most recently led academics at a top international school. Kelly Borges taught at IB international schools." },
       { "claim": "Our leaders have already helped 400+ schools grow.", "detail": "Akis Laopodis, our Chief Revenue Officer, co-founded a school growth agency that helped more than 400 schools grow their enrollment before it was acquired." }
     ],
     "source": {
@@ -1117,6 +1116,8 @@
     ]
   },
   "_openQuestions": [
+    "/petaluma 'better than 63 of 100 US students' is derived: the percentile of the four tenure groups' weighted NCE mean (57.06, 173 students), not read off the dashboard. Confirm the school-wide spring 2026 reading NCE mean (or median percentile) in the Star Results Explorer and swap it in if it differs.",
+    "/petaluma: Noam (2026-12-08) wants 'whether or not English is their first language' and 'even if they start behind, a year later they're ahead'. Needs (1) the reading percentile split by English-as-an-additional-language status, (2) students' percentile at their first STAR test, or for those under 3 months at bina. Add both lines once Ian confirms the figures.",
     "The /petaluma public-school comparison puts bina's STAR 'at or above benchmark' 67% (rounded; confirm the unrounded figure in the Star Results Explorer) next to each school's CAASPP 'met or exceeded' %. Different tests: the page labels both metrics and links 'How to read these numbers fairly'. Akis asked for the side-by-side on 2026-12-07.",
     "/petaluma 'Our actual numbers' shows 2020–23 (13 · 24 · 43) as plain figures, but they are back-projections, not billing records (Stripe starts August 2023). Akis asked to drop the estimate marks on 2026-12-07. Replace with real enrollment counts if they exist.",
     "/petaluma 2026–27 bar: 260 now, 350 expected (Akis, 2026-12-07; he said 'kids'). The other years count families. Confirm 260/350 are families, or relabel the whole chart to students with student counts."
@@ -1124,7 +1125,7 @@
   "_pillarsImages": "Pillar images (Akis, 2026-12-08): the thebinaschool.com homepage value-card cut-outs (public/images/landing/cards/*-512.webp, transparent), copied to public/images/petaluma/why/. Globe = card3-community, progress = card2-progress, local = card2-structure, guides = the thebinaschool.com/teachers hero group (images/teachers/hero/hero-teachers-group-1200.webp, resized to 512; Akis, 2026-12-08), community = card1-small-class-sizes. Kids are seen from behind or with faces covered, never alone. Every image sits on the card's bottom edge with no padding. `bleed: true` = the cut-out has a flat edge, so it zooms instead of floating (it must keep touching the edge); `cover: true` + `focus` fills the art box and keeps the subject in frame.",
   "pillars": [
     { "title": "A global accredited curriculum", "image": "/images/petaluma/why/curriculum-globe.webp", "width": 477, "height": 911 },
-    { "title": "Strong academics, and getting stronger", "image": "/images/petaluma/why/academics-progress.webp", "width": 512, "height": 512 },
+    { "title": "Strong academics and whole-child learning", "image": "/images/petaluma/why/academics-progress.webp", "width": 512, "height": 512 },
     { "title": "A rich local experiences program", "image": "/images/petaluma/why/local-experiences.webp", "width": 512, "height": 742, "bleed": true, "cover": true, "focus": "50% 40%" },
     { "title": "Handpicked local teachers and guides", "image": "/images/petaluma/why/guides.webp", "width": 512, "height": 395, "bleed": true },
     { "title": "Your parent community, your town", "image": "/images/petaluma/why/community.webp", "width": 512, "height": 318, "bleed": true }
@@ -1179,10 +1180,10 @@
     ],
     "rows": [
       {
-        "label": "Strong academics, and improving",
+        "label": "Strong academics, with published results",
         "bina": {
           "mark": "yes",
-          "text": "67% at or above the national reading benchmark; 81% grew in a year"
+          "text": "The average student reads better than 63 of 100 US students; 81% grew in a year"
         },
         "public": {
           "mark": "some",
