@@ -192,57 +192,72 @@ const journey = [
 
       <div>
           <!-- Results, framed the way a parent asks it (Akis + Noam call, 2026-12-08): where does my child stand against
-               US children in the same grade? Every number is "better than N of 100" (a percentile), never "benchmark".
-               Lead with time at bina, full width (Juli, school closure sync 2026-12-08: the longer they stay, the better
-               the results), then the whole-school picture (100 dots) beside math. Copy and derivations: petaluma.json. -->
-          <h2 class="text-title-lg sm:text-title-2xl mb-3 max-w-3xl">{r.tenure.title}</h2>
+               US children in the same grade? Every percentile reads "better than N of 100", never "benchmark".
+               Order (Juli, 2026-12-08): the longer they stay, the better (three stat cards, October 2026) → time at bina
+               (spring 2026 bars) beside math, October to May → a sample report card. Copy, sources and caveats: binaResults in petaluma.json. -->
+          <h2 class="text-title-xl sm:text-title-3xl mb-3 max-w-4xl"><BrandText text={r.title} /></h2>
           <!-- Line 2 says this is outside validation, not our own grades (Noam, 2026-12-08). -->
-          <p class="text-body-lg mb-6 max-w-3xl">Not our own grades: Renaissance STAR is the test used by <a href={r.starReach.url}>{r.starReach.text}</a>, and it compares every child with US students in the same grade.</p>
-          <!-- True 0–100 scale (a percentile), the US average row first as the yardstick; label + count on the left
-               from 640px, above the bar on phones. -->
-          <figure class="rounded-lg border border-mint p-6 sm:p-8 mb-16">
-            <figcaption class="mb-2 text-title-sm">{r.tenure.panelTitle}</figcaption>
-            <p class="text-body-lg mb-6">{r.tenure.panelText}</p>
-            <div class="space-y-4">
-              {[{ label: r.tenure.us.label, sub: r.tenure.us.sub, percentile: r.tenure.us.percentile, us: true }, ...r.tenure.rows.map((t) => ({ label: t.label, sub: `${t.n} students`, percentile: t.percentile, us: false }))].map((t) => (
-                <div class="grid sm:grid-cols-[12rem_1fr] items-center gap-x-4 gap-y-1">
-                  <p class="text-body-lg"><span class="font-bold">{t.label}</span><span class="sm:hidden"> · </span><br class="max-sm:hidden" />{t.sub}</p>
-                  <div class="flex items-center gap-3">
-                    <div class:list={['h-8 flex-none rounded-sm', t.us ? 'bg-mint' : 'bg-lagoon']} style={`width:calc((100% - 6.5rem) * ${t.percentile / 100})`}></div>
-                    <span class:list={['text-title-sm whitespace-nowrap', !t.us && 'text-hl']}>{t.percentile} of 100</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <p class="mt-6 text-body-lg text-hl">* {r.tenure.note}</p>
-          </figure>
+          <p class="text-body-lg mb-8 max-w-3xl">Not our own grades: Renaissance STAR is the test used by <a href={r.starReach.url}>{r.starReach.text}</a>, and it compares every child with US students in the same grade.</p>
 
-          <!-- The whole school (100 dots) and math side by side from 1024px. Each column is a subgrid, so both headings
-               share one row and the two panels start on the same line and end level. -->
-          <div class="grid gap-y-12 lg:grid-cols-2 lg:gap-x-10 lg:gap-y-6 mb-12">
+          <!-- Stats pattern: dark section, mint cards, deep ocean number and claim, three in one row from 1024px. The
+               measurement detail sits in a toggle at the bottom of each card (Akis, 2026-12-08). -->
+          <ul class="grid gap-4 lg:grid-cols-3 mb-16">
+            {r.stayLonger.cards.map((c) => (
+              <li class="card-bina-mint flex flex-col p-6 sm:p-8">
+                <p class="text-title-4xl text-hl mb-3 whitespace-nowrap">{c.big}</p>
+                <p class="text-body-lg font-bold text-hl text-pretty"><BrandText text={c.claim} /></p>
+                <details class="group mt-auto pt-4">
+                  <summary class="flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
+                    <span class="text-body-lg font-semibold">How we measured this</span>
+                    <span class="text-title-sm text-hl transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                  </summary>
+                  <p class="text-body-lg mt-2"><BrandText text={c.detail} /></p>
+                </details>
+              </li>
+            ))}
+          </ul>
+
+          <!-- Time at bina (reading) beside math, October to May, from 1024px (Akis, 2026-12-08: rebalance). Each column
+               is a subgrid, so both headings share one row and the two panels start and end level. -->
+          <div class="grid gap-y-12 lg:grid-cols-2 lg:gap-x-10 lg:gap-y-6 mb-16">
             <div class="lg:row-span-2 lg:grid lg:grid-rows-subgrid">
-              <h3 class="text-title-lg sm:text-title-xl mb-6 lg:mb-0"><BrandText text={r.lead.title} /></h3>
-              <div>
-                <figure class="flex h-full flex-col rounded-lg border border-mint p-6 sm:p-8">
-                  <figcaption class="mb-2 text-title-sm">{r.lead.panelTitle}</figcaption>
-                  <p class="text-body-lg mb-6"><BrandText text={r.lead.text} /></p>
-                  <div class="grid w-full max-w-[20rem] grid-cols-10 gap-1.5 sm:gap-2" role="img" aria-label={`100 US students in the same grade; the average bina student reads better than ${r.lead.value} of them`}>
-                    {Array.from({ length: 100 }, (_, i) => (
-                      <span class:list={['aspect-square rounded-full', i < r.lead.value ? 'bg-lagoon' : 'border-2 border-line']}></span>
-                    ))}
-                  </div>
-                  <p class="mt-auto pt-6 text-body-lg text-hl">* <BrandText text={r.lead.legend} /></p>
-                </figure>
-              </div>
+              <h3 class="text-title-lg sm:text-title-xl mb-6 lg:mb-0"><BrandText text={r.tenure.title} /></h3>
+              <!-- True 0–100 scale (a percentile), the US average row first as the yardstick. Label + count left of the
+                   bar from 640px; above it on phones and in the half-width column from 1024px. -->
+              <figure class="flex flex-col rounded-lg border border-mint p-6 sm:p-8 lg:h-full">
+                <figcaption class="mb-2 text-title-sm">{r.tenure.panelTitle}</figcaption>
+                <p class="text-body-lg mb-6">{r.tenure.panelText}</p>
+                <div class="space-y-4">
+                  {[{ label: r.tenure.us.label, sub: r.tenure.us.sub, percentile: r.tenure.us.percentile, us: true }, ...r.tenure.rows.map((t) => ({ label: t.label, sub: `${t.n} students`, percentile: t.percentile, us: false }))].map((t) => (
+                    <div class="grid items-center gap-x-4 gap-y-1 sm:grid-cols-[12rem_1fr] lg:grid-cols-1">
+                      <p class="text-body-lg"><span class="font-bold">{t.label}</span><span class="sm:hidden lg:inline"> · </span><br class="max-sm:hidden lg:hidden" />{t.sub}</p>
+                      <div class="flex items-center gap-3">
+                        <div class:list={['h-8 flex-none rounded-sm', t.us ? 'bg-mint' : 'bg-lagoon']} style={`width:calc((100% - 6.5rem) * ${t.percentile / 100})`}></div>
+                        <span class:list={['text-title-sm whitespace-nowrap', !t.us && 'text-hl']}>{t.percentile} of 100</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <!-- Footnote in a toggle, like the cards (Akis, 2026-12-08). -->
+                <details class="group mt-auto pt-6">
+                  <summary class="flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
+                    <span class="text-body-lg font-semibold">How we measured this</span>
+                    <span class="text-title-sm text-hl transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                  </summary>
+                  <p class="text-body-lg text-hl mt-2">{r.tenure.note}</p>
+                </details>
+              </figure>
             </div>
             <div class="lg:row-span-2 lg:grid lg:grid-rows-subgrid">
               <h3 class="text-title-lg sm:text-title-xl mb-6 lg:mb-0">{r.curves.title}</h3>
               <div>
               {curveCharts.map((c) => (
-                <figure class="flex h-full flex-col rounded-lg border border-mint p-6 sm:p-8">
+                <!-- Same 108 students, raw STAR scaled-score growth. In the half-width column the SVG labels would drop
+                     under 14px, so the HTML key shows there (and on phones) instead. -->
+                <figure class="flex flex-col rounded-lg border border-mint p-6 sm:p-8 lg:h-full">
                   <figcaption class="mb-2 text-title-sm">{r.curves.panelTitle}</figcaption>
                   <p class="text-body-lg mb-4">{r.curves.text}</p>
-                  <p class="mb-3 flex gap-5 text-label uppercase md:hidden" aria-hidden="true">
+                  <p class="mb-3 flex gap-5 text-label uppercase md:max-lg:hidden" aria-hidden="true">
                     <span class="inline-flex items-center gap-2"><span class="w-6 border-t-2 border-dashed border-mint"></span>{r.curves.from}</span>
                     <span class="inline-flex items-center gap-2 text-hl"><span class="w-6 border-t-[3px] border-lagoon"></span>{r.curves.to}</span>
                   </p>
@@ -250,8 +265,8 @@ const journey = [
                     <line x1={CP} y1={CH - CP} x2={CW - CP} y2={CH - CP} stroke="#D8F6C8" stroke-width="1.5" />
                     <path d={c.octLine} fill="none" stroke="#D8F6C8" stroke-width="4" stroke-dasharray="10 9" stroke-linecap="round" />
                     <path d={c.mayLine} fill="none" stroke="#55EED4" stroke-width="5" stroke-linecap="round" />
-                    <text x={c.octX - 6} y={c.labelY} text-anchor="end" class="curve-label max-md:hidden">{r.curves.from}</text>
-                    <text x={c.mayX + 6} y={c.labelY} text-anchor="start" class="curve-label curve-label-may max-md:hidden">{r.curves.to}</text>
+                    <text x={c.octX - 6} y={c.labelY} text-anchor="end" class="curve-label max-md:hidden lg:hidden">{r.curves.from}</text>
+                    <text x={c.mayX + 6} y={c.labelY} text-anchor="start" class="curve-label curve-label-may max-md:hidden lg:hidden">{r.curves.to}</text>
                   </svg>
                   <table class="mt-6 w-full text-left text-body-lg">
                     <thead>
@@ -266,15 +281,41 @@ const journey = [
                       <tr class="border-b border-line"><td class="py-3 pr-3 whitespace-nowrap">{r.curves.to}</td><td class="py-3 pr-3">{c.may.mean}</td><td class="py-3">{r.curves.n}</td></tr>
                     </tbody>
                   </table>
-                  <p class="mt-auto pt-4 text-body-lg text-hl">* Average growth (+{c.growth}) is the average of each student's own change, so it can differ slightly from subtracting the averages above.</p>
+                  <details class="group mt-auto pt-6">
+                  <summary class="flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
+                    <span class="text-body-lg font-semibold">How we measured this</span>
+                    <span class="text-title-sm text-hl transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                  </summary>
+                  <p class="text-body-lg text-hl mt-2">Average growth (+{c.growth}) is the average of each student's own change, so it can differ slightly from subtracting the averages above.</p>
+                </details>
                 </figure>
               ))}
               </div>
             </div>
           </div>
 
+          <!-- Report card (Juli, 2026-12-08): heading, line and three check-lines left, the sample report right from 1024px.
+               The image is a crop of Juli's screenshot, cut at the bottom, so it fades into the section. -->
+          <div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-x-10 mb-12">
+            <div>
+              <h3 class="text-title-lg sm:text-title-xl mb-3"><BrandText text={r.reportCard.title} /></h3>
+              <p class="text-body-lg mb-6"><BrandText text={r.reportCard.text} /></p>
+              <ul class="space-y-4">
+                {r.reportCard.points.map((x) => (
+                  <li class="flex items-start gap-3">
+                    <span class="mt-0.5 grid h-7 w-7 flex-none place-items-center rounded-full bg-lagoon text-black text-body-lg font-bold" aria-hidden="true">✓</span>
+                    <span class="text-body-lg font-bold">{x}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="report-card mx-auto lg:mr-0 w-full max-w-[30.5rem] overflow-hidden rounded-t-lg border-x border-t border-mint">
+              <img src={r.reportCard.image} alt={r.reportCard.alt} width={r.reportCard.width} height={r.reportCard.height} loading="lazy" decoding="async" class="block h-auto w-full" />
+            </div>
+          </div>
+
           <p class="text-body-lg text-hl">
-            * Source: <a href={r.source.url}>{r.source.name}</a>. About the test: <a href={r.starInfo.url}>{r.starInfo.name}</a>.
+            * Sources: {r.sources.map((x, i) => (<>{i > 0 && ' · '}{x.url ? <a href={x.url}>{x.name}</a> : x.name}</>))}. About the test: <a href={r.starInfo.url}>{r.starInfo.name}</a>.
           </p>
       </div>
     </div>
@@ -673,6 +714,10 @@ const journey = [
 </BaseLayout>
 
 <style>
+  /* The sample report is cut at the bottom (crop of Juli's screenshot): fade the image and its outline out together. */
+  .curve-label { font-family: var(--font-display); font-weight: 700; font-size: 22px; fill: var(--color-mint); }
+  .curve-label-may { fill: var(--color-lagoon); }
+  .report-card { -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent); mask-image: linear-gradient(to bottom, #000 78%, transparent); }
   .week-panel[hidden] { display: none; }
   /* Model day: time left, step right (same at every width). */
   /* The optional 5:00 pickup: dotted lines around it, so scanners see it's an option, not the default. */
@@ -771,8 +816,6 @@ const journey = [
   /* Sections land right under the sticky main nav (80px). */
   .journey-anchor { scroll-margin-top: var(--journey-bottom, 80px); }
   /* Score-curve labels: drawn at 640 units in a half-width card (~0.65x), so 22 units lands at 14px+ on desktop. */
-  .curve-label { font-family: var(--font-display); font-weight: 700; font-size: 22px; fill: var(--color-mint); }
-  .curve-label-may { fill: var(--color-lagoon); }
   @media (prefers-reduced-motion: reduce) { .journey-step { transition: none; } }
   .journey-scroll { scrollbar-width: none; }
   .journey-scroll::-webkit-scrollbar { display: none; }

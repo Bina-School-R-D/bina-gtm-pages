@@ -1,49 +1,38 @@
 {
   "_note": "Data for /petaluma (noindex share page for Petaluma families, built 2026-12-07). Every external figure carries its source name + URL. Ads/emails/call notes: Notion page 'School closures — Petaluma' under Growth. Never name the families' current school on this page.",
   "binaResults": {
-    "curves": {
-      "_note": "The two score-curve charts on thebinaschool.com/student-results (same data as src/data/student-results.json). STAR scaled scores, the 108 students tested in both Oct 2025 and May 2026 at the same level.",
-      "_show": "Math only on /petaluma (Akis, 2026-12-08): reading is already told by the percentile picture and the time-at-bina bars above it. The reading entry stays as source data.",
-      "show": "math",
-      "panelTitle": "Math, October to May",
-      "title": "In math, students gained 32 points on average in one school year",
-      "text": "Each curve shows the same 108 students, from lower scores on the left to higher on the right. By May the curve had moved right: a school year of learning.",
-      "n": 108,
-      "from": "Oct '25",
-      "to": "May '26",
-      "subjects": [
-        { "key": "reading", "title": "Reading", "growth": 48, "oct": { "mean": 962, "sd": 107 }, "may": { "mean": 1009, "sd": 94 } },
-        { "key": "math", "title": "Math", "growth": 32, "oct": { "mean": 949, "sd": 89 }, "may": { "mean": 981, "sd": 101 } }
+    "_structure": "Order (Juli, 2026-12-08, after PR #95): 1) the longer they stay, the better they perform — three stat cards from her 'Academic results' slide (October 2026; her math card removed by Akis) in one row; 2) time at bina (spring 2026 bars) beside 3) the math curve (brought back, Akis 2026-12-08), headings on one row and panels level; 4) a sample end-of-year report card, text and three points left, image right. The 100-dot whole-school picture was removed for this order (git history, PR #95). Every percentile reads 'better than N of 100 US students in the same grade' (Akis + Noam call, 2026-12-08), so Juli's '85th percentile' became '85 of 100'.",
+    "title": "On an independent national test, the longer students stay with bina, the better they perform",
+    "stayLonger": {
+      "_source": "Juli's 'Academic results' slide (2026-12-08), built from the STAR Results Explorer, October 2026 test window. Fall 2026 figures were marked provisional in the Explorer (export Oct 27): Ian verifies each before the page is shared widely. Card 1 is a median national percentile; card 3 an average national percentile of the same students a year apart. Juli's 4th card (math 62nd → 76th, same students) was removed (Akis, 2026-12-08). They differ from the spring 2026 tenure bars (2–3 years: 69 of 100, the percentile of the group's average NCE) in date, cohort and statistic.",
+      "cards": [
+        {
+          "big": "85 and 83",
+          "claim": "After 2+ years at bina, children read better than 85 of 100 US students in their grade, and do math better than 83",
+          "detail": "Median national percentile, STAR Reading and Math, October 2026, about 38 students. Children who joined this term: 60 of 100 in reading, 40 in math."
+        },
+        {
+          "big": "3 years",
+          "claim": "In their third year, students gained 3 years of reading in one year",
+          "detail": "Median grade-level gain for students now at 2+ years at bina (19 students). Students at 1–2 years gained 1.3 years."
+        },
+        {
+          "big": "54 → 74",
+          "claim": "In their third year, students pulled ahead of US peers in reading: from better than 54 of 100 to better than 74",
+          "detail": "Average national percentile, the same students, October 2025 to October 2026 (about 25 students). A rising percentile means a child is outpacing typical US growth, not just keeping up."
+        }
       ]
     },
-    "source": {
-      "name": "bina student results (Renaissance STAR, 2025–26)",
-      "url": "https://thebinaschool.com/student-results"
-    },
-    "starInfo": {
-      "name": "Renaissance STAR assessments",
-      "url": "https://www.renaissance.com/products/star-assessments/"
-    },
-    "starReach": {
-      "text": "more than 34,000 US schools and districts",
-      "name": "Renaissance: Star Assessments state approvals (vendor's own figure, checked 2026-12-07)",
-      "url": "https://www.renaissance.com/resources/state-approvals/"
-    },
-    "_structure": "Results reframed after the Akis + Noam call (2026-12-08). Noam: scores rising over a year only shows children got older; what a parent needs is where their child stands against US children the same grade, and that the longer they stay the further ahead they get. So every number is 'better than N of 100 US students in the same grade' (the percentile of an NCE score), never 'at or above the US national benchmark' or raw NCE points. Order (Juli, school closure sync 2026-12-08: lead with the students who've stayed longer): the longer they stay, the further ahead (tenure bars on a 0–100 scale, US average row first, full width) → the whole school (100-dot picture) beside math growth this year (the math curve only). Not used yet, no data: 'native English speakers or not' and 'even if they start behind' (see _openQuestions).",
-    "lead": {
-      "_note": "63 = the percentile of the students' average NCE: the four tenure groups' NCE means weighted by n, (30×55.4 + 82×57.1 + 50×57.2 + 11×60.7) / 173 = 57.06, and PR = Φ((NCE − 50) / 21.06) = 63.1. The page recomputes it from tenure.rows at build time and fails the build if it no longer matches `value`. Covers the 173 students with 3+ months at bina, not all 195 tested. The on-page footnote explaining this was removed (Akis, 2026-12-08).",
-      "value": 63,
-      "panelTitle": "Reading, the whole school",
-      "title": "The average bina student reads better than 63 of 100 US students in the same grade",
-      "text": "Line up 100 US students in your child's grade by reading score. The average US student reads better than 50 of them. The average bina student reads better than 63.",
-      "legend": "Each dot is one US student in your child's grade. The filled ones are the 63 the average bina student reads better than."
-    },
     "tenure": {
-      "title": "On an independent national test, the longer children stay at bina, the further ahead they read",
+      "title": "From their first months at bina, every group reads ahead of the average US student",
       "_percentile": "Each row's `percentile` = Φ(value / 21.06), the percentile of the group's average NCE; the page recomputes it and fails the build on a mismatch.",
       "panelTitle": "Reading, by time at bina",
       "panelText": "How many of 100 US students in the same grade they read better than, spring 2026",
-      "us": { "label": "The average US student", "sub": "in the same grade", "percentile": 50 },
+      "us": {
+        "label": "The average US student",
+        "sub": "in the same grade",
+        "percentile": 50
+      },
       "note": "Different children in each group, all tested in spring 2026, not the same children followed over time. The 2–3 year group is small: 11 students. Bars are STAR's national scores (NCE +5.4, +7.1, +7.2 and +10.7 above the US average of 50), shown out of 100.",
       "rows": [
         {
@@ -71,6 +60,83 @@
           "value": 10.7
         }
       ]
+    },
+    "curves": {
+      "_note": "The two score-curve charts on thebinaschool.com/student-results (same data as src/data/student-results.json). STAR scaled scores, the 108 students tested in both Oct 2025 and May 2026 at the same level.",
+      "_show": "Math only on /petaluma (Akis, 2026-12-08): reading is told by the cards and the time-at-bina bars. Brought back after Juli's reorder (Akis: 'it looks good'), as block 3 before the report card. The reading entry stays as source data.",
+      "show": "math",
+      "panelTitle": "Math, October to May",
+      "title": "In math, students gained 32 points on average in one school year",
+      "text": "Each curve shows the same 108 students, from lower scores on the left to higher on the right. By May the curve had moved right: a school year of learning.",
+      "n": 108,
+      "from": "Oct '25",
+      "to": "May '26",
+      "subjects": [
+        {
+          "key": "reading",
+          "title": "Reading",
+          "growth": 48,
+          "oct": {
+            "mean": 962,
+            "sd": 107
+          },
+          "may": {
+            "mean": 1009,
+            "sd": 94
+          }
+        },
+        {
+          "key": "math",
+          "title": "Math",
+          "growth": 32,
+          "oct": {
+            "mean": 949,
+            "sd": 89
+          },
+          "may": {
+            "mean": 981,
+            "sd": 101
+          }
+        }
+      ]
+    },
+    "reportCard": {
+      "_note": "Juli's slide (2026-12-08). The image is a crop of her screenshot (488×484, soft on retina screens) until the original file arrives; Clara is a sample student. The video still shows one child, face blurred: the imagery rule says children never alone — confirm with Juli/design.",
+      "title": "See every step of your child's growth",
+      "text": "Here is a bina end-of-year report, using a sample student.",
+      "_points": "What the sample report shows, read off Juli's image (Akis asked to rebalance the section, 2026-12-08).",
+      "points": [
+        "Hear from your child: a short video of them looking back on their term",
+        "Where they stand in each subject: growing, on track or excelling",
+        "Learning behaviours, from responsibility to collaboration"
+      ],
+      "image": "/images/petaluma/results/report-card-sample.png",
+      "width": 488,
+      "height": 484,
+      "alt": "A sample bina end-of-year report for a student called Clara: her level, class, teachers and attendance, a short video of her answering questions about her term, where she stands (on track), and her learning behaviours, from responsibility to collaboration."
+    },
+    "lead": {
+      "_note": "63 = the percentile of the students' average NCE: the four tenure groups' NCE means weighted by n, (30×55.4 + 82×57.1 + 50×57.2 + 11×60.7) / 173 = 57.06, and PR = Φ((NCE − 50) / 21.06) = 63.1. The page recomputes it from tenure.rows at build time and fails the build if it no longer matches `value`. Covers the 173 students with 3+ months at bina, not all 195 tested. Shown only in the comparison table cell now ('reads better than 63 of 100'); the 100-dot picture was removed (Juli's order, 2026-12-08).",
+      "value": 63
+    },
+    "sources": [
+      {
+        "name": "bina student results (Renaissance STAR, 2025–26)",
+        "url": "https://thebinaschool.com/student-results"
+      },
+      {
+        "name": "bina's STAR results, October 2026 test window",
+        "url": null
+      }
+    ],
+    "starInfo": {
+      "name": "Renaissance STAR assessments",
+      "url": "https://www.renaissance.com/products/star-assessments/"
+    },
+    "starReach": {
+      "text": "more than 34,000 US schools and districts",
+      "name": "Renaissance: Star Assessments state approvals (vendor's own figure, checked 2026-12-07)",
+      "url": "https://www.renaissance.com/resources/state-approvals/"
     },
     "compare": {
       "value": 67,
