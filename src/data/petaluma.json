@@ -2,7 +2,7 @@
   "_note": "Data for /petaluma (noindex share page for Petaluma families, built 2026-12-07). Every external figure carries its source name + URL. Ads/emails/call notes: Notion page 'School closures — Petaluma' under Growth. Never name the families' current school on this page.",
   "binaResults": {
     "_structure": "Order (Juli, 2026-12-08, after PR #95): 1) the longer they stay, the better they perform — three stat cards from her 'Academic results' slide (October 2026; her math card removed by Akis) in one row; 2) time at bina (spring 2026 bars) beside 3) the math curve (brought back, Akis 2026-12-08), headings on one row and panels level; 4) a sample end-of-year report card, text and three points left, image right. The 100-dot whole-school picture was removed for this order (git history, PR #95). Every percentile reads 'better than N of 100 US students in the same grade' (Akis + Noam call, 2026-12-08), so Juli's '85th percentile' became '85 of 100'.",
-    "title": "On an independent national test, the longer students stay with bina, the better they perform",
+    "title": "The longer students stay with bina, the better they perform",
     "stayLonger": {
       "_source": "Juli's 'Academic results' slide (2026-12-08), built from the STAR Results Explorer, October 2026 test window. Fall 2026 figures were marked provisional in the Explorer (export Oct 27): Ian verifies each before the page is shared widely. Card 1 is a median national percentile; card 3 an average national percentile of the same students a year apart. Juli's 4th card (math 62nd → 76th, same students) was removed (Akis, 2026-12-08). They differ from the spring 2026 tenure bars (2–3 years: 69 of 100, the percentile of the group's average NCE) in date, cohort and statistic.",
       "cards": [
@@ -66,8 +66,8 @@
       "_show": "Math only on /petaluma (Akis, 2026-12-08): reading is told by the cards and the time-at-bina bars. Brought back after Juli's reorder (Akis: 'it looks good'), as block 3 before the report card. The reading entry stays as source data.",
       "show": "math",
       "panelTitle": "Math, October to May",
-      "title": "In math, students gained 32 points on average in one school year",
-      "text": "Each curve shows the same 108 students, from lower scores on the left to higher on the right. By May the curve had moved right: a school year of learning.",
+      "title": "In math, the same students scored higher in May than in October: up 32 points",
+      "text": "STAR puts every child on one score scale that runs across all grades, and a score only rises when a child can do more. Each curve shows the same 108 students, from lower scores on the left to higher on the right. By May the whole group had moved right.",
       "n": 108,
       "from": "Oct '25",
       "to": "May '26",
@@ -98,22 +98,21 @@
             "sd": 101
           }
         }
-      ]
+      ],
+      "_title": "Akis, 2026-12-08: 'not clear if you are not used to educational data'. He suggested 'compared to their peer group, 32 points higher', but +32 is raw STAR scaled-score growth, not a peer comparison (against US peers, 2025–26 math was −4.5 NCE in the Explorer), so the heading says what the number is, in plain words, and the text explains the scale."
     },
     "reportCard": {
-      "_note": "Juli's slide (2026-12-08). The image is a crop of her screenshot (488×484, soft on retina screens) until the original file arrives; Clara is a sample student. The video still shows one child, face blurred: the imagery rule says children never alone — confirm with Juli/design.",
+      "_note": "Juli's interactive sample report (Akis, 2026-12-08: 'should be interactive within the website'). Source: notes/Clara's report (full, shown on slide 8)-html, a design-tool export; copied to public/reports/sample-clara/ with the file:// helper and the Google Fonts call removed, Rund Display pointed at /fonts, noindex added. Embedded full width in an iframe that loads lazily, with a full-screen button. Clara is a sample student. Open: two photos show one child each (face blurred / no face) — the imagery rule says children never alone; the letter is signed 'Ian Sato, Head of School' (the team section calls him Chief School Officer); some labels are 10–12px (the page rule is 14px minimum). Confirm with Juli.",
       "title": "See every step of your child's growth",
-      "text": "Here is a bina end-of-year report, using a sample student.",
+      "text": "Here is a bina end-of-year report for a sample student, Clara. Scroll through it, open the subjects and play with it.",
       "_points": "What the sample report shows, read off Juli's image (Akis asked to rebalance the section, 2026-12-08).",
       "points": [
         "Hear from your child: a short video of them looking back on their term",
         "Where they stand in each subject: growing, on track or excelling",
         "Learning behaviours, from responsibility to collaboration"
       ],
-      "image": "/images/petaluma/results/report-card-sample.png",
-      "width": 488,
-      "height": 484,
-      "alt": "A sample bina end-of-year report for a student called Clara: her level, class, teachers and attendance, a short video of her answering questions about her term, where she stands (on track), and her learning behaviours, from responsibility to collaboration."
+      "src": "/reports/sample-clara/index.html",
+      "frameTitle": "Sample bina end-of-year report for Clara, a sample student"
     },
     "lead": {
       "_note": "63 = the percentile of the students' average NCE: the four tenure groups' NCE means weighted by n, (30×55.4 + 82×57.1 + 50×57.2 + 11×60.7) / 173 = 57.06, and PR = Φ((NCE − 50) / 21.06) = 63.1. The page recomputes it from tenure.rows at build time and fails the build if it no longer matches `value`. Covers the 173 students with 3+ months at bina, not all 195 tested. Shown only in the comparison table cell now ('reads better than 63 of 100'); the 100-dot picture was removed (Juli's order, 2026-12-08).",
@@ -144,7 +143,8 @@
       "place": "Your Petaluma option",
       "metric": "% of students at or above the US reading benchmark (national STAR test, May 2026)",
       "schoolsMetric": "% of students meeting California's reading standard (state test, spring 2026)"
-    }
+    },
+    "_title": "Akis, 2026-12-08: 'On an independent national test' dropped from the heading; the line under it still says the test is independent (Renaissance STAR, not our own grades)."
   },
   "caaspp": {
     "source": {

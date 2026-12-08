@@ -1,0 +1,195 @@
+/* bina Foundation — generated from tokens.json */
+:root, [data-theme="brand"] {
+  --neutral-primaryBase: #1c1c1c; /* Default dark background. Never a text color: use black for text on light colors. Figma: primary base. */
+  --neutral-black: #000000; /* The text color on light and bright backgrounds. Also cards and panels on bright backgrounds. */
+  --mint: #d8f6c8; /* Replaces white: default body text on dark backgrounds, and the background for long black text. */
+  --lagoon: #55eed4; /* Primary accent: emphasis, highlights, backgrounds. */
+  --lemon: #ffe916; /* CTA color. Also text on dark backgrounds, grape and deep ocean. */
+  --grape: #632aa8; /* Background, or text on light colors: mint, lemon, lagoon and clover (body); sky blue (large only). */
+  --deepOcean: #025eb9; /* Background, or text on light colors: mint and lemon (body); lagoon, clover, sky blue and black (large only). Figma: deep ocean. */
+  --skyBlue: #78c0fe; /* Accent: text or background. Figma: sky blue. */
+  --tangerine: #ff8a3d; /* Accent: text or background. */
+  --watermelon: #ff7a71; /* Accent: text or background. */
+  --dragonFruit: #fe49c1; /* Accent: text or background. Figma: dragon fruit. */
+  --clover: #64e27b; /* Accent: text or background. */
+  --poppy: #f24500; /* Warm headline accent: bold headlines on black or primary base. Also a background for bold black headlines. */
+  --decorative-white: #ffffff; /* Decorative only: decorative elements and the plate behind third-party accreditation logos. Never text, icons or the bina logo. */
+}
+:root {
+  --radius-lg: 16px; /* Large buttons. From the bina Component Library. */
+  --radius-sm: 8px; /* Small buttons. From the bina Component Library. */
+  --font-display: "Rund Display", system-ui, sans-serif;
+  --text-display-lg: 700 88px/1 var(--font-display); /* The one big statement on a layout. Figma: display/lg. */
+  --text-display-md: 700 72px/1 var(--font-display); /* Figma: display/md. */
+  --text-display-sm: 700 64px/1 var(--font-display); /* Figma: display/sm. */
+  --text-title-4xl: 700 48px/1.1 var(--font-display); /* Section and card headings, 20 to 48px. Figma: title/4xl. */
+  --text-title-3xl: 700 40px/1.1 var(--font-display);
+  --text-title-2xl: 700 36px/1.1 var(--font-display);
+  --text-title-xl: 700 32px/1.1 var(--font-display);
+  --text-title-lg: 700 28px/1.1 var(--font-display);
+  --text-title-md: 700 24px/1.1 var(--font-display);
+  --text-title-sm: 600 20px/1.1 var(--font-display); /* Figma: title/sm, SemiBold. */
+  --text-body-xl: 400 18px/1.5 var(--font-display); /* Reading text. Figma: body/xl. */
+  --text-body-lg: 400 16px/1.5 var(--font-display);
+  --text-body-md: 400 14px/1.5 var(--font-display);
+  --text-body-sm: 400 12px/1.5 var(--font-display);
+  --text-label-lg: 700 12px/1.2 var(--font-display); /* Small uppercase tags. Always uppercase. Figma: label/lg. */
+  --text-label-md: 700 11px/1.2 var(--font-display); /* Uppercase. Figma: label/md. */
+  --text-label-sm: 700 10px/1.2 var(--font-display); /* Uppercase. Figma: label/sm. */
+  --text-button-lg: 700 24px/1.2 var(--font-display); /* Button labels, large. Figma: button/lg. */
+  --text-button-sm: 700 16px/1.2 var(--font-display); /* Button labels, small. Figma: button/sm. */
+}
+.display-lg {
+  font-family: var(--font-display);
+  font-size: 88px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.display-md {
+  font-family: var(--font-display);
+  font-size: 72px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.display-sm {
+  font-family: var(--font-display);
+  font-size: 64px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.title-4xl {
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.title-3xl {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.title-2xl {
+  font-family: var(--font-display);
+  font-size: 36px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.title-xl {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.title-lg {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.title-md {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.title-sm {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body-xl {
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-lg {
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-md {
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-display);
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label-lg {
+  font-family: var(--font-display);
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.label-md {
+  font-family: var(--font-display);
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.label-sm {
+  font-family: var(--font-display);
+  font-size: 10px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+.button-lg {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.button-sm {
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+@font-face {
+  font-family: "Rund Display";
+  src: url("/fonts/RundDisplay-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Rund Display";
+  src: url("/fonts/RundDisplay-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Rund Display";
+  src: url("/fonts/RundDisplay-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

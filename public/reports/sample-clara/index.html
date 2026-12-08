@@ -1,0 +1,854 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--neutral-primaryBase:#1c1c1c;--neutral-black:#000000;--mint:#d8f6c8;--lagoon:#55eed4;--lemon:#ffe916;--grape:#632aa8;--deepOcean:#025eb9;--skyBlue:#78c0fe;--tangerine:#ff8a3d;--watermelon:#ff7a71;--dragonFruit:#fe49c1;--clover:#64e27b;--poppy:#f24500;--decorative-white:#ffffff;--radius-xs:8px;--radius-sm:12px;--radius-md:16px;--radius-lg:20px;--radius-xl:24px;--radius-2xl:32px;--radius-full:999px;--border-100:1px;--border-150:1.5px;--border-200:2px;--border-300:3px;--font-display:"Rund Display", system-ui, sans-serif;--text-display-lg:700 88px/1 var(--font-display);--text-display-md:700 72px/1 var(--font-display);--text-display-sm:700 64px/1 var(--font-display);--text-title-4xl:700 48px/1.1 var(--font-display);--text-title-3xl:700 40px/1.1 var(--font-display);--text-title-2xl:700 36px/1.1 var(--font-display);--text-title-xl:700 32px/1.1 var(--font-display);--text-title-lg:700 28px/1.1 var(--font-display);--text-title-md:700 24px/1.1 var(--font-display);--text-title-sm:600 20px/1.1 var(--font-display);--text-body-xl:400 18px/1.5 var(--font-display);--text-body-lg:400 16px/1.5 var(--font-display);--text-body-md:400 14px/1.5 var(--font-display);--text-body-sm:400 12px/1.5 var(--font-display);--text-label-lg:700 12px/1.2 var(--font-display);--text-label-md:700 11px/1.2 var(--font-display);--text-label-sm:700 10px/1.2 var(--font-display);--text-button-lg:700 24px/1.2 var(--font-display);--text-button-md:700 18px/1.2 var(--font-display);--text-button-sm:700 16px/1.2 var(--font-display);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sample bina report (Clara, a sample student)</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="./vendor/google-fonts/fonts.css">
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/bina/tokens.css">
+<link rel="stylesheet" href="clara-report.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div data-bina-theme="{{themeAttr}}" style="background: #1c1c1c; color: #d8f6c8; font-family: var(--font-display, 'Rund Display', system-ui, sans-serif); container-type: inline-size">
+<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: clamp(16px, 3cqi, 40px) clamp(12px, 3cqi, 40px) 64px; display: flex; flex-direction: column; gap: 20px">
+
+
+<section class="lt-head" aria-labelledby="m01" style="display: flex; flex-direction: column; gap: 20px; padding: 8px 0 12px">
+  <h1 id="m01" style="margin: 0; font: 700 clamp(40px, 7cqi, 72px)/1 var(--font-display); color: #d8f6c8">Clara Mendes</h1>
+  <div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 24px 48px; padding-top: 20px; border-top: 2px solid rgba(216,246,200,0.25)">
+    <div style="flex: 999 1 380px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; box-sizing: border-box">
+      <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font: 700 11px/1.2 var(--font-display); letter-spacing: 0.12em; text-transform: uppercase; color: #55eed4">Level</span><span style="font: 400 18px/1.3 var(--font-display); color: #d8f6c8">Level 5</span></div>
+      <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font: 700 11px/1.2 var(--font-display); letter-spacing: 0.12em; text-transform: uppercase; color: #55eed4">Class</span><span style="font: 400 18px/1.3 var(--font-display); color: #d8f6c8">Herons</span></div>
+      <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font: 700 11px/1.2 var(--font-display); letter-spacing: 0.12em; text-transform: uppercase; color: #55eed4">Teachers</span><span style="font: 400 18px/1.3 var(--font-display); color: #d8f6c8">Ms. Rivera &amp; Ms. Okoye</span></div>
+      <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font: 700 11px/1.2 var(--font-display); letter-spacing: 0.12em; text-transform: uppercase; color: #55eed4">Reporting period</span><span style="font: 400 18px/1.3 var(--font-display); color: #d8f6c8">Mar – Jul 2026</span></div>
+    </div>
+    <div style="flex: 1 1 240px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; box-sizing: border-box">
+      <span style="font: 700 11px/1.2 var(--font-display); letter-spacing: 0.12em; text-transform: uppercase; color: #55eed4">Attendance</span>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font: 700 32px/1 var(--font-display); color: #d8f6c8">99.4%</span>
+        <span style="font: 400 14px/1.4 var(--font-display); color: #d8f6c8">present</span>
+      </div>
+      <button type="button" aria-expanded="{{attOpen}}" onClick="{{toggleAtt}}" style="align-self: flex-start; min-height: 32px; padding: 0; border: 0; background: transparent; color: #ffe916; font: 700 13px/1.3 var(--font-display); text-decoration: underline; cursor: pointer">{{attLabel}}</button>
+      <sc-if value="{{attOpen}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 4px; font: 400 13px/1.5 var(--font-display); color: #d8f6c8">
+          <div style="display: flex; justify-content: space-between; gap: 12px"><span>Microbiome</span><span>99.17% · 0.83% late</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 12px"><span>Forest</span><span>100%</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 12px"><span>Marine</span><span>99.08% · 0.92% late</span></div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</section>
+
+
+<section class="dk-intro" data-intro="" aria-labelledby="intro" style="background: #55eed4; color: #000; border-radius: 24px; padding: clamp(18px, 3cqi, 32px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px 32px; align-items: start">
+  <div style="position: relative; border-radius: 16px; overflow: hidden; background: #000; aspect-ratio: 16 / 9">
+    <img src="./assets/123933d6836077e57b0662845687ff52.webp" alt="Clara holding up her spelling list (face blurred)" style="width: 100%; height: 100%; object-fit: cover; display: block">
+    <sc-if value="{{introOverlay}}" hint-placeholder-val="{{ true }}">
+      <button type="button" class="bina-play" onClick="{{introPlay}}" aria-label="Play Clara’s reflection" style="position: absolute; inset: 0; border: 0; padding: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center">
+        <span aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,0,0,0.18)"></span>
+        <span class="bina-wiggle" aria-hidden="true" style="position: relative; width: clamp(88px, 11cqi, 132px); height: clamp(88px, 11cqi, 132px); border-radius: 50%; background: #ffe916; box-shadow: 0 6px 18px rgba(0,0,0,0.35); display: inline-flex; align-items: center; justify-content: center">
+          <svg width="46%" height="46%" viewBox="0 0 24 24" style="margin-left: 8%"><path d="M6 3.8c0-1 1.1-1.6 2-1.1l13 8.2c.8.5.8 1.7 0 2.2l-13 8.2c-.9.5-2-.1-2-1.1z" fill="#000"></path></svg>
+        </span>
+        <span aria-hidden="true" style="position: absolute; right: 12px; bottom: 12px; padding: 6px 10px; border-radius: 999px; background: #d8f6c8; color: #000; font: 700 12px/1 var(--font-display)">2 min</span>
+      </button>
+    </sc-if>
+    <sc-if value="{{introShowBar}}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 28px 14px 12px; background: linear-gradient(transparent, rgba(0,0,0,0.65)); color: #d8f6c8">
+        <button type="button" onClick="{{introTogglePause}}" aria-label="{{introPauseLabel}}" style="flex: none; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #ffe916; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+          <sc-if value="{{introPaused}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M6 3.8c0-1 1.1-1.6 2-1.1l13 8.2c.8.5.8 1.7 0 2.2l-13 8.2c-.9.5-2-.1-2-1.1z" fill="#000"></path></svg></sc-if>
+          <sc-if value="{{introPlayingNow}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.5" fill="#000"></rect><rect x="14" y="4" width="5" height="16" rx="1.5" fill="#000"></rect></svg></sc-if>
+        </button>
+        <div style="flex: 1; height: 6px; border-radius: 999px; background: rgba(216,246,200,0.35); overflow: hidden">
+          <div style="height: 100%; width: 0; background: #ffe916; border-radius: 999px; animation: binaProgress 120s linear forwards; animation-delay: {{introDelay}}; animation-play-state: {{introPlayState}}"></div>
+        </div>
+        <span style="flex: none; font: 700 12px/1 var(--font-display)">2:00</span>
+      </div>
+    </sc-if>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <h2 id="intro" style="margin: 0; font: 700 clamp(24px, 3.2cqi, 34px)/1.1 var(--font-display)">Hear from Clara</h2>
+    </div>
+    <div role="list" style="display: flex; flex-direction: column; gap: 10px">
+      <sc-for list="{{introChips}}" as="c" hint-placeholder-count="4">
+        <button type="button" role="listitem" onClick="{{c.pick}}" aria-pressed="{{c.active}}" style="position: relative; margin-left: 12px; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 10px 16px; border: 0; border-radius: 16px 16px 16px 0; background: {{c.bg}}; color: {{c.fg}}; font: 600 15px/1.3 var(--font-display); text-align: left; cursor: pointer">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" style="position: absolute; left: -12px; bottom: 0; overflow: visible"><path d="M15 0 L15 14 L1 14 Q4 10 15 0 Z" fill="{{c.bg}}"></path></svg>
+          <span style="flex: none; font: 700 12px/1 var(--font-display); opacity: 0.85">{{c.time}}</span>
+          <span>{{c.q}}</span>
+        </button>
+      </sc-for>
+    </div>
+    <button type="button" aria-expanded="{{transcriptOpen}}" onClick="{{toggleTranscript}}" style="align-self: flex-start; min-height: 32px; padding: 0; border: 0; background: transparent; color: #000; font: 700 14px/1.2 var(--font-display); text-decoration: underline; cursor: pointer">{{transcriptLabel}}</button>
+    <sc-if value="{{transcriptOpen}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; border-radius: 12px; background: #d8f6c8">
+        <sc-for list="{{introChips}}" as="c" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <span style="font: 700 13px/1.3 var(--font-display); color: #000">{{c.q}}</span>
+            <span style="font: 400 15px/1.5 var(--font-display)">{{c.a}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+  </div>
+</section>
+
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+
+
+<section class="dk-card" aria-labelledby="m02" style="flex: 1.4 1 460px; min-width: 0; background: #d8f6c8; color: #000; border-radius: 24px; padding: clamp(20px, 3.4cqi, 36px); display: flex; flex-direction: column; gap: 20px">
+  <h2 id="m02" style="margin: 0; font: 700 clamp(24px, 3.2cqi, 36px)/1.1 var(--font-display)">Where Clara stands</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 28px 48px; align-items: start">
+
+    
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <span style="display: inline-flex; align-items: center; gap: 10px; font: 700 28px/1.1 var(--font-display)">
+        <img src="{{otA.photo}}" alt="" aria-hidden="true" width="64" height="64" style="display: block; flex: none; object-fit: contain">
+        {{otA.band}}
+        
+      </span>
+      <p style="margin: 0; font: 400 16px/1.5 var(--font-display)">{{otSummary}}</p>
+    </div>
+
+    
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <div style="position: relative; width: 100%; aspect-ratio: 320 / 120; margin-top: clamp(14px, 3cqi, 22px)" role="img" aria-label="{{otTrendAria}}">
+        <svg viewBox="0 0 320 120" width="100%" height="100%" style="position: absolute; inset: 0" aria-hidden="true">
+          <defs>
+            <clipPath id="otBellClip"><path d="M2 90 C 60 90, 100 12, 160 12 C 220 12, 260 90, 318 90 Z"></path></clipPath>
+          </defs>
+          <g clip-path="url(#otBellClip)">
+            <rect x="0" y="0" width="52" height="90" fill="{{otZ.g}}"></rect>
+            <rect x="52" y="0" width="216" height="90" fill="{{otZ.o}}"></rect>
+            <rect x="268" y="0" width="52" height="90" fill="{{otZ.e}}"></rect>
+            
+            
+          </g>
+          <path d="M2 90 C25.49 90 46.02 77.21 66.13 61.98 C95.68 39.62 124.3 12 160 12 C220 12 260 90 318 90" fill="none" stroke="#1f8a3b" stroke-width="2.5"></path>
+          <line x1="{{otA.x}}" y1="4" x2="{{otA.x}}" y2="90" stroke="#000" stroke-width="1.5" stroke-dasharray="4 3"></line>
+          <text x="2" y="103" text-anchor="start" font-size="8.5" font-weight="700" fill="#000" fill-opacity="{{otZ.gl}}">GROWING</text>
+          <text x="160" y="103" text-anchor="middle" font-size="8.5" font-weight="700" fill="#000" fill-opacity="{{otZ.ol}}">ON TRACK</text>
+          <text x="318" y="103" text-anchor="end" font-size="8.5" font-weight="700" fill="#000" fill-opacity="{{otZ.el}}">EXCELLING</text>
+        </svg>
+        <span class="bina-pulse" style="position: absolute; left: {{otA.left}}; top: {{otA.top}}; width: 16px; height: 16px; border-radius: 50%; background: #f0fde9; pointer-events: none" aria-hidden="true"></span>
+        <span class="dk-keep" style="position: absolute; left: {{otA.left}}; top: {{otA.top}}; width: 16px; height: 16px; transform: translate(-50%, -50%); border-radius: 50%; background: #000" aria-hidden="true"></span>
+        <span style="position: absolute; left: {{otA.left}}; top: {{otA.labelTop}}; transform: translateX(-50%); padding: 3px 6px; border-radius: 6px; background: #000; color: #d8f6c8; font: 700 11px/1 var(--font-display); white-space: nowrap">{{otA.month}}</span>
+      </div>
+      <div role="group" aria-label="Choose a quarter" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr)); grid-auto-rows: 1fr; gap: 8px">
+        <sc-for list="{{otSteps}}" as="b" hint-placeholder-count="4">
+          <button type="button" aria-pressed="{{b.pressed}}" onClick="{{b.pick}}" onMouseEnter="{{b.hover}}" onMouseLeave="{{otLeave}}" onFocus="{{b.hover}}" onBlur="{{otLeave}}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; height: 100%; box-sizing: border-box; min-height: 44px; padding: 10px 12px; border: 2px solid #000; border-radius: 12px; background: {{b.bg}}; color: {{b.fg}}; text-align: left; cursor: pointer">
+            <span style="display: flex; align-items: baseline; justify-content: space-between; gap: 6px; width: 100%"><span style="font: 700 16px/1.2 var(--font-display)">{{b.month}}</span><sc-if value="{{b.hasTag}}" hint-placeholder-val="{{ false }}"><span style="font: 700 10px/1.2 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase">{{b.tag}}</span></sc-if></span>
+            <span style="font: 400 11px/1.3 var(--font-display)">{{b.biomes}}</span>
+            <span style="display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 6px; font: 700 12px/1.2 var(--font-display)">{{b.band}}
+              <sc-if value="{{b.isUp}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="{{b.changeTitle}}"><title>{{b.changeTitle}}</title><path d="M12 19V5M5 12l7-7 7 7"></path></svg></sc-if>
+              <sc-if value="{{b.isDown}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="{{b.changeTitle}}"><title>{{b.changeTitle}}</title><path d="M12 5v14M5 12l7 7 7-7"></path></svg></sc-if>
+            </span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  <button type="button" aria-expanded="{{howOpen}}" onClick="{{toggleHow}}" style="align-self: flex-start; min-height: 44px; padding: 0; border: 0; background: transparent; color: #000; font: 700 14px/1.2 var(--font-display); text-decoration: underline; cursor: pointer">How do we decide this?</button>
+  <sc-if value="{{howOpen}}" hint-placeholder-val="{{ false }}">
+    <p style="margin: 0; max-width: 760px; font: 400 14px/1.5 var(--font-display)">At each report we compare Clara’s results with what we expect of Level 5 learners, combining all subjects. Most children sit in <strong>On track</strong>; a small group are <strong>Growing</strong> and get extra support; a small group are <strong>Excelling</strong>. We never show other children’s results.</p>
+  </sc-if>
+</section>
+
+
+  
+  <section class="dk-card" aria-labelledby="m04" style="flex: 1 1 380px; min-width: 0; background: #d8f6c8; color: #000; border-radius: 24px; padding: clamp(20px, 3.4cqi, 36px); display: flex; flex-direction: column; gap: 16px">
+  <h2 id="m04" style="margin: 0; font: 700 clamp(24px, 3.2cqi, 36px)/1.1 var(--font-display)">Learning behaviours</h2>
+  <div role="img" aria-label="{{skAria}}" style="display: flex; flex-direction: column; gap: 2px">
+    <div style="display: flex; flex-wrap: wrap; column-gap: 12px; align-items: end; padding-bottom: 6px">
+      <span style="flex: 0 0 150px"></span>
+      <div style="flex: 1 1 max(150px, (700px - 100cqi) * 1000); display: grid; grid-template-columns: repeat(4, 1fr); font: 700 10px/1.2 var(--font-display); text-align: center">
+        <span style="display: flex; flex-direction: column; align-items: center; gap: 4px"><svg class="dk-face" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#000" stroke-width="1.6"></circle><circle cx="9" cy="10.5" r="1.3" fill="#000"></circle><circle cx="15" cy="10.5" r="1.3" fill="#000"></circle><path d="M9.2 14.8c1.5 1 4.1 1 5.6 0" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round"></path></svg><span style="font-size: clamp(0px, (100cqi - 700px) * 1000, 10px); letter-spacing: 0.06em; text-transform: uppercase">Emerging</span><span style="font-size: clamp(0px, (700px - 100cqi) * 1000, 11px)">Emerging</span></span><span style="display: flex; flex-direction: column; align-items: center; gap: 4px"><svg class="dk-face" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#000" stroke-width="1.6"></circle><circle cx="9" cy="10.5" r="1.3" fill="#000"></circle><circle cx="15" cy="10.5" r="1.3" fill="#000"></circle><path d="M8 14.3c2 2.4 6 2.4 8 0" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round"></path></svg><span style="font-size: clamp(0px, (100cqi - 700px) * 1000, 10px); letter-spacing: 0.06em; text-transform: uppercase">Satisfactory</span><span style="font-size: clamp(0px, (700px - 100cqi) * 1000, 11px)">Satisfactory</span></span><span style="display: flex; flex-direction: column; align-items: center; gap: 4px"><svg class="dk-face" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#000" stroke-width="1.6"></circle><circle cx="9" cy="10.5" r="1.3" fill="#000"></circle><circle cx="15" cy="10.5" r="1.3" fill="#000"></circle><path d="M8 13.8h8c0 2.7-1.8 4.3-4 4.3s-4-1.6-4-4.3z" fill="#000"></path></svg><span style="font-size: clamp(0px, (100cqi - 700px) * 1000, 10px); letter-spacing: 0.06em; text-transform: uppercase">Good</span><span style="font-size: clamp(0px, (700px - 100cqi) * 1000, 11px)">Good</span></span><span style="display: flex; flex-direction: column; align-items: center; gap: 4px"><svg class="dk-face" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#000" stroke-width="1.6"></circle><path d="M7.6 11c.6-1.2 2.2-1.2 2.8 0M13.6 11c.6-1.2 2.2-1.2 2.8 0" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round"></path><path d="M7.2 13.4h9.6c0 3.4-2.1 5.4-4.8 5.4s-4.8-2-4.8-5.4z" fill="#000"></path></svg><span style="font-size: clamp(0px, (100cqi - 700px) * 1000, 10px); letter-spacing: 0.06em; text-transform: uppercase">Excellent</span><span style="font-size: clamp(0px, (700px - 100cqi) * 1000, 11px)">Excellent</span></span>
+      </div>
+    </div>
+    <sc-for list="{{skRows}}" as="r" hint-placeholder-count="8">
+      <div style="display: flex; flex-wrap: wrap; column-gap: 12px; align-items: center; min-height: 36px; padding-top: clamp(0px, (700px - 100cqi) * 1000, 8px); border-top: 1px solid rgba(0,0,0,0.15)" title="{{r.title}}">
+        <span style="flex: 0 0 150px; font: 700 13px/1.2 var(--font-display)">{{r.name}}</span>
+        <div style="flex: 1 1 max(150px, (700px - 100cqi) * 1000); position: relative; height: 28px">
+          <div class="sk-track" style="position: absolute; left: 12.5%; right: 12.5%; top: 50%; height: 2px; transform: translateY(-50%); background: rgba(0,0,0,0.15)"></div>
+          <sc-for list="{{r.steps}}" as="t" hint-placeholder-count="4">
+            <span class="sk-step" style="position: absolute; left: {{t.left}}; top: 50%; width: 6px; height: 6px; transform: translate(-50%, -50%); border-radius: 50%; background: rgba(0,0,0,0.25)"></span>
+          </sc-for>
+          <sc-if value="{{r.changed}}" hint-placeholder-val="{{ true }}">
+            <div style="position: absolute; left: {{r.lineLeft}}; width: {{r.lineW}}; top: 50%; height: 3px; transform: translateY(-50%); background: {{habitColor}}"></div>
+          </sc-if>
+          <span style="position: absolute; left: {{r.prevLeft}}; top: 50%; width: 16px; height: 16px; transform: translate(-50%, -50%); border-radius: 50%; background: #d8f6c8; border: 2px solid #632aa8; box-sizing: border-box; opacity: {{r.prevOpacity}}"></span>
+          <span style="position: absolute; left: {{r.nowLeft}}; top: 50%; width: 18px; height: 18px; transform: translate(-50%, -50%); border-radius: 50%; background: {{habitColor}}; box-sizing: border-box"></span>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font: 400 12px/1.3 var(--font-display)">
+    <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 50%; background: {{habitColor}}; box-sizing: border-box" aria-hidden="true"></span>This report</span>
+    <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 50%; border: 2px solid #632aa8; box-sizing: border-box" aria-hidden="true"></span>March report</span>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 2px solid #000">
+    <p style="margin: 0; font: 400 15px/1.5 var(--font-display)">Since March, Clara has grown most in <strong>Self-Regulation</strong>: she now notices when her focus drifts and uses a strategy to get back on track. Next, we’ll work on <strong>Organization &amp; Time Management</strong>, keeping track of tasks and deadlines on her own.</p>
+  </div>
+</section>
+</div>
+
+
+<section class="dk-card" aria-labelledby="m03" style="background: #d8f6c8; color: #000; border-radius: 24px; padding: clamp(20px, 3.4cqi, 36px); display: flex; flex-direction: column; gap: 16px">
+    <h2 id="m03" style="margin: 0; font: 700 clamp(24px, 3.2cqi, 36px)/1.1 var(--font-display)">How to read this report</h2>
+    <div style="display: flex; flex-direction: column; gap: 6px" role="img" aria-label="Scale from 0 to 100%: Exploring 0–49, Developing 50–69, Proficient 70–84, Expert 85–100">
+      <div style="display: flex; height: max(20px, min(36px, (100cqi - 700px) * 1000)); border-radius: 10px; overflow: hidden" aria-hidden="true">
+        <sc-for list="{{keyRows}}" as="k" hint-placeholder-count="4">
+          <span style="width: {{k.w}}; background: {{k.bg}}; color: {{k.fg}}; display: flex; align-items: center; justify-content: center; font: 700 13px/1 var(--font-display); font-size: clamp(0px, (100cqi - 700px) * 1000, 13px); border-right: {{k.sep}}; box-sizing: border-box; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 4px">{{k.word}}</span>
+        </sc-for>
+      </div>
+      <div style="position: relative; height: 14px; font: 400 11px/1 var(--font-display)" aria-hidden="true">
+        <span style="position: absolute; left: 0">0%</span>
+        <span style="position: absolute; left: 50%; transform: translateX(-50%)">50%</span>
+        <span style="position: absolute; left: 70%; transform: translateX(-50%)">70%</span>
+        <span style="position: absolute; left: 85%; transform: translateX(-50%)">85%</span>
+        <span style="position: absolute; right: 0">100%</span>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 0 28px">
+      <sc-for list="{{keyRows}}" as="k" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 0; border-top: 1.5px solid rgba(0,0,0,0.25)">
+          <span style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; background: {{k.bg}}; color: {{k.fg}}; font: 700 14px/1 var(--font-display); box-sizing: border-box">
+            {{k.word}}
+          </span>
+          <span style="font: 400 14px/1.5 var(--font-display)">{{k.meaning}}</span>
+          <sc-if value="{{keyMore}}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0; font: 400 14px/1.5 var(--font-display)">{{k.long}}</p>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+    <button type="button" aria-expanded="{{keyMore}}" onClick="{{toggleKey}}" style="align-self: flex-start; min-height: 44px; padding: 0; border: 0; background: transparent; color: #000; font: 700 14px/1.2 var(--font-display); text-decoration: underline; cursor: pointer">{{keyMoreLabel}}</button>
+  </section>
+
+
+<section class="dk-card" aria-labelledby="subj" style="background: #d8f6c8; color: #000; border-radius: 24px; padding: clamp(14px, 3.4cqi, 36px); display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <h2 id="subj" style="margin: 0; font: 700 clamp(24px, 3.2cqi, 36px)/1.1 var(--font-display)">Subjects</h2>
+    </div>
+    <button type="button" role="switch" aria-checked="{{isNumbers}}" onClick="{{toggleScores}}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; border: 0; background: transparent; color: #000; font: 700 14px/1 var(--font-display); cursor: pointer">
+      Show scores
+      <span style="position: relative; width: 44px; height: 26px; border-radius: 999px; border: 2px solid #000; background: {{swBg}}; box-sizing: border-box; flex: none" aria-hidden="true"><span style="position: absolute; top: 3px; left: {{swKnob}}; width: 16px; height: 16px; border-radius: 50%; background: {{swKnobBg}}; transition: left 0.15s"></span></span>
+    </button>
+  </div>
+
+  <sc-for list="{{subjects}}" as="s" hint-placeholder-count="8">
+    <div style="border: 2px solid #000; border-radius: 16px; overflow: hidden">
+      
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 7px; padding: 16px 18px">
+        <div style="flex: 0 0 180px; min-width: 0">
+          <h3 style="margin: 0; font: 600 20px/1.2 var(--font-display)">{{s.name}}</h3>
+          <sc-if value="{{s.isAbove}}" hint-placeholder-val="{{ false }}"><span title="{{s.aboveTitle}}" style="display: block; margin-top: 3px; font: 400 13px/1.3 var(--font-display)">({{s.aboveLabel}})</span></sc-if>
+        </div>
+        <div style="flex: 0 0 {{gradeColW}}; display: flex">
+        <span title="{{s.grade.title}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border-radius: 999px; background: {{s.grade.bg}}; color: {{s.grade.fg}}; font: 700 15px/1 var(--font-display)">
+          {{s.grade.word}}
+          <sc-if value="{{s.grade.showNum}}" hint-placeholder-val="{{ false }}"><span style="padding-left: 8px; border-left: 1.5px solid {{s.grade.fg}}">{{s.grade.num}}</span></sc-if>
+        </span>
+        </div>
+        <div title="{{s.trackAria}}" role="img" aria-label="{{s.trackAria}}" style="flex: 1 1 240px; max-width: 300px; min-width: 0; display: flex; flex-direction: column; gap: 8px; margin: 0 12px">
+          <div style="position: relative; height: 22px">
+            <div style="position: absolute; left: 0; right: 0; top: 7px; height: 8px; display: flex; border-radius: 999px; overflow: hidden; box-sizing: border-box">
+              <span style="width: 50%; background: {{scaleC1}}"></span><span style="width: 20%; background: {{scaleC2}}"></span><span style="width: 15%; background: {{scaleC3}}"></span><span style="width: 15%; background: {{scaleC4}}"></span>
+            </div>
+            <sc-if value="{{s.moved}}" hint-placeholder-val="{{ true }}">
+              <div class="dk-line" style="position: absolute; left: {{s.bLineLeft}}; width: {{s.bLineW}}; top: 9px; height: 4px; background: #000"></div>
+            </sc-if>
+            <span class="dk-mar" style="position: absolute; left: {{s.bPrevLeft}}; top: 11px; width: 14px; height: 14px; transform: translate(-50%, -50%); border-radius: 50%; background: #d8f6c8; border: 2px dashed #000; box-sizing: border-box"></span>
+            <span class="dk-cur" style="position: absolute; left: {{s.bCurLeft}}; top: 11px; width: 20px; height: 20px; transform: translate(-50%, -50%); border-radius: 50%; background: #000; border: 3px solid #d8f6c8; box-shadow: 0 0 0 1.5px #000; box-sizing: border-box"></span>
+          </div>
+          <span style="display: inline-flex; flex-wrap: wrap; gap: 4px 6px; font: 700 13px/1.3 var(--font-display)">{{s.growthText}}<sc-if value="{{isNumbers}}" hint-placeholder-val="{{ false }}"><span style="font-weight: 400">({{s.delta}})</span></sc-if></span>
+        </div>
+        <div style="margin-left: auto; display: flex; justify-content: flex-end"><button type="button" onClick="{{s.toggleOpen}}" aria-expanded="{{s.isOpen}}" style="min-height: 44px; padding: 0; border: 0; background: transparent; color: #000; font: 600 14px/1.2 var(--font-display); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; white-space: nowrap">{{s.openLabel}}</button></div>
+      </div>
+
+      
+      <sc-if value="{{s.isOpen}}" hint-placeholder-val="{{ false }}">
+        <div style="border-top: 2px solid #000; padding: clamp(14px, 2.6cqi, 24px); display: flex; flex-direction: column; gap: 20px">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px 32px; align-items: start">
+            <div style="display: flex; flex-direction: column; gap: 20px">
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <h4 style="margin: 0; font: 700 12px/1.2 var(--font-display); letter-spacing: 0.1em; text-transform: uppercase">Standards summary</h4>
+                <sc-if value="{{s.isAbove}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font: 400 14px/1.45 var(--font-display)">{{s.aboveNote}}</p></sc-if>
+                <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap">
+                  <div style="position: relative; width: 150px; height: 150px; flex: none" role="img" aria-label="{{s.sumAria}}">
+                    <svg viewBox="0 0 100 100" width="150" height="150" aria-hidden="true" style="transform: rotate(-90deg)">
+                                            <circle cx="50" cy="50" r="40" fill="none" stroke="{{s.ring.c1}}" stroke-width="13" stroke-dasharray="{{s.ring.d1}}" stroke-dashoffset="{{s.ring.o1}}"></circle>
+                      <circle cx="50" cy="50" r="40" fill="none" stroke="{{s.ring.c2}}" stroke-width="13" stroke-dasharray="{{s.ring.d2}}" stroke-dashoffset="{{s.ring.o2}}"></circle>
+                      <circle cx="50" cy="50" r="40" fill="none" stroke="{{s.ring.c3}}" stroke-width="13" stroke-dasharray="{{s.ring.d3}}" stroke-dashoffset="{{s.ring.o3}}"></circle>
+                      <circle cx="50" cy="50" r="40" fill="none" stroke="{{s.ring.c4}}" stroke-width="13" stroke-dasharray="{{s.ring.d4}}" stroke-dashoffset="{{s.ring.o4}}"></circle>
+                    </svg>
+                    <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2px">
+                      <span style="font: 700 17px/1.1 var(--font-display)">{{s.grade.word}}</span>
+                      <sc-if value="{{s.grade.showNum}}" hint-placeholder-val="{{ false }}"><span style="font: 700 15px/1.1 var(--font-display)">{{s.grade.num}}</span></sc-if>
+                    </div>
+                  </div>
+                  <div style="display: flex; flex-direction: column; gap: 8px">
+                    <sc-for list="{{s.segs}}" as="g" hint-placeholder-count="3">
+                      <span style="display: inline-flex; align-items: center; gap: 8px; font: 400 15px/1.3 var(--font-display)"><span style="width: 14px; height: 14px; border-radius: 50%; background: {{g.bg}}"></span><strong>{{g.count}}</strong> {{g.word}}</span>
+                    </sc-for>
+                  </div>
+                </div>
+                <p style="margin: 0; font: 400 14px/1.5 var(--font-display)">{{s.sumNoteB}}</p>
+              </div>
+              <div style="filter: drop-shadow(0 3px 6px rgba(0,0,0,0.18))">
+                <div class="cr-comment-paper" style="display: flex; flex-direction: column; gap: 8px; padding: 12px 28px 24px 24px; border-style: solid; border-width: 34px 6px 8px 12px; position: relative; isolation: isolate">
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <h4 style="margin: 0; font: 700 12px/1.2 var(--font-display); letter-spacing: 0.1em; text-transform: uppercase">Teacher comment</h4>
+                </div>
+                <p style="margin: 0; font: 400 16px/26px var(--font-display)">{{s.comment}}</p>
+              </div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 16px; background: #000; color: #d8f6c8">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px">
+                  <h4 style="margin: 0; font: 700 12px/1.2 var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; color: #ffe916">Next step</h4>
+                </div>
+                <p style="margin: 0; font: 400 16px/1.5 var(--font-display)">{{s.next}}</p>
+                <h4 style="margin: 4px 0 0; font: 700 12px/1.2 var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; color: #ffe916">Try at home</h4>
+                <p style="margin: 0; font: 400 16px/1.5 var(--font-display)">{{s.home}}</p>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 20px">
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <h4 style="margin: 0; font: 700 12px/1.2 var(--font-display); letter-spacing: 0.1em; text-transform: uppercase">Topics covered</h4>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                  <sc-for list="{{s.topics}}" as="t" hint-placeholder-count="4">
+                    <button type="button" aria-pressed="{{t.active}}" onClick="{{t.pick}}" style="min-height: 40px; padding: 0 14px; border: 2px solid #000; border-radius: 999px; background: {{t.bg}}; color: {{t.fg}}; font: 700 13px/1.2 var(--font-display); cursor: pointer">{{t.label}}</button>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 8px">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px">
+                <h4 style="margin: 0; font: 700 12px/1.2 var(--font-display); letter-spacing: 0.1em; text-transform: uppercase">Standards this period</h4>
+                <button type="button" aria-pressed="{{cmpOn}}" onClick="{{toggleCmp}}" style="min-height: 40px; padding: 0 16px; border: 2px solid #632aa8; border-radius: 999px; background: transparent; color: #632aa8; font: 700 13px/1.2 var(--font-display); cursor: pointer">{{cmpLabel}}</button>
+              </div>
+              <sc-if value="{{cmpOn}}" hint-placeholder-val="{{ false }}">
+                <p style="margin: 0; font: 400 13px/1.45 var(--font-display)">Concept: each standard matched to the US, UK, Australian, Canadian and Cambridge curricula using bina’s curriculum map (2,898 standards from 11 source curricula). Not in today’s report card; matches to be filled in and checked by the assessments team.</p>
+              </sc-if>
+              <sc-for list="{{s.groups}}" as="u" hint-placeholder-count="3">
+                <div style="display: flex; flex-direction: column; gap: 6px; border: 2px solid #000; border-radius: 12px; overflow: hidden">
+                  <button type="button" aria-expanded="{{u.open}}" onClick="{{u.toggle}}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 8px 14px; border: 0; background: {{u.headBg}}; color: {{u.headFg}}; text-align: left; cursor: pointer">
+                    <span style="font: 600 16px/1.3 var(--font-display)">{{u.title}}</span>
+                    <span style="display: inline-flex; align-items: center; gap: 10px; font: 400 13px/1.2 var(--font-display); white-space: nowrap">{{u.countLabel}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: {{u.chev}}"><path d="M6 9l6 6 6-6"></path></svg></span>
+                  </button>
+                  <sc-if value="{{u.open}}" hint-placeholder-val="{{ false }}">
+                    <div style="display: flex; flex-direction: column; gap: 6px; padding: 4px 10px 10px">
+                      <sc-for list="{{u.rows}}" as="r" hint-placeholder-count="4">
+                        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 10px 4px; border-bottom: 1px solid rgba(0,0,0,0.2)">
+                          <span style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 4px">
+                            <span style="font: 400 14px/1.4 var(--font-display)">{{r.name}}</span>
+                          </span>
+                          <span title="{{r.chip.title}}" style="margin-left: auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 30px; min-width: 112px; box-sizing: border-box; padding: 0 12px; border-radius: 999px; background: {{r.chip.bg}}; color: {{r.chip.fg}}; font: 700 13px/1 var(--font-display)">
+                            {{r.chip.word}}
+                            <sc-if value="{{r.chip.showNum}}" hint-placeholder-val="{{ false }}"><span style="padding-left: 6px; border-left: 1.5px solid {{r.chip.fg}}">{{r.chip.num}}</span></sc-if>
+                          </span>
+                          <sc-if value="{{cmpOn}}" hint-placeholder-val="{{ false }}">
+                            <div style="flex: 1 1 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 8px; padding: 12px; border-radius: 12px; background: #000000; color: #d8f6c8">
+                              <sc-for list="{{curricula}}" as="cu" hint-placeholder-count="5">
+                                <div style="display: flex; flex-direction: column; gap: 2px">
+                                  <span style="font: 700 11px/1.2 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase">{{cu.name}}</span>
+                                  <span style="font: 400 13px/1.4 var(--font-display)">[Matching standard and grade]</span>
+                                </div>
+                              </sc-for>
+                            </div>
+                          </sc-if>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+            </div>
+          </div>
+
+
+        </div>
+      </sc-if>
+    </div>
+  </sc-for>
+</section>
+
+
+<section class="dk-card" aria-labelledby="m11" style="background: #d8f6c8; color: #000; border-radius: 24px; padding: clamp(20px, 3.4cqi, 36px); display: flex; flex-direction: column; gap: 8px">
+  <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; padding-bottom: 8px">
+    <h2 id="m11" style="margin: 0; font: 700 clamp(24px, 3.2cqi, 36px)/1.1 var(--font-display)">How Clara compares nationally</h2>
+    <span style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font: 400 13px/1.4 var(--font-display)">STAR assessments · May 2026</span>
+  </div>
+  <sc-for list="{{stars}}" as="x" hint-placeholder-count="2">
+    <div style="display: flex; flex-direction: column; gap: 10px; padding: 16px 0; border-top: 1.5px solid rgba(0,0,0,0.25)">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+        <div style="flex: 0 0 190px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px">
+          <span style="font: 600 20px/1.2 var(--font-display)">{{x.label}}</span>
+          <span style="display: inline-flex; align-items: center; gap: 8px; font: 700 15px/1.2 var(--font-display)"><span style="width: 14px; height: 14px; border-radius: 3px; background: {{x.bandBg}}; flex: none" aria-hidden="true"></span>{{x.bandName}}</span>
+        </div>
+        <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 6px" role="img" aria-label="STAR national scale: Clara is in {{x.bandName}}">
+          <div style="position: relative; padding-top: 16px">
+            <div style="height: 18px; border-radius: 999px; background: {{x.grad}}"></div>
+            <span style="position: absolute; top: 0; left: {{x.marker}}; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center">
+              <span style="width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 10px solid #000"></span>
+              <span style="width: 0; height: 26px; border-left: 2px dashed #000; margin-top: -2px"></span>
+            </span>
+          </div>
+          <div style="position: relative; height: 12px; font: 400 11px/1 var(--font-display)" aria-hidden="true">
+            <span style="position: absolute; left: 12.5%; transform: translateX(-50%)">700</span>
+            <span style="position: absolute; left: 25%; transform: translateX(-50%)">800</span>
+            <span style="position: absolute; left: 37.5%; transform: translateX(-50%)">900</span>
+            <span style="position: absolute; left: 50%; transform: translateX(-50%)">1000</span>
+            <span style="position: absolute; left: 62.5%; transform: translateX(-50%)">1100</span>
+            <span style="position: absolute; left: 75%; transform: translateX(-50%)">1200</span>
+            <span style="position: absolute; left: 87.5%; transform: translateX(-50%)">1300</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding-top: 2px; font: 700 12px/1.2 var(--font-display)">
+            <span>Developing</span>
+            <span>Above benchmark</span>
+          </div>
+        </div>
+        <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px">
+          <p style="margin: 0; font: 400 15px/1.45 var(--font-display)">Clara is <strong>at or above the benchmark</strong> for her year. She scored higher than {{x.pr}} out of 100 P5 students nationally<sc-if value="{{isNumbers}}" hint-placeholder-val="{{ false }}"><span> (score {{x.score}})</span></sc-if>.</p>
+          <p style="margin: 0; font: 700 14px/1.4 var(--font-display)">{{x.focusShort}}</p>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 4px 20px; padding-left: clamp(0px, calc(100cqi - 560px), 218px)">
+        <button type="button" aria-expanded="{{x.open}}" onClick="{{x.toggle}}" style="min-height: 32px; padding: 0; border: 0; background: transparent; color: #000; font: 700 14px/1.2 var(--font-display); text-decoration: underline; cursor: pointer">{{x.toggleLabel}}</button>
+      </div>
+      <sc-if value="{{x.open}}" hint-placeholder-val="{{ false }}">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 6px 32px; padding-left: clamp(0px, calc(100cqi - 560px), 218px)">
+          <sc-for list="{{x.domains}}" as="m" hint-placeholder-count="6">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid rgba(0,0,0,0.15)">
+              <span style="font: 400 14px/1.35 var(--font-display)">{{m.name}}</span>
+              <span style="flex: none; display: inline-flex; align-items: center; gap: 6px; font: 700 13px/1 var(--font-display)"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{m.bg}}" aria-hidden="true"></span>{{m.label}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </sc-for>
+</section>
+
+
+
+<section aria-labelledby="m12" class="cr-leaves" style="position: relative; overflow: hidden; isolation: isolate; color: #000; border-radius: 24px; padding: clamp(28px, 6cqi, 72px) clamp(16px, 5cqi, 56px); display: flex; justify-content: center; align-items: flex-start">
+<div style="width: 100%; max-width: 720px; display: flex; flex-direction: column">
+  <div style="position: relative; width: 100%; max-width: 720px; transform: rotate(-0.8deg)">
+    <article class="bina-letter" style="position: relative; border: solid transparent; border-width: 40px 24px 36px 24px; padding: clamp(14px, 3cqi, 32px) clamp(10px, 4cqi, 44px); box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; padding-bottom: 16px; border-bottom: 1.5px solid rgba(0,0,0,0.25)">
+      <h2 id="m12" style="margin: 0; font: 700 11px/1.2 var(--font-display); letter-spacing: 0.14em; text-transform: uppercase">A letter from teacher</h2>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 30px; font: 400 17px/30px var(--font-display)">
+      <p style="margin: 0">Clara thinks carefully about her work before she hands it in, making sure her ideas are well thought through and clearly presented. She loves our class readings and is often quick to volunteer to read or answer a question, bringing real thoughtfulness to our discussions.</p>
+      <p style="margin: 0">She gets along well with her classmates and is always respectful of everyone around her. It has been a pleasure to watch her confidence grow this term, both in her work and in how comfortably she shares her voice with the group. We look forward to seeing her back after the break.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 8px">
+      <span style="font: 400 17px/1.5 var(--font-display)">Warmly,</span>
+      <span style="font: 600 34px/1.1 'Caveat', cursive; color: #000">Ms. Rivera</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 14px; max-width: min(440px, 100% - clamp(0px, (100cqi - 560px) * 1000, 96px))">
+      <p style="margin: 0; padding: 2px 0 2px 18px; border-left: 4px solid #000; font: italic 400 15px/1.6 var(--font-display)">Thank you for being part of Clara’s journey this year. We can’t wait to explore Freshwater together.</p>
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font: 600 26px/1.1 'Caveat', cursive; color: #000">Ian Sato</span>
+        <span style="font: 400 13px/1.3 var(--font-display)">Head of School</span>
+      </div>
+    </div>
+  </article>
+    <img src="./assets/15709e9839fb27f984e70484d121a545.webp" alt="" aria-hidden="true" style="position: absolute; z-index: 2; bottom: clamp(4px, 1.5cqi, 16px); right: clamp(8px, 3cqi, 40px); width: clamp(80px, 13cqi, 145px); height: auto; pointer-events: none">
+    <img src="./assets/33ddacbadc6358120de75dfea468e3a4.webp" alt="" aria-hidden="true" style="position: absolute; z-index: 2; top: clamp(-56px, -4cqi, -10px); right: clamp(-60px, -4cqi, -6px); width: clamp(72px, 10cqi, 140px); height: auto; transform: rotate(6deg); pointer-events: none; filter: drop-shadow(0 6px 8px rgba(0,0,0,0.18))">
+  </div>
+</div>
+</section>
+
+
+<section aria-labelledby="m13" style="background: #ff8a3d; color: #000; border-radius: 24px; padding: clamp(20px, 3.4cqi, 36px); display: flex; flex-direction: column; gap: 16px">
+  <h2 id="m13" style="margin: 0; font: 700 clamp(24px, 3.2cqi, 36px)/1.1 var(--font-display)">Student voice &amp; work samples</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px">
+    <sc-for list="{{work}}" as="w" hint-placeholder-count="3">
+      <article style="grid-column: {{w.span}}; display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: #000; color: #d8f6c8">
+        <div style="position: relative; aspect-ratio: {{w.ratio}}; background: {{w.bg}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
+          <sc-if value="{{w.isVideo}}" hint-placeholder-val="{{ false }}">
+            <video src="{{w.src}}" poster="{{w.poster}}" controls="" preload="none" playsinline="" aria-label="{{w.alt}}" style="width: 100%; height: 100%; object-fit: cover; display: block; background: #000"></video>
+          </sc-if>
+          <sc-if value="{{w.isImage}}" hint-placeholder-val="{{ true }}">
+            <img src="{{w.src}}" alt="{{w.alt}}" style="width: 100%; height: 100%; object-fit: {{w.fit}}; display: block">
+          </sc-if>
+          <sc-if value="{{w.mine}}" hint-placeholder-val="{{ true }}">
+            <span style="position: absolute; z-index: 2; left: 8px; top: 12px; display: block; padding: 12px 20px 13px; transform: rotate(-4deg); pointer-events: none"><img src="./assets/b5e28df787dc041d6e63ae808d9944e0.webp" alt="" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; filter: drop-shadow(1px 2px 1px rgba(0,0,0,0.25))"><span style="position: relative; display: block; color: #000; font: 700 11px/1 var(--font-display); letter-spacing: 0.06em; white-space: nowrap">CHOSEN BY ME</span></span>
+          </sc-if>
+        </div>
+        <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+          <span style="align-self: flex-start; font: 700 10px/1.2 var(--font-display); letter-spacing: 0.09em; text-transform: uppercase">{{w.subject}}</span>
+          <h3 style="margin: 0; font: 600 18px/1.25 var(--font-display)">{{w.title}}</h3>
+          <p style="margin: 0; font: 400 15px/1.5 var(--font-display); font-style: italic">{{w.caption}}</p>
+          <a href="#" style="margin-top: auto; min-height: 44px; display: inline-flex; align-items: center; color: #ffe916; font: 700 14px/1 var(--font-display)">{{w.linkText}}</a>
+        </div>
+      </article>
+    </sc-for>
+  </div>
+  <p style="margin: 0; font: 400 14px/1.5 var(--font-display)">Want to see more of Clara’s work? Ask Ms. Rivera — she’s happy to share.</p>
+</section>
+
+
+<section aria-labelledby="m14" class="cr-fresh" style=" color: #000; border-radius: 24px; overflow: hidden; padding: clamp(20px, 3.4cqi, 36px) clamp(20px, 3.4cqi, 36px) clamp(56px, 8cqi, 110px); display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <h2 id="m14" style="margin: 0; font: 700 clamp(24px, 3.2cqi, 36px)/1.1 var(--font-display)">Coming up next: Freshwater</h2>
+    </div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px">
+    <sc-for list="{{nextUp}}" as="n" hint-placeholder-count="9">
+      <div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 16px; background: #d8f6c8">
+        <span style="font: 700 11px/1.2 var(--font-display); letter-spacing: 0.12em; text-transform: uppercase">{{n.subject}}</span>
+        <span style="font: 600 18px/1.25 var(--font-display)">{{n.topic}}</span>
+        <p style="margin: 0; font: 400 14px/1.5 var(--font-display)">{{n.learn}}</p>
+        <div style="display: flex; align-items: flex-start; gap: 10px; padding-top: 10px; border-top: 1.5px solid #000">
+          <p style="margin: 0; font: italic 400 14px/1.5 var(--font-display)"><strong style="font-style: normal; font-weight: 700; margin-right: 5px">Ask:</strong>{{n.ask}}</p>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+
+<footer style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; padding: 8px 4px 0; font: 400 12px/1.5 var(--font-display); color: #d8f6c8">
+  <span>bina school · End-of-year report 2025–26</span>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"colourMode":{"editor":"enum","options":["Dark","Light"],"default":"Dark"},"expertColor":{"editor":"enum","options":["Lagoon","Sky blue","Deep ocean","Grape"],"default":"Lagoon"},"proficientColor":{"editor":"enum","options":["Clover","Sky blue","Lagoon"],"default":"Clover"},"$preview":{"width":1200,"height":5200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const EXP = { 'Lagoon': ['#55eed4', '#000000'], 'Sky blue': ['#78c0fe', '#000000'], 'Deep ocean': ['#025eb9', '#d8f6c8'], 'Grape': ['#632aa8', '#d8f6c8'] };
+    const ex = EXP[this.props.expertColor ?? 'Lagoon'] || EXP['Lagoon'];
+    const expertBg = ex[0], expertFg = ex[1];
+    const PROF = { 'Sky blue': '#78c0fe', 'Lagoon': '#55eed4', 'Clover': '#64e27b' };
+    const profBg = PROF[this.props.proficientColor ?? 'Clover'] || PROF['Clover'];
+    const themeAttr = (this.props.colourMode ?? 'Dark') === 'Dark' ? 'dark' : 'light';
+    const habitColor = expertBg === '#632aa8' ? '#025eb9' : '#632aa8';
+    const SUBJ_DATA = [{"id": "lit", "name": "Literacy", "units": [{"t": "Composition", "st": [["Write well-structured opinion pieces with reasons to justify opinion interwoven.", 3, 72], ["Organize paragraphs around a theme.", 2, 61], ["In non-narrative material, use simple organizational devices (e.g., headings and sub-headings).", 3, 91], ["Assess the effectiveness of their own and others’ writing and suggest improvements.", 2, 73], ["Propose changes to grammar and vocabulary to improve consistency, including the accurate use of pronouns in sentences.", 2, 65], ["Provide a concluding statement or section.", 3, 78], ["Introduce a topic and group related information together; include illustrations when useful to aid comprehension.", 3, 76], ["Develop the topic with facts, definitions, and details.", 3, 97], ["Choose words and phrases for effect.", 3, 74], ["Select appropriate text structure for a writing purpose and sequence content for clarity and audience impact.", 3, 92], ["Use appropriate simple, compound, and complex sentences to express and combine ideas.", 3, 83], ["Use vocabulary, including technical vocabulary, relevant to the text type and purpose, and appropriate sentence structures to express and combine ideas.", 3, 80]]}, {"t": "Handwriting", "st": [["Increase the legibility, consistency, and quality of their handwriting [for example, by ensuring that the downstrokes of letters are parallel and equidistant; that lines of writing are spaced sufficiently so that the ascenders and descenders of letters do not touch", 3, 93]]}, {"t": "Reading", "st": [["Identify and know the meaning of common prefixes (e.g., un-, re-, pre-) and derivational suffixes (e.g., -able, -ness, -ment).", 3, 73], ["Use a dictionary independently to find the meanings of new words encountered in texts.", 3, 82], ["Discuss and explain the meaning of unfamiliar words using context clues from surrounding text.", 3, 88], ["Identify and articulate themes and conventions in a variety of books, including fiction, poetry, and plays.", 3, 65], ["Discuss how specific language choices, structural elements, and presentation styles contribute to the overall meaning of the text.", 2, 66], ["Identify and analyze features of figurative language, such as metaphors, similes, and personification.", 3, 84], ["Identify how the author’s use of language, structure, and visual elements contribute to the overall meaning of the text.", 3, 91], ["Determine and articulate important ideas, events, or details in texts, explaining their significance to the overall content.", 3, 97], ["Read aloud with fluency, demonstrating understanding through intonation, tone, and volume that matches the text's meaning and emotion.", 3, 74], ["Regularly check understanding of texts by summarizing main points and discussing comprehension with peers or teachers.", 3, 83], ["Formulate and ask questions to deepen understanding of texts, seeking clarification when necessary.", 3, 89], ["Summarize information from texts, accurately identifying and paraphrasing main ideas and supporting details.", 3, 97], ["Make logical predictions about upcoming events or outcomes in the text based on both explicit information and implied clues.", 4, 92], ["Draw well-supported inferences about characters’ feelings, thoughts, and motives from their actions and dialogue.", 3, 75], ["Justify inferences with direct evidence from the text, explaining how the evidence supports the inference.", 2, 79], ["Use text features such as headings, subheadings, captions, and digital search tools to locate specific information quickly and accurately.", 3, 90], ["Utilize print and digital resources to gather and verify information about a topic, ensuring the accuracy and relevance of the information.", 3, 79], ["Actively participate in discussions about books, respecting turn-taking, and listening to others’ perspectives.", 4, 89], ["Clearly express ideas and responses to texts in discussions, supporting points with evidence from the text and responding constructively to others' contributions.", 3, 75], ["Identify and discuss specific words and phrases that capture the reader’s interest and stimulate imagination.", 3, 90]]}, {"t": "Vocabulary and grammar", "st": [["Summarise information through paraphrasing", 2, 61], ["Edit own text's grammar, punctuation and vocabulary to improve consistency, including the accurate use of pronouns in sentences, to enhance effects and clarify meaning ongoing", 3, 86], ["Proof-read for spelling and punctuation errors independently ongoing", 3, 96], ["Discussing the language used to describe the traits of characters in stories, their actions and motivations: ‘Claire was so lonely; she desperately wanted a pet and she was afraid she would do anything, just anything, to have one to care for’", 3, 92]]}]}, {"id": "pho", "name": "Phonics & spelling", "units": [{"t": "Spelling", "st": [["Use the /ʌ/ sound spelt ou.", 4, 80], ["Use the /ɪ/ sound spelt y elsewhere than at the end of words.", 3, 75], ["Spell further homophones.", 3, 86], ["Use conventional spelling for high-frequency and other studied words and for adding suffixes to base words (e.g., sitting, smiled, cries, happiness).", 3, 87], ["Read and write more complex words with consonant digraphs and consonant blends (e.g., shrinking, against, rocket).", 4, 91], ["Read and write consonant digraphs representing different sounds (e.g., machine, change, school).", 4, 91], ["Consult reference materials, including dictionaries, to check and correct spellings.", 3, 97]]}]}, {"id": "math", "name": "Maths", "units": [{"t": "Addition & Subtraction", "st": [["Fluently add numbers within 20 without writing anything down or using manipulatives (mental math)", 4, 87], ["Fluently subtract numbers within 20 without writing anything down or using manipulatives (mental math)", 3, 80], ["Add numbers together mentally with a 3 digit number + one digit number", 3, 88], ["Add numbers together mentally with a 3 digit number + a tens number", 4, 74], ["Add numbers together mentally with a 3 digit number + a hundreds number", 4, 94], ["Subtract numbers mentally with a 3 digit number + one digit number", 3, 78], ["Subtract numbers mentally with a 3 digit number + a tens number", 3, 71], ["Subtract numbers mentally with a 3 digit number + a hundreds number", 3, 73], ["Estimate the answer to a calculation with reasons to justify", 3, 75], ["Add numbers with up to three digits, using formal written methods of columnar addition", 3, 93], ["Subtract numbers with up to three digits, using formal written methods of columnar subtraction", 3, 86], ["Solve problems, including missing number problems, using number facts, place value, and more complex addition and subtraction", 3, 96], ["Solve combinations of addition and subtraction in 2-step word problems within 100", 3, 97]]}, {"t": "Fractions", "st": [["Identify a 10th of an object", 4, 89], ["Identify 10ths of different wholes", 4, 95], ["Identify and describe why a 10th of one size whole cannot be equally compared to a 10th of a different size whole", 4, 91], ["Count up in 10ths", 4, 96], ["Count down in 10ths", 4, 97], ["Identify and describe the properties of a unit fraction", 4, 86], ["Identify and describe the properties of a non-unit fraction", 4, 82], ["Find fractions of a set of objects in non-unit fractions", 4, 92], ["Compare and order unit fractions, and fractions with the same denominators", 4, 88], ["Add fractions with the same denominator", 4, 90], ["Subtract fractions with the same denominator", 4, 72], ["Recognise and show, using diagrams, equivalent fractions with small denominators", 4, 87]]}, {"t": "Multiplication & Division", "st": [["Identify the inverse relationship between multiplication and division", 3, 73], ["Estimate and use inverse operations to check answers of division problems", 3, 78], ["Recall and use multiplication and division facts for the 3 multiplication tables", 3, 91], ["Recall and use multiplication and division facts for the 4 multiplication tables", 3, 82], ["Recall and use multiplication and division facts for the 8 multiplication tables", 3, 76], ["Write and calculate mathematical statements for multiplication and division using the multiplication tables that they know", 3, 76], ["Multiply 2 digit by 1 digit numbers for the multiplications that they know using mental strategies", 3, 78], ["Multiply 2 digit by 1 digit numbers for the multiplications that they know using formal written methods", 3, 84], ["Solve missing number problems involving multiplication and division in which n objects are connected to m objects", 3, 72], ["Solve positive integer scaling problems and correspondence problems in which n objects are connected to m objects", 3, 78]]}, {"t": "Place Value", "st": [["Identify and say numbers to 1000", 3, 93], ["Read and write numbers up to 1000 in numerals and in words", 3, 87], ["Recognise the place value of each digit in a four-digit number (thousands, hundreds, tens, ones)", 3, 96], ["Compare and order numbers up to 1000", 3, 93], ["Skip count by 5's to 1000", 3, 74], ["Skip count by 10's to 1000", 3, 71], ["Skip count by 100's to 1000", 4, 91], ["Identify, represent, and estimate numbers to 1000 using different representations", 3, 95], ["Find 10 more or less than a given number within 1000", 4, 92], ["Find 100 more or less than a given number within 1000", 3, 90], ["Count from 0 in multiples of 100 to 1000", 4, 88]]}]}, {"id": "sci", "name": "Technical Science", "units": [{"t": "Reactions", "st": [["Describe reversible changes in materials (e.g., dissolving, mixing, state changes).", 4, 95], ["Explain new material formation in irreversible changes (e.g., burning, acid reactions).", 3, 96], ["Explore heating effects on everyday materials.", 3, 97], ["Investigate new material formation from mixing substances.", 3, 95], ["Demonstrate reversible changes (e.g., dissolving, mixing, state changes).", 4, 93], ["Explain irreversible changes resulting in new materials (e.g., burning, acid reactions).", 3, 73], ["Investigate heating and cooling effects in everyday situations.", 3, 97]]}, {"t": "Working Scientifically & Safely", "st": [["Ask relevant questions and use different types of scientific enquiries to answer them.", 3, 86], ["Set up simple practical enquiries, comparative and fair tests.", 3, 91], ["Make systematic and careful observations and, where appropriate, take accurate measurements using standard units, using a range of equipment, including thermometers and data loggers.", 3, 83], ["Record findings using simple scientific language, drawings, labelled diagrams, keys, bar charts, and tables.", 3, 81], ["Report findings through oral and written explanations, displays, presentations.", 3, 95], ["Use results to draw simple conclusions, make predictions for new values, suggest improvements, and raise further questions.", 3, 95], ["Identify differences, similarities, or changes related to simple scientific ideas and processes.", 3, 88], ["Consider safety rules for equipment and procedures.", 3, 59], ["Discuss graphing data from tables.", 2, 61], ["Identify numerical and visual patterns in data.", 2, 79], ["Understand and evaluate testing fairness.", 3, 95]]}]}, {"id": "soc", "name": "Social Science", "units": [{"t": "Communication & Action", "st": [["Share ideas and information about social studies topics through oral presentations, drawings, writing, or digital tools.", 3, 89], ["Express opinions respectfully and support them with simple reasons or evidence from research or experience.", 3, 99]]}, {"t": "Historical Period Study", "st": [["Identify early civilizations and where they developed, including Mesopotamia, Ancient Egypt, and the Indus Valley.", 3, 97], ["Compare how daily life looked for different groups within ancient societies (e.g., farmers, rulers, artisans, traders).", 2, 82], ["Describe key features of early civilizations such as writing, farming, religion, government, and city life.", 3, 96], ["Explain the importance of rivers, land, and climate in the development of early settlements.", 3, 95], ["Describe some early belief systems and mythologies from different regions (e.g., Ancient Egyptian religion, Mesopotamian gods, early Hinduism).", 3, 68], ["Recognize the role of stories, art, and monuments in passing down values, beliefs, and knowledge.", 3, 56], ["Identify important inventions and cultural contributions (e.g., writing systems, calendars, tools, architecture) of ancient civilizations.", 3, 65], ["Describe the key features and legacies of classical civilizations such as Ancient Greece, Ancient Rome, the Maurya Empire, and the Achaemenid Empire.", 2, 75], ["Explore how trade, exploration, and conquest led to contact and exchange between cultures.", 2, 87], ["Explain how governments and leadership systems developed, including early forms of democracy and empires.", 2, 87], ["Investigate how archaeologists and historians learn about the past through artifacts, ruins, and stories.", 3, 99]]}, {"t": "Physical Geography", "st": [["Identify different climate zones, biomes and vegetation belts in the world on a map", 3, 56]]}, {"t": "Societies & Civilizations", "st": [["Identify features of early and present-day communities, including types of work, daily life, and community roles.", 3, 99], ["Compare past and present communities to identify how they have changed over time.", 3, 99]]}, {"t": "Spatial Awareness & Mapping", "st": [["Use maps, globes, and other geographic tools to identify continents, oceans, countries, and cardinal directions.", 3, 85], ["Create simple maps using symbols, a legend, and compass rose to represent features of familiar places.", 3, 93], ["Locate items on a map using 4-figure grid references", 4, 97], ["Locate items on a map using 6-figure grid references", 2, 85], ["Identify the latitude, longitude and equator on a map", 3, 96], ["Identify where the Northern and Southern hemispheres are on a map", 4, 92]]}]}, {"id": "art", "name": "The Arts", "units": [{"t": "Drama", "st": [["Use facial expression, voice, and movement to show characters and feelings in simple scenes.", 4, 91], ["Use props, simple costumes, and movement to support dramatic storytelling.", 3, 77], ["Work with a group to create and act out short stories, scenes, or role-plays.", 3, 91], ["Give and receive simple feedback respectfully after performances.", 4, 80], ["Identify specific choices actors made to show a character or emotion.", 3, 97], ["Use clear voice and appropriate volume when speaking in role.", 4, 74], ["Use correct drama terms (e.g., character, setting, emotion, scene).", 4, 95], ["Memorize and perform simple lines with expression and focus.", 3, 90], ["Rehearse and perform short scripted plays, following dialogue, cues, and sequence of scenes.", 4, 93], ["Develop characters by exploring motivation, backstory, and relationships in solo or group work.", 4, 86], ["Follow cues and sequence actions to maintain focus and timing during performance and transitions.", 3, 79]]}, {"t": "Visual Arts", "st": [["Create artworks using a variety of materials (e.g., pencil, paint, collage, clay, digital tools) to express an idea, mood, or story.", 3, 76], ["Plan, modify, and finalize artworks using sketches or drafts.", 3, 97], ["Describe personal responses to visual artworks using basic vocabulary (e.g., bright, smooth, balanced).", 3, 92], ["Participate in respectful discussions about artworks by peers and artists.", 4, 92], ["Recognize how art reflects personal or community traditions and ideas.", 3, 94], ["Use art tools (e.g., scissors, paintbrushes, glue sticks, pencils) safely and with control.", 4, 86], ["Care for materials and clean up workspace responsibly.", 3, 95]]}]}, {"id": "pe", "name": "P.E.", "units": [{"t": "Movement Skills and Techniques", "st": [["Use running, jumping, throwing, and catching both in isolation and in combination, developing flexibility, strength, technique, control, and balance through athletics and gymnastics.", 3, 88], ["Perform weight transfer, and balances, and incorporate different jumping techniques into routines.", 3, 75]]}, {"t": "Physical and Emotional Awareness", "st": [["Demonstrate acceleration and deceleration of movement, different levels, movement pathways, and use of space and flow in movement sequences, understanding symmetry, shapes, and angles.", 3, 97]]}]}, {"id": "sel", "name": "SEL", "units": [{"t": "Communication", "st": [["Identify different types and styles of communication among their own cultures, communities and other cultures, communities", 4, 89], ["Identify differences and similarities in communication (body language, verbal, nonverbal, hand gestures, facial expressions) within cultures", 4, 96], ["Understand that there are communication strategies which can help when there is miscommunication", 4, 88]]}, {"t": "Growing Confidently and Creatively", "st": [["Communicate in a group on factors of their own personal learning environment", 3, 77], ["Identify factors that contribute to a good learning environment", 4, 89], ["Understand that self-assessment and reflection practices and strategies exist", 3, 86], ["Understand that exploring differing and shared perspectives expands their understanding on an issue or topic", 4, 97]]}, {"t": "Who Are We?", "st": [["Show an ability to Identify and discuss what they have learnt about themselves through learning about various cultures", 3, 76], ["Identify events that happened prior to their lifetime that are closely related to events that are special to them now", 3, 90], ["Identify some changes that have happened in events that are special to them from the past to now", 4, 88], ["Identify the reason why several significant events are celebrated in the ways they are", 3, 96]]}, {"t": "Who Are You?", "st": [["Identify how personal qualities contribute to identities and inform world views", 4, 90], ["Identify shared values with others and with culture familiar and unfamiliar to them", 4, 96], ["Identify the roles that their culture and language play in shaping their group and national identities", 3, 78], ["Understand that different peoples and cultures accept different values (with may or may not be the same as their own accepted values)", 4, 88], ["Understand that they can share values with others and cultures familiar and unfamiliar to them", 4, 93]]}]}];
+    const st = Object.assign({ otSel: null, otHover: null, mode: 'words', open: 'math', unit: {}, rev: {}, keyMore: false, howOpen: false, attOpen: false, reflect: {}, checks: {} }, this.state || {});
+    const numbers = st.mode === 'numbers';
+    const LV = {
+      1: { word: 'Exploring', range: '0–49%', bg: '#ff8a3d', fg: '#000000', mid: 45, meaning: 'Starting out with new ideas; needs a lot of support.', long: 'The student is beginning to engage with new concepts or skills. They show early awareness but are not yet applying the knowledge or skills consistently, and often need significant support and guidance.' },
+      2: { word: 'Developing', range: '50–69%', bg: '#ffe916', fg: '#000000', mid: 60, meaning: 'Making clear progress; still needs some practice.', long: 'The student is making noticeable progress. They can perform tasks with some consistency but may still need support or further practice to reach full competence. Errors are part of the learning process.' },
+      3: { word: 'Proficient', range: '70–84%', bg: profBg, fg: '#000000', mid: 77.5, meaning: 'Consistent, independent and accurate.', long: 'The student consistently shows strong understanding and works independently, accurately and efficiently. Occasional errors happen, but they can usually correct them on their own.' },
+      4: { word: 'Expert', range: '85–100%', bg: expertBg, fg: expertFg, mid: 92.5, meaning: 'Deep mastery; can explain it to others.', long: 'The student shows exceptional mastery. They work accurately and independently, understand deeply enough to teach others, and their work shows creativity and critical thinking.' }
+    };
+    const lvl = (p) => (p >= 85 ? 4 : p >= 70 ? 3 : p >= 50 ? 2 : 1);
+    const pipsFor = (n, fg) => [1, 2, 3, 4].map((i) => ({ fill: i <= n ? fg : 'transparent', border: fg }));
+    const chip = (id, pct) => {
+      const n = lvl(pct); const l = LV[n]; const show = numbers;
+      return {
+        word: l.word, num: pct + '%', bg: l.bg, fg: l.fg, showNum: show, pips: pipsFor(n, l.fg),
+        title: l.word,
+        aria: l.word + (show ? ', ' + pct + ' percent' : '') + '. Tap to ' + (show && !numbers ? 'hide' : 'show') + ' the percentage',
+        toggle: () => this.setState((s) => ({ rev: Object.assign({}, s.rev, { [id]: !s.rev[id] }) }))
+      };
+    };
+    const segLight = (on) => ({ bg: on ? '#000000' : '#55eed4', fg: on ? '#d8f6c8' : '#000000' });
+    const pos = (p) => (Math.max(0, Math.min(100, (p - 40) / 60 * 100))).toFixed(2);
+
+    // March 2026 overall grades from the March report (Phonics: from its March Learning Ladders standards; SEL: "Practising Humanity")
+    const PREV_SRC = { lit: 3, math: 4, sci: 4, soc: 3, art: 4, pe: 4, sel: 3 };
+    // Students working in a higher-level group (maths, literacy, phonics or spelling only): subject id -> level
+    const ABOVE_LEVEL = { math: 6 };
+    const TEACHER_COMMENT = {"lit": "Clara has grown a lot as a writer this term. Her opinion pieces now give clear reasons, and her reading responses show real thought. Next, she is working on organising her paragraphs around one main idea.", "pho": "Clara spells most common patterns accurately and is getting better at checking her own work. She sometimes rushes tricky words, so slowing down to sound them out will help.", "math": "Maths has been a real highlight. Clara reasons confidently with large numbers and explains her thinking clearly to others. Keeping her times tables quick will help her take on harder problems.", "sci": "Clara has made good progress since March and asks great questions during investigations. She is still building confidence in recording results and explaining what they show, and we are giving her extra support with this.", "soc": "Clara enjoys our discussions about people and places, but this term’s map and research work was harder for her. We will practise grid references and note-taking together so she feels more secure.", "art": "Clara is a natural performer. She uses her voice, face and movement with real confidence, and gives thoughtful, kind feedback to classmates.", "pe": "Clara has worked hard on her balance and control and it shows in her routines. She is now linking movements more smoothly and should be proud of how far she has come.", "sel": "Clara is a caring, reflective member of our class. She listens well, shares her perspective respectfully and helps others feel included."};
+    const TEACHER_NEXT = {
+      lit: 'Keep reading for pleasure every day to build fluency, vocabulary and confidence.',
+      math: 'Review multiplication facts and keep building fluency with multiplication and division.'
+    };
+    const HOME = {
+      lit: 'Pick books from the summer reading list Ms. Rivera will share, and read together for a few minutes every day.',
+      pho: 'Go on a word hunt for tricky spellings on signs and menus, then check them in a dictionary together.',
+      math: 'Play quick-fire times-table games on car rides, and let Clara be the quiz master.',
+      sci: 'Make a simple table of something you measure together (like daily temperature) and talk about the pattern.',
+      soc: 'Pick an ancient civilisation and compare a day in the life of a farmer and a ruler.',
+      art: 'Ask Clara to perform a favourite scene for the family and explain the choices she made.',
+      pe: 'Set up a family obstacle course that mixes running, jumping and balancing.',
+      sel: 'At dinner, try a “talking object”: only the person holding it speaks.'
+    };
+    const STAR = {
+      lit: { test: 'Star Reading', date: '26 May 2026', score: 1031, pr: 79, ge: 'a typical P6 student would be 40% of the way through the year',
+        cuts: [['Urgent intervention', '600–850', 600, 850], ['Intervention', '851–920', 851, 920], ['On watch', '921–957', 921, 957], ['At/above benchmark', '958–1400', 958, 1400]],
+        extra: 'Reading range (ZPD): book levels 3.6–5.6, the right level of challenge without frustration.',
+        domains: [['Literature: elements and ideas', 95], ['Literature: structure, genre and author’s craft', 93], ['Informational text: information and ideas', 94], ['Informational text: organisation, purpose and language', 91], ['Informational text: analysis and evaluation', 91], ['Vocabulary development', 96]],
+        focus: 'Every area is Secure. The lowest, at 91, are organisation & language use and analysis & evaluation of informational texts.' },
+      math: { test: 'Star Math', date: '27 May 2026', score: 1033, pr: 86, ge: 'a typical P6 student would be halfway through the year',
+        cuts: [['Urgent intervention', '600–877', 600, 877], ['Intervention', '878–928', 878, 928], ['On watch', '929–959', 929, 959], ['At/above benchmark', '960–1400', 960, 1400]],
+        extra: 'Algebra readiness: exceeding expectations.',
+        domains: [['Whole number concepts', 91], ['Whole number operations', 86], ['Fraction concepts', 86], ['Operations & algebraic thinking', 86], ['Measurement', 88], ['Data representation', 98], ['Data analysis', 89], ['Geometry', 68]],
+        focus: 'Geometry (68, Developing). Every other area is Secure.' }
+    };
+    const domainLook = (v) => v >= 80 ? { w: 'Secure', bg: '#000000', fg: '#d8f6c8' } : v >= 60 ? { w: 'Developing', bg: '#ffe916', fg: '#000000' } : { w: 'Beginning', bg: '#ff8a3d', fg: '#000000' };
+
+    // On-track snapshot (placeholder metric, sample scores 0–100; Growing < 16, On track 16–84, Excelling > 84)
+    const otBand = (v) => v > 84 ? ['Excelling', '#025eb9'] : v >= 16 ? ['On track', '#64e27b'] : ['Growing', '#ffe916'];
+    const otIcon = (band, ink) => {
+      const k = ink || '#000';
+      const base = '<path d="M3.5 21h17" stroke="' + k + '" stroke-width="1.6" stroke-linecap="round"/>';
+      let g;
+      if (band === 'Growing') {
+        g = '<path d="M12 21v-8" stroke="' + k + '" stroke-width="1.6" stroke-linecap="round"/>' +
+            '<path d="M12 15.5c-4 0-6.6-2.4-6.6-5.8 3.9 0 6.6 2.2 6.6 5.8z" fill="#ffe916" stroke="' + k + '" stroke-width="1.4" stroke-linejoin="round"/>' +
+            '<path d="M12 13.2c0-3.8 2.6-6.4 6.6-6.4 0 3.8-2.6 6.4-6.6 6.4z" fill="#ffe916" stroke="' + k + '" stroke-width="1.4" stroke-linejoin="round"/>';
+      } else if (band === 'On track') {
+        g = '<path d="M12 21V4.5" stroke="' + k + '" stroke-width="1.6" stroke-linecap="round"/>' +
+            '<path d="M12 17c-3.3 0-5.4-2-5.4-4.8 3.2 0 5.4 1.8 5.4 4.8z" fill="#64e27b" stroke="' + k + '" stroke-width="1.4" stroke-linejoin="round"/>' +
+            '<path d="M12 14.6c0-3 2.1-5 5.4-5 0 3-2.1 5-5.4 5z" fill="#64e27b" stroke="' + k + '" stroke-width="1.4" stroke-linejoin="round"/>' +
+            '<path d="M12 9.6c-2.6 0-4.3-1.6-4.3-3.9 2.5 0 4.3 1.4 4.3 3.9z" fill="#64e27b" stroke="' + k + '" stroke-width="1.4" stroke-linejoin="round"/>' +
+            '<path d="M12 6.8c0-2.2 1.4-3.8 3.6-3.8 0 2.2-1.4 3.8-3.6 3.8z" fill="#64e27b" stroke="' + k + '" stroke-width="1.4" stroke-linejoin="round"/>';
+      } else {
+        g = '<path d="M7.2 15.6c-2.3.1-3.9-1.5-3.7-3.6.1-1.3.9-2.3 2-2.7-.4-2.4 1.6-4.5 4-4 .8-1.6 2.6-2.5 4.4-1.9 1.4.4 2.3 1.5 2.5 2.8 2.1-.1 3.8 1.7 3.4 3.8 1.2.6 1.8 1.9 1.5 3.2-.4 1.6-1.9 2.6-3.5 2.4-.9 1-2.4 1.4-3.7.9-1.1.7-2.6.6-3.6-.2-1 .5-2.2.3-3.3-.7z" fill="#025eb9" stroke="' + k + '" stroke-width="1.4" stroke-linejoin="round"/>' +
+            '<path d="M12 21v-7.5M12 15.6l-2.6-2.4M12 14.6l2.4-2.2" stroke="' + k + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<circle cx="8" cy="9.6" r="1.15" fill="#d8f6c8"/><circle cx="12.6" cy="7" r="1.15" fill="#d8f6c8"/><circle cx="16.6" cy="10.4" r="1.15" fill="#d8f6c8"/>';
+      }
+      return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">' + g + base + '</svg>');
+    };
+
+
+    const OT_SUBJ = { lit: 58, pho: 55, math: 88, sci: 12, soc: 24, art: 92, pe: 64, sel: 86 };
+    const OT_NAMES = { lit: 'Literacy', pho: 'Phonics & spelling', math: 'Maths', sci: 'Technical Science', soc: 'Social Science', art: 'The Arts', pe: 'P.E.', sel: 'SEL' };
+    const otScore = Math.round(Object.values(OT_SUBJ).reduce((a, b) => a + b, 0) / 8);
+    const exc = Object.keys(OT_SUBJ).filter((k) => OT_SUBJ[k] > 84).map((k) => OT_NAMES[k]);
+    const grow = Object.keys(OT_SUBJ).filter((k) => OT_SUBJ[k] < 16).map((k) => OT_NAMES[k]);
+    const listOf = (xs) => xs.length <= 1 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
+    const otExceptions = (exc.length ? 'Excelling in ' + listOf(exc) + '. ' : '') + (grow.length ? 'Growing in ' + listOf(grow) + ', with extra support planned.' : 'No subjects need extra support right now.');
+    const TREND = [['Q1', 'Q1', 'Aug – Oct 2025', 50], ['Q2', 'Q2', 'Oct – Dec 2025', 54], ['Q3', 'Q3', 'Dec 2025 – Mar 2026', 57], ['Q4', 'Q4', 'Mar – Jul 2026', otScore]];
+    const bx = (v) => v < 16 ? v / 16 * 52 : v <= 84 ? 52 + (v - 16) / 68 * 216 : 268 + (v - 84) / 16 * 52;
+    const by = (x) => 90 - 78 * Math.exp(-Math.pow(x - 160, 2) / (2 * 58 * 58));
+    const last = TREND.length - 1;
+    const ai = (st.otHover != null) ? st.otHover : (st.otSel != null ? st.otSel : last);
+    const pt = (i) => { const x = bx(TREND[i][3]); return { x, y: by(x) }; };
+    const A = TREND[ai]; const ap = pt(ai); const ab = otBand(A[3]);
+    const OT_PHOTO = { 'Growing': './assets/e0855734a8d9867ff21f6ec3b301e6a2.png', 'On track': './assets/249f531f4aa1e403ec9bd7db52125336.png', 'Excelling': './assets/e0ad47efa68f5965754e5a85ebf16153.png' };
+    const otA = { month: A[0], score: A[3], band: ab[0], bandBg: ab[1], icon: otIcon(ab[0]), photo: OT_PHOTO[ab[0]], checkFg: ab[0] === 'Excelling' ? '#d8f6c8' : '#000000', x: ap.x.toFixed(1), y: ap.y.toFixed(1), left: (ap.x / 320 * 100).toFixed(2) + '%', top: (ap.y / 120 * 100).toFixed(2) + '%', labelTop: ((ap.y - 26) / 120 * 100).toFixed(2) + '%' };
+    const otPts = TREND.map((r, i) => { const q = pt(i); const on = i === ai;
+      return { left: (q.x / 320 * 100).toFixed(2) + '%', top: (q.y / 120 * 100).toFixed(2) + '%', size: on ? '20px' : '12px', fill: on ? '#632aa8' : '#d8f6c8', opacity: i <= ai ? '1' : '0.35' }; });
+    const otTrail = TREND.slice(0, ai + 1).map((r, i) => { const q = pt(i); return q.x.toFixed(1) + ',' + q.y.toFixed(1); }).join(' ');
+    const zOn = (n) => ab[0] === n; const otZ = { g: zOn('Growing') ? '#64e27b' : '#a3ec9f', o: zOn('On track') ? '#64e27b' : 'rgba(100,226,123,0.38)', e: '#3fbf5a', gl: '1', ol: '1', el: '1' };
+    const OT_TIGHT = { 'Growing': '', 'On track': '', 'Excelling': '' };
+    const otZoneIcons = [['Growing', 26, 'clamp(34px, 7.4cqi, 48px)'], ['On track', 104, 'clamp(34px, 7.4cqi, 48px)'], ['Excelling', 294, 'clamp(34px, 7.4cqi, 48px)']].map((z) => ({ src: OT_TIGHT[z[0]], left: (z[1] / 320 * 100).toFixed(2) + '%', top: (89 / 120 * 100).toFixed(2) + '%', h: z[2], op: '1' }));
+    const otSteps = TREND.map((r, i) => { const on = i === ai; const b = otBand(r[3]);
+      const d = i === 0 ? null : r[3] - TREND[i - 1][3];
+      return { month: r[1], tag: i === last ? 'Current' : '', hasTag: i === last, biomes: r[2], band: b[0], dot: b[1], icon: otIcon(b[0], on ? '#d8f6c8' : '#000'), score: r[3],
+        isUp: d != null && d > 0, isDown: d != null && d < 0, isFlat: d === 0,
+        changeText: d == null ? '' : d > 0 ? 'Up' : d < 0 ? 'Down' : 'Same',
+        changeTitle: d == null ? 'First quarter' : (d > 0 ? 'Up' : d < 0 ? 'Down' : 'Same') + ' from ' + TREND[i - 1][1], pressed: i === (st.otSel != null ? st.otSel : last),
+        bg: on ? '#000000' : '#d8f6c8', fg: on ? '#d8f6c8' : '#000000',
+        pick: () => this.setState({ otSel: i }), hover: () => this.setState({ otHover: i }) }; });
+    const otSummary = (TREND[last][3] > TREND[0][3] ? 'Moving up steadily since Q1' : 'On track every quarter this year') + (exc.length ? ', Excelling in ' + listOf(exc) : '') + (grow.length ? (exc.length ? ', and' : ',') + ' Growing in ' + listOf(grow) + ', with extra support planned.' : '.');
+    const otTrendAria = TREND.map((r) => r[1] + ' ' + otBand(r[3])[0] + '').join(', ');
+
+    // Sample tuning for testing: [March %, July %] per subject, so the report shows a realistic spread of levels and movement.
+    const TUNE = { lit: [58, 76], pho: [71, 74], math: [74, 88], sci: [46, 61], soc: [80, 66], art: [90, 94], pe: [55, 79], sel: [76, 87] };
+    const SUBJ = SUBJ_DATA.map((s) => {
+      const t = TUNE[s.id]; if (!t) return s;
+      let units = s.units;
+      for (let it = 0; it < 6; it++) {
+        const v = []; units.forEach((u) => u.st.forEach((x) => v.push(x[2])));
+        const off = t[1] - v.reduce((a, b) => a + b, 0) / v.length;
+        if (Math.abs(off) < 0.5) break;
+        units = units.map((u) => Object.assign({}, u, { st: u.st.map((x) => [x[0], x[1], Math.max(30, Math.min(99, Math.round(x[2] + off)))]) }));
+      }
+      return Object.assign({}, s, { units });
+    });
+    const subjects = SUBJ.map((s) => {
+      const all = []; const marAll = [];
+      s.units.forEach((u) => u.st.forEach((x) => { all.push(x[2]); marAll.push(x[1]); }));
+      const pct = Math.round(all.reduce((a, b) => a + b, 0) / all.length);
+      const L = lvl(pct);
+      const marAvg = marAll.reduce((a, b) => a + b, 0) / marAll.length;
+      const P = TUNE[s.id] ? lvl(TUNE[s.id][0]) : (PREV_SRC[s.id] || lvl(marAvg / 4 * 100));
+      let growthText, growthBg = '#d8f6c8', growthFg = '#000000', isUp = false, isDown = false, isFlat = false;
+      if (L > P) { growthText = 'Up from ' + LV[P].word + ' in Mar'; isUp = true; }
+      else if (L < P) { growthText = 'Down from ' + LV[P].word + ' in Mar'; isDown = true; }
+      else { growthText = 'Steady since Mar'; isFlat = true; }
+      const BANDS = { 1: [0, 49.9], 2: [50, 69.9], 3: [70, 84.9], 4: [85, 100] };
+      const marPct = TUNE[s.id] ? TUNE[s.id][0] : Math.max(BANDS[P][0], Math.min(BANDS[P][1], marAvg / 4 * 100));
+      const a = pos(marPct), b = pos(pct);
+      const openMap = st.openB || { lit: true }; const isOpen = !!openMap[s.id];
+      const cur = (x) => ((x && (s.id in x)) ? x[s.id] : s.units[0].t);
+      const openUnit = cur(st.unit);
+      const setUnit = (t) => () => this.setState((x) => ({ unit: Object.assign({}, x.unit, { [s.id]: cur(x.unit) === t ? '' : t }) }));
+      const topics = s.units.map((u) => { const active = openUnit === u.t; const c = segLight(active); return { label: u.t, active, bg: active ? c.bg : 'transparent', fg: active ? c.fg : '#000', pick: setUnit(u.t) }; });
+      let k = 0;
+      const groups = s.units.map((u) => {
+        const open = openUnit === u.t;
+        return { title: u.t, open, headBg: open ? '#000000' : '#d8f6c8', headFg: open ? '#d8f6c8' : '#000000', chev: open ? 'rotate(180deg)' : 'none',
+          countLabel: u.st.length + (u.st.length === 1 ? ' standard' : ' standards'), toggle: setUnit(u.t),
+          rows: u.st.map((x) => {
+            const now = lvl(x[2]);
+            return { name: x[0], chip: chip(s.id + '-' + (k++), x[2]), up: now > x[1],
+              prevText: now > x[1] ? 'Up from ' + LV[x[1]].word + ' in March' : now < x[1] ? 'Was ' + LV[x[1]].word + ' in March' : 'Same as March (' + LV[x[1]].word + ')' };
+          }) };
+      });
+      const counts = { 4: 0, 3: 0, 2: 0, 1: 0 }; all.forEach((v) => { counts[lvl(v)]++; });
+      const total = all.length;
+      const segs = [4, 3, 2, 1].filter((n) => counts[n] > 0).map((n) => ({
+        w: (counts[n] / total * 100).toFixed(2) + '%', bg: LV[n].bg, fg: LV[n].fg,
+        label: Math.round(counts[n] / total * 100) + '%',
+        legend: counts[n] + ' ' + LV[n].word, count: counts[n], word: LV[n].word, sep: '2px solid #000'
+      }));
+      const atOrAbove = counts[4] + counts[3];
+      const CIRC = 2 * Math.PI * 40; let accR = 0; const ring = {};
+      [4, 3, 2, 1].forEach((n, k) => { const len = counts[n] / total * CIRC; const gap = (counts[n] > 0 && counts[n] < total) ? 1.2 : 0;
+        ring['c' + (k + 1)] = LV[n].bg; ring['d' + (k + 1)] = Math.max(0, len - gap).toFixed(2) + ' ' + CIRC.toFixed(2); ring['o' + (k + 1)] = (-accR).toFixed(2); accR += len; });
+      const sumSentence = 'Of the ' + total + ' standards Clara was assessed on:';
+      const sumNoteA = 'Her overall ' + LV[L].word + (numbers ? ' (' + pct + '%)' : '') + ' grade is the ';
+      const sumNoteB = 'Average across all ' + total + ' standards';
+      let next, nextSource;
+      if (TEACHER_NEXT[s.id]) { next = TEACHER_NEXT[s.id]; nextSource = 'From the teacher'; }
+      else {
+        const flat = []; s.units.forEach((u) => u.st.forEach((x) => flat.push(x)));
+        flat.sort((p, q) => p[2] - q[2]);
+        next = 'Focus on: ' + flat[0][0]; nextSource = 'From her lowest standard';
+      }
+      let star = null;
+      if (STAR[s.id]) {
+        const S = STAR[s.id]; const bi = S.cuts.findIndex((c) => S.score >= c[2] && S.score <= c[3]);
+        const c = S.cuts[bi]; const frac = (S.score - c[2]) / (c[3] - c[2]);
+        star = { test: S.test, date: S.date, score: S.score, pr: S.pr, ge: S.ge, extra: S.extra, focus: S.focus,
+          marker: ((S.score - 600) / 800 * 100).toFixed(2) + '%', bandName: S.cuts[bi][0], bandBg: ['#ff8a3d', '#fcc419', '#0b5677', '#16a34a'][bi], bandFg: bi === 2 ? '#d8f6c8' : '#000000',
+          grad: (() => { const P = (v) => ((v - 600) / 800 * 100).toFixed(1) + '%'; const k = S.cuts; return 'linear-gradient(90deg, #ff8a3d ' + P((k[0][2] + k[0][3]) / 2) + ', #fcc419 ' + P(k[1][3]) + ', #16a34a ' + P(k[3][2] + 40) + ')'; })(),
+          bands: S.cuts.map((x, i) => ({ label: x[0], range: x[1], bg: ['#ff8a3d', '#fcc419', '#0b5677', '#16a34a'][i], w: ((x[3] - x[2] + (i === 0 ? 0 : 1)) / 800 * 100).toFixed(2) + '%', mine: i === bi, weight: i === bi ? '700' : '400' })),
+          domains: S.domains.map((d) => { const lk = domainLook(d[1]); return { name: d[0], bg: lk.bg, fg: lk.fg, label: numbers ? lk.w + ' · ' + d[1] : lk.w }; }) };
+      }
+      return {
+        id: s.id, comment: TEACHER_COMMENT[s.id] || '', isAbove: !!ABOVE_LEVEL[s.id], aboveLabel: ABOVE_LEVEL[s.id] ? 'Level ' + ABOVE_LEVEL[s.id] + ' group' : '', aboveTitle: ABOVE_LEVEL[s.id] ? 'Clara studies ' + s.name + ' with the Level ' + ABOVE_LEVEL[s.id] + ' group' : '', aboveNote: ABOVE_LEVEL[s.id] ? 'Clara works in the Level ' + ABOVE_LEVEL[s.id] + ' ' + s.name + ' group, so these grades are measured against Level ' + ABOVE_LEVEL[s.id] + ' standards.' : '', name: s.name, otText: otBand(OT_SUBJ[s.id])[0], otDot: otBand(OT_SUBJ[s.id])[1], otIcon: otIcon(otBand(OT_SUBJ[s.id])[0]), otScore: OT_SUBJ[s.id],
+        metaLine: s.units.length + (s.units.length === 1 ? ' topic · ' : ' topics · ') + total + ' standards',
+        grade: chip(s.id + '-grade', pct),
+        growthText, growthBg, growthFg, isUp, isDown, isFlat, delta: Math.min({ 1: 49, 2: 69, 3: 84, 4: 100 }[P], Math.round(marPct)) + '% → ' + pct + '%',
+        moved: Math.abs(pct - marPct) >= 1, bPrevLeft: marPct.toFixed(1) + '%', bCurLeft: pct + '%', bLineLeft: Math.min(marPct, pct).toFixed(1) + '%', bLineW: Math.abs(pct - marPct).toFixed(1) + '%',
+        bMoveText: (L === P ? LV[L].word + ' in Mar and now' : LV[P].word + ' in Mar → ' + LV[L].word + ' now') + (numbers ? ' (' + Math.round(marPct) + '% → ' + pct + '%)' : ''),
+        prevLeft: a + '%', curLeft: b + '%', lineLeft: Math.min(a, b) + '%', lineW: Math.abs(b - a).toFixed(2) + '%',
+        trackAria: 'March ' + LV[P].word + ', now ' + LV[L].word + (numbers ? ' (' + pct + '%)' : ''),
+        isOpen, openLabel: isOpen ? 'Hide details' : 'See details',
+        toggleOpen: () => this.setState((x) => { const m = x.openB || { lit: true }; return { openB: Object.assign({}, m, { [s.id]: !m[s.id] }) }; }),
+        topics, groups, segs, ring, sumSentence, sumNoteA, sumNoteB, sumAria: 'Of ' + total + ' standards: ' + segs.map((g) => g.legend).join(', '),
+        next, nextSource, home: HOME[s.id],
+        hasStar: !!star, star: star || { test: '', date: '', score: '', pr: '', ge: '', extra: '', focus: '', marker: '0%', bands: [], domains: [] }
+      };
+    });
+
+    const HR = { 1: 'Emerging', 2: 'Satisfactory', 3: 'Good', 4: 'Excellent' };
+    // Learning behaviours (sample ratings: [name, now, March, description, area])
+    const SK = [
+      ['Responsibility', 4, 3, 'Owns their choices and their learning.', 'Managing Myself'],
+      ['Organization & Time Management', 3, 3, 'Arrives ready, keeps track of tasks and uses class time well.', 'Managing Myself'],
+      ['Self-Regulation', 3, 2, 'Notices and manages feelings, focus and behaviour.', 'Managing Myself'],
+      ['Work Habits', 4, 4, 'Gets started and keeps going; cares about quality.', 'Me as a Learner'],
+      ['Initiative & Curiosity', 4, 3, 'Asks questions and explores ideas beyond the task.', 'Me as a Learner'],
+      ['Growth Mindset', 3, 3, 'Takes on challenges and learns from mistakes and feedback.', 'Me as a Learner'],
+      ['Communication', 4, 3, 'Expresses ideas, feelings and needs clearly; listens and takes turns.', 'Me with Others'],
+      ['Collaboration', 4, 4, 'Shares the load and builds on others’ ideas.', 'Me with Others'],
+      ['Inclusivity & Respect', 4, 4, 'Treats everyone with kindness; welcomes and includes others.', 'Me with Others']];
+    const SKG = { 'Managing Myself': 'How I take charge of myself, my choices and my time.', 'Me as a Learner': 'How I approach my learning and my work.', 'Me with Others': 'How I connect, share and work with the people around me.' };
+    const CX = 160, CY = 135, RMAX = 92;
+    const ang = (i) => (-90 + i * 360 / SK.length) * Math.PI / 180;
+    const P = (i, lv) => [CX + Math.cos(ang(i)) * RMAX * lv / 4, CY + Math.sin(ang(i)) * RMAX * lv / 4];
+    const poly = (f) => SK.map((s, i) => P(i, f(s)).map((v) => v.toFixed(1)).join(',')).join(' ');
+    const skRing1 = poly(() => 1), skRing2 = poly(() => 2), skRing3 = poly(() => 3), skRing4 = poly(() => 4);
+    const skSpokes = SK.map((s, i) => { const q = P(i, 4); return 'M' + CX + ' ' + CY + ' L' + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' ');
+    const skNow = poly((s) => s[1]), skPrev = poly((s) => s[2]);
+    const bis = (-90 + 180 / SK.length) * Math.PI / 180;
+    const RL = {}; [1, 2, 3, 4].forEach((lv) => { const r = RMAX * lv / 4; RL['x' + lv] = (CX + Math.cos(bis) * r + 3).toFixed(1); RL['y' + lv] = (CY + Math.sin(bis) * r - 2).toFixed(1); });
+    const skRL = RL;
+    const skPts = SK.map((s, i) => { const q = P(i, s[1]); return { left: (q[0] / 320 * 100).toFixed(2) + '%', top: (q[1] / 270 * 100).toFixed(2) + '%' }; });
+    const skLabels = SK.map((s, i) => {
+      const q = P(i, 4.9); const c = Math.cos(ang(i));
+      const align = c > 0.3 ? 'flex-start' : c < -0.3 ? 'flex-end' : 'center';
+      const tx = c > 0.3 ? '0%' : c < -0.3 ? '-100%' : '-50%';
+      const up = s[1] > s[2];
+      return { name: s[0], rating: HR[s[1]], title: s[0] + ' · ' + s[3] + ' · ' + HR[s[1]] + (up ? ' (up from ' + HR[s[2]] + ')' : ''),
+        left: (q[0] / 320 * 100).toFixed(2) + '%', top: (q[1] / 270 * 100).toFixed(2) + '%', align, tx };
+    });
+    const lst = (xs) => xs.length <= 1 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
+    const skShines = lst(SK.filter((s) => s[1] === 4).map((s) => s[0])) + '.';
+    const low = Math.min.apply(null, SK.map((s) => s[1]));
+    const skWorking = lst(SK.filter((s) => s[1] === low && low < 4).map((s) => s[0])) + '.';
+    const STEPX = { 1: 12.5, 2: 37.5, 3: 62.5, 4: 87.5 };
+    const skRows = SK.map((r, i) => { const n = STEPX[r[1]], p = STEPX[r[2]]; const ch = r[1] !== r[2];
+      return { name: r[0], title: r[0] + ' · ' + r[3] + ' · ' + HR[r[1]] + (ch ? ' (March: ' + HR[r[2]] + ')' : ' (same as March)'),
+        steps: [1, 2, 3, 4].map((k) => ({ left: STEPX[k] + '%' })), changed: ch, nowLeft: n + '%', prevLeft: p + '%', prevOpacity: ch ? '1' : '0',
+        lineLeft: Math.min(n, p) + '%', lineW: Math.abs(n - p) + '%' }; });
+    const skAria = 'Learning behaviours: ' + SK.map((s) => s[0] + ' ' + HR[s[1]]).join(', ');
+    const keyRows = [1, 2, 3, 4].map((i) => Object.assign({}, LV[i], { pips: pipsFor(i, LV[i].fg), divider: i === 1 ? '0' : '1.5px solid rgba(0,0,0,0.25)', w: { 1: '50%', 2: '20%', 3: '15%', 4: '15%' }[i], sep: '0' }));
+
+    const work = [
+      { title: 'Island navigation map', subject: 'Maths', caption: 'Using grid coordinates, distance and speed to plan a route across the island.', mine: true, isVideo: false, isImage: true, src: './assets/9cc525bf190604ebcd8b2d178596e2ea.webp', poster: '', fit: 'contain', alt: 'Hand-drawn island map on a coordinate grid with grass, trees, a river and a marked route', bg: '#eef6ff', linkText: 'Open in Seesaw', span: 'auto', ratio: '4 / 3' },
+      { title: 'Movement sequence', subject: 'P.E.', caption: 'Balances and weight transfers linked into a short routine.', mine: true, isVideo: false, isImage: true, src: './assets/c7a7b5ba32c7c238f295c48aac818304.webp', poster: '', fit: 'cover', alt: 'Video of Clara performing a balance and movement sequence on a trampoline', bg: '#000000', linkText: 'Open in Seesaw', span: 'auto', ratio: '4 / 3' },
+      { title: 'My values', subject: 'SEL', caption: 'What matters to Clara for herself, her family, school, community and the world.', mine: false, isVideo: false, isImage: true, src: './assets/16a45da5387839a77841e9a1c509666d.webp', poster: '', fit: 'cover', alt: 'Five circles labelled Me, Family, School, Community and World, each listing three values', bg: '#d8f6c8', linkText: 'Open in Google Classroom', span: 'auto', ratio: '4 / 3' }
+    ];
+
+    const nextUp = [
+      { subject: 'Literacy', topic: 'Argument essays', learn: 'Reading the novel Floodland and writing a multi-paragraph argument essay on a real issue.', ask: 'What’s something you’d argue should change, and why?' },
+      { subject: 'Maths', topic: 'Number', learn: 'Numbers to ten million, decimals to thousandths, primes, powers and early algebra.', ask: 'What’s the biggest number you can say out loud?' },
+      { subject: 'Science', topic: 'Electricity and magnetism', learn: 'How current flows, conductors and insulators, and building an electromagnet.', ask: 'What things at home use a magnet?' },
+      { subject: 'Social Studies', topic: 'Population and settlement', learn: 'Why people live where they do: water, fertile land, climate and resources.', ask: 'Why do you think so many cities are built near water?' },
+      { subject: 'SEL & Life Skills', topic: 'Leadership and collaboration', learn: 'Co-creating group agreements and taking turns to lead.', ask: 'When is it good to lead, and when is it good to let others lead?' },
+      { subject: 'Music', topic: 'Musical notation', learn: 'Playing simple recorder melodies from staff notation.', ask: 'Which song would you like to learn to play?' },
+      { subject: 'Visual Arts', topic: 'Colour harmony', learn: 'Blending colour with pastels, watercolour and acrylic.', ask: 'Which colours do you think look good together?' },
+      { subject: 'Physical Education', topic: 'Fitness', learn: 'How training principles build fitness, and how to train well.', ask: 'What kind of exercise makes you feel strongest?' },
+      { subject: 'Computing', topic: 'Inside the computer', learn: 'Processors, storage, turning sound and images into data, and planning programs.', ask: 'How do you think a photo gets stored inside a phone?' }
+    ];
+
+    const INTRO = [['0:00', 'What’s your best memory from this term?', 'My best memory was making the island map with my group. We argued about where the river should go, and then we figured it out together.'],
+      ['0:32', 'What are you most proud of?', 'I’m most proud of my movement routine in P.E. At the start I kept wobbling on the balances, but I practised and now I can do the whole thing.'],
+      ['1:05', 'What new questions are you wondering about now?', 'I wonder how rivers get their shape, and why some lakes are salty and some aren’t.'],
+      ['1:34', 'What’s your next goal, and what steps will help you get there?', 'My goal is to try new things even if they might not work. I’m going to put my hand up for the first idea in a discussion.']];
+    const introSec = (t) => { const p = t.split(':'); return (+p[0]) * 60 + (+p[1]); };
+    const introChips = INTRO.map((r, i) => { const on = (st.introQ || 0) === i;
+      return { time: r[0], q: r[1], a: r[2], active: on, bg: on ? '#000000' : '#d8f6c8', fg: on ? '#d8f6c8' : '#000000',
+        pick: () => this.setState({ introQ: i, introPlaying: true, introPaused: false, introSeek: introSec(r[0]), introKey: (st.introKey || 0) + 1 }) }; });
+    const Q = ['What’s your best memory from this term?', 'What are you most proud of?', 'What new questions are you wondering about now?', 'What’s your next goal, and what steps will help you get there?'];
+    const prompts = Q.map((q, i) => {
+      const m = st.reflect[i] || '';
+      const toggleVoice = () => this.setState((s) => ({ reflect: Object.assign({}, s.reflect, { [i]: s.reflect[i] === 'voice' ? '' : 'voice' }) }));
+      return { q, n: '0' + (i + 1), fieldId: 'reflect-' + i, isVoice: m === 'voice', isWrite: m !== 'voice', toggleVoice };
+    });
+    const C = ['Pick one piece of work to show and explain', 'Practise saying one goal out loud', 'Think of one question to ask your family', 'Decide where you’ll sit and what to bring'];
+    const checks = C.map((t, i) => ({ t, id: 'prep-' + i, checked: !!st.checks[i], toggle: () => this.setState((s) => ({ checks: Object.assign({}, s.checks, { [i]: !s.checks[i] }) })) }));
+
+    return {
+      scaleC1: LV[1].bg, scaleC2: LV[2].bg, scaleC3: LV[3].bg, scaleC4: LV[4].bg, gradeColW: numbers ? '160px' : '118px', growthColW: numbers ? '270px' : '200px',
+      isWords: !numbers, isNumbers: numbers, segWords: segLight(!numbers), segNumbers: segLight(numbers),
+      toWords: () => this.setState({ mode: 'words' }), toNumbers: () => this.setState({ mode: 'numbers' }),
+      toggleScores: () => this.setState((s) => ({ mode: s.mode === 'numbers' ? 'words' : 'numbers' })), swBg: numbers ? '#000000' : 'transparent', swKnob: numbers ? '21px' : '3px', swKnobBg: numbers ? '#d8f6c8' : '#000000',
+      attOpen: st.attOpen, attLabel: st.attOpen ? 'Hide breakdown' : 'See breakdown', toggleAtt: () => this.setState((s) => ({ attOpen: !s.attOpen })),
+      howOpen: st.howOpen, toggleHow: () => this.setState((s) => ({ howOpen: !s.howOpen })),
+      keyMore: st.keyMore, keyMoreLabel: st.keyMore ? 'Show less' : 'What each level means in full', toggleKey: () => this.setState((s) => ({ keyMore: !s.keyMore })),
+      expertBg, profBg, habitColor, themeAttr,
+      introOverlay: !st.introPlaying, introShowBar: !!st.introPlaying, introPaused: !!st.introPaused, introPlayingNow: !st.introPaused, introPauseLabel: st.introPaused ? 'Play' : 'Pause', introPlayState: st.introPaused ? 'paused' : 'running', introDelay: '-' + (st.introSeek || 0) + 's', introPlay: () => this.setState({ introPlaying: true, introPaused: false }), introTogglePause: () => this.setState((x) => ({ introPaused: !x.introPaused })),
+      introChips, transcriptOpen: !!st.transcriptOpen, transcriptLabel: st.transcriptOpen ? 'Hide transcript' : 'Read transcript', toggleTranscript: () => this.setState((x) => ({ transcriptOpen: !x.transcriptOpen })),
+      introOpen: !!st.introOpen, introChev: st.introOpen ? 'rotate(180deg)' : 'none', toggleIntro: () => this.setState((x) => ({ introOpen: !x.introOpen })),
+      otA, otSteps, otZ, otZoneIcons, otSummary, otTrendAria, otLeave: () => this.setState({ otHover: null }),
+      skRows, skRing1, skRing2, skRing3, skRing4, skSpokes, skNow, skPrev, skRL, skPts, skLabels, skShines, skWorking, skAria,
+      stars: subjects.filter((s) => s.hasStar).map((s) => { const weak = STAR[s.id].domains.filter((d) => d[1] < 80).map((d) => d[0]);
+        const open = !!(st.starOpen || {})[s.id];
+        return Object.assign({ subject: s.name, label: s.id === 'lit' ? 'Reading' : 'Maths', open, toggleLabel: open ? 'Hide areas' : 'See all areas',
+          toggle: () => this.setState((x) => ({ starOpen: Object.assign({}, x.starOpen, { [s.id]: !(x.starOpen || {})[s.id] }) })),
+          focusShort: weak.length ? 'Work on: ' + weak.join(', ') : 'All areas secure' }, s.star); }),
+      subjects, keyRows, work, nextUp, prompts, checks,
+      cmpOn: !!st.cmpOn, cmpLabel: st.cmpOn ? 'Hide comparison' : 'Compare to UK, Australia and more', toggleCmp: () => this.setState((x) => ({ cmpOn: !(x && x.cmpOn) })),
+      curricula: [{ name: 'US Common Core' }, { name: 'UK National Curriculum' }, { name: 'Australian Curriculum' }, { name: 'Canada [province]' }, { name: 'Cambridge Primary' }]
+    };
+  }
+}
+</script>
+</body>
+</html>
