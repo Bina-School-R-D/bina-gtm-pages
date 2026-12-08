@@ -294,23 +294,26 @@ const journey = [
             </div>
           </div>
 
-          <!-- Report card (Juli, 2026-12-08): heading, line and three check-lines left, the sample report right from 1024px.
-               The image is a crop of Juli's screenshot, cut at the bottom, so it fades into the section. -->
-          <div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-x-10 mb-12">
-            <div>
-              <h3 class="text-title-lg sm:text-title-xl mb-3"><BrandText text={r.reportCard.title} /></h3>
-              <p class="text-body-lg mb-6"><BrandText text={r.reportCard.text} /></p>
-              <ul class="space-y-4">
-                {r.reportCard.points.map((x) => (
-                  <li class="flex items-start gap-3">
-                    <span class="mt-0.5 grid h-7 w-7 flex-none place-items-center rounded-full bg-lagoon text-black text-body-lg font-bold" aria-hidden="true">✓</span>
-                    <span class="text-body-lg font-bold">{x}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div class="report-card mx-auto lg:mr-0 w-full max-w-[30.5rem] overflow-hidden rounded-t-lg border-x border-t border-mint">
-              <img src={r.reportCard.image} alt={r.reportCard.alt} width={r.reportCard.width} height={r.reportCard.height} loading="lazy" decoding="async" class="block h-auto w-full" />
+          <!-- Report card (Juli, 2026-12-08): her interactive sample report, embedded full width (Akis: "interactive within
+               the website"). The iframe loads lazily; "Open full screen" pins the same frame to the window (no reload, the
+               reader keeps their place). The report itself lives in public/reports/sample-clara/ (see reportCard._note). -->
+          <div class="mb-12">
+            <h3 class="text-title-lg sm:text-title-xl mb-3"><BrandText text={r.reportCard.title} /></h3>
+            <p class="text-body-lg mb-6 max-w-3xl"><BrandText text={r.reportCard.text} /></p>
+            <ul class="grid gap-4 lg:grid-cols-3 mb-8">
+              {r.reportCard.points.map((x) => (
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 grid h-7 w-7 flex-none place-items-center rounded-full bg-lagoon text-black text-body-lg font-bold" aria-hidden="true">✓</span>
+                  <span class="text-body-lg font-bold">{x}</span>
+                </li>
+              ))}
+            </ul>
+            <div class="report-frame overflow-hidden rounded-lg border border-mint" data-report-frame>
+              <div class="flex items-center justify-between gap-4 border-b border-line px-5 py-3">
+                <p class="text-body-lg font-semibold">Clara's report · a sample student</p>
+                <button type="button" class="report-toggle text-body-lg font-semibold" data-report-toggle aria-pressed="false">Open full screen</button>
+              </div>
+              <iframe src={r.reportCard.src} title={r.reportCard.frameTitle} loading="lazy" class="block h-[min(80vh,46rem)] w-full bg-primary-base"></iframe>
             </div>
           </div>
 
@@ -714,10 +717,15 @@ const journey = [
 </BaseLayout>
 
 <style>
-  /* The sample report is cut at the bottom (crop of Juli's screenshot): fade the image and its outline out together. */
   .curve-label { font-family: var(--font-display); font-weight: 700; font-size: 22px; fill: var(--color-mint); }
   .curve-label-may { fill: var(--color-lagoon); }
-  .report-card { -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent); mask-image: linear-gradient(to bottom, #000 78%, transparent); }
+  /* Sample report: the toggle reads as a text link (underline 1px, 3px on hover, colour never changes). Full screen pins
+     the same frame to the window, above the nav. */
+  .report-toggle { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; cursor: pointer; }
+  .report-toggle:hover { text-decoration-thickness: 3px; }
+  .report-frame.is-full { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; border: 0; border-radius: 0; background: var(--color-primary-base); }
+  .report-frame.is-full iframe { flex: 1; height: auto; }
+  :global(html.report-open) { overflow: hidden; }
   .week-panel[hidden] { display: none; }
   /* Model day: time left, step right (same at every width). */
   /* The optional 5:00 pickup: dotted lines around it, so scanners see it's an option, not the default. */
@@ -902,4 +910,19 @@ const journey = [
       });
     });
   });
+
+// Sample report full screen (Akis, 2026-12-08): pin the frame to the window and back; Esc closes when focus is on the page.
+const reportFrame = document.querySelector<HTMLElement>('[data-report-frame]');
+const reportToggle = document.querySelector<HTMLButtonElement>('[data-report-toggle]');
+if (reportFrame && reportToggle) {
+  const setFull = (on: boolean) => {
+    reportFrame.classList.toggle('is-full', on);
+    document.documentElement.classList.toggle('report-open', on);
+    reportToggle.setAttribute('aria-pressed', String(on));
+    reportToggle.textContent = on ? 'Close full screen' : 'Open full screen';
+    reportToggle.focus();
+  };
+  reportToggle.addEventListener('click', () => setFull(!reportFrame.classList.contains('is-full')));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && reportFrame.classList.contains('is-full')) setFull(false); });
+}
 </script>
