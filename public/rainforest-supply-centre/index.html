@@ -1012,7 +1012,7 @@ function renderTeam(wrap) {
   const t = T(), n = t.contribs.length, need = Math.max(0, t.target - n), extra = Math.max(0, n - t.target);
   // mission heading
   const mission = document.createElement("div"); mission.className = "mission";
-  const h = document.createElement("h2"); h.textContent = `OUR HABITAT NEEDS ${t.target} ${t.target === 1 ? "SUPPLY" : "SUPPLIES"}!`;
+  const h = document.createElement("h2"); h.textContent = `Our habitat needs ${t.target} ${t.target === 1 ? "supply" : "supplies"}!`;
   mission.append(h);
   // progress
   const prog = document.createElement("div"); prog.className = "progress";
