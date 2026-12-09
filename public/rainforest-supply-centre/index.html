@@ -284,8 +284,9 @@ body:not(.stage-collect) #scene{gap:24px}
 .more .menu{position:absolute;right:0;bottom:calc(100% + 8px);display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:var(--r-lg);background:var(--black);min-width:220px;z-index:5}
 /* More, Hide and the speaker sit at the right end of the panel; volume is left to the computer */
 #hideBtn{margin-left:auto}
+.dgroup.ask{align-items:center}
 /* question picker: outlined like the other fields */
-#qSelect{height:48px;min-width:280px;padding:0 14px;border-radius:var(--r-sm);border:2px solid var(--mint);background:var(--base);color:var(--mint);font:700 16px var(--f);cursor:pointer}
+#qSelect{height:48px;min-width:280px;padding:0 44px 0 14px;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%23D8F6C8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:16px 16px;border-radius:var(--r-sm);border:2px solid var(--mint);background-color:var(--base);color:var(--mint);font:700 16px var(--f);cursor:pointer}
 #qSelect:focus{outline:none;border-color:var(--lagoon);box-shadow:0 0 0 1px var(--lagoon)}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -336,6 +337,20 @@ body:not(.stage-collect) #scene{gap:24px}
       <input id="addInput" maxlength="40" placeholder="Type a supply, e.g. teddy bear">
       <button class="dbtn primary" type="submit" id="addBtn">Add supply</button>
     </form>
+    <span class="dgroup ask" id="askGroup" hidden>
+      <span class="dlabel">Ask</span>
+      <label class="sr" for="qSelect">Question to ask</label>
+      <select id="qSelect">
+        <option value="">Choose a question…</option>
+        <option value="soft">How many soft?</option>
+        <option value="hard">How many hard?</option>
+        <option value="all">How many altogether?</option>
+        <option value="more">Which has more?</option>
+        <option value="fewer">Which has fewer?</option>
+        <option value="away">Take one away</option>
+      </select>
+      <button class="dbtn answer" type="button" id="revealBtn">Show answer</button>
+    </span>
     <button class="dbtn" type="button" id="hideBtn" title="Shortcut: T">Hide controls</button>
     <details class="more" id="moreMenu">
       <summary class="dbtn">More</summary>
@@ -347,20 +362,6 @@ body:not(.stage-collect) #scene{gap:24px}
     <span class="dgroup sound">
       <button class="iconbtn" type="button" id="sndMute" aria-pressed="false" aria-label="Mute sound" title="Mute sound"></button>
     </span>
-  </div>
-  <div class="drow" id="countRow" hidden>
-    <span class="dlabel">Ask</span>
-    <label class="sr" for="qSelect">Question to ask</label>
-    <select id="qSelect">
-      <option value="">Choose a question…</option>
-      <option value="soft">How many soft?</option>
-      <option value="hard">How many hard?</option>
-      <option value="all">How many altogether?</option>
-      <option value="more">Which has more?</option>
-      <option value="fewer">Which has fewer?</option>
-      <option value="away">Take one away</option>
-    </select>
-    <button class="dbtn answer" type="button" id="revealBtn">Show answer</button>
   </div>
   <div class="drow" id="teamRow" hidden>
     <span class="dlabel">Team</span>
@@ -695,7 +696,7 @@ function render() {
   }
   document.querySelectorAll("[data-stage]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.stage === S.stage)));
   $("#qSelect").value = S.q || "";
-  $("#countRow").hidden = S.stage !== "count";
+  $("#askGroup").hidden = S.stage !== "count";
   $("#revealBtn").textContent = S.revealed ? "Hide answer" : "Show answer";
   $("#revealBtn").disabled = !S.q;
   document.body.classList.toggle("teacher", !!S.teacher);
