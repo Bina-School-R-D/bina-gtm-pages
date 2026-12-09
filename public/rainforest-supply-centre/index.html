@@ -154,7 +154,10 @@ body.teacher .item .tools{display:flex}
 #addInput::placeholder,#personInput::placeholder{font-weight:400;color:var(--mint);opacity:.6}
 #addInput:focus,#personInput:focus,#tgtInput:focus{outline:none;border-color:var(--lagoon);box-shadow:0 0 0 1px var(--lagoon)}
 #tgtInput{width:64px;text-align:center;padding:0 4px}
-#addBtn,#personBtn{height:48px}
+/* no Add buttons: Enter adds; a small key tag stays visible while typing */
+#addForm,#personForm{position:relative}
+#addInput,#personInput{padding-right:104px}
+.enter-tag{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:14px;font-weight:700;line-height:1;color:var(--mint);opacity:.75;border:1px solid var(--mint);border-radius:6px;padding:5px 8px}
 .stepper{display:inline-flex;align-items:center;gap:6px;font-size:16px;font-weight:700}
 .stepper .dbtn{min-width:48px;padding:0;font-size:20px}
 #personForm{display:flex;gap:8px;flex:1 1 300px;min-width:0}
@@ -335,8 +338,8 @@ body:not(.stage-collect) #scene{gap:24px}
     </div>
     <form id="addForm" autocomplete="off">
       <label class="sr" for="addInput">Supply name</label>
-      <input id="addInput" maxlength="40" placeholder="Type a supply, e.g. teddy bear">
-      <button class="dbtn primary" type="submit" id="addBtn">Add supply</button>
+      <input id="addInput" maxlength="40" placeholder="Type a supply, e.g. teddy bear, and press Enter">
+      <span class="enter-tag" aria-hidden="true">↵ Enter</span>
     </form>
     <span class="dgroup ask" id="askGroup" hidden>
       <span class="dlabel">Ask</span>
@@ -373,8 +376,8 @@ body:not(.stage-collect) #scene{gap:24px}
       <button class="dbtn" type="button" id="tgtPlus" aria-label="Raise the target">+</button></span>
     <form id="personForm" autocomplete="off">
       <label class="sr" for="personInput">Investigator name</label>
-      <input id="personInput" maxlength="24" placeholder="Investigator name, e.g. Teacher">
-      <button class="dbtn primary" type="submit" id="personBtn">Add investigator</button>
+      <input id="personInput" maxlength="24" placeholder="Type a name and press Enter">
+      <span class="enter-tag" aria-hidden="true">↵ Enter</span>
     </form>
     <button class="dbtn answer" type="button" id="countBtn">Count together</button>
   </div>
@@ -704,7 +707,7 @@ function render() {
   ["collect", "sort", "count", "team"].forEach(k => document.body.classList.toggle("stage-" + k, S.stage === k));
   $("#statusRow").hidden = !statusVisible();
   $("#drawer").hidden = !S.teacher; $("#teacherTab").hidden = !!S.teacher;
-  $("#addInput").placeholder = S.stage === "team" ? (T().active ? "New supply for " + personName(T().active) + "" : "Add a new supply") : S.stage === "collect" ? "Type a supply, e.g. teddy bear" : "Add another supply";
+  $("#addInput").placeholder = S.stage === "team" ? (T().active ? "Add a supply for " + personName(T().active) + " and press Enter" : "Add a supply and press Enter") : S.stage === "collect" ? "Type a supply, e.g. teddy bear, and press Enter" : "Add another supply and press Enter";
 
   const st = $("#stage"); st.replaceChildren();
   const wrap = document.createElement("div"); wrap.style.cssText = "display:flex;flex-direction:column;gap:30px";
