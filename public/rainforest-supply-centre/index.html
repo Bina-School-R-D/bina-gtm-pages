@@ -703,7 +703,7 @@ function render() {
     wrap.append(ban);
     if (!total) {
       const e = document.createElement("div"); e.className = "empty";
-      e.textContent = S.teacher ? "Type each supply in the box below and press Enter. Each one appears here with a picture." : "Our supplies will appear here.";
+      e.textContent = S.teacher ? "Type each supply in the box below. Each one appears here with a picture." : "Our supplies will appear here.";
       wrap.append(e);
     } else {
       const g = document.createElement("div"); g.className = "grid";
