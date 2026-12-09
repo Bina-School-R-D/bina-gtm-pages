@@ -191,18 +191,15 @@ body.teacher .item .tools{display:flex}
 .habitat{position:relative;border-radius:var(--r-lg);padding:24px;background:var(--mint);color:var(--black)}
 .habitat .zone-label{color:var(--ocean)}
 .habitat.zone.target,.habitat.zone.over{outline-color:var(--lagoon)}
-.lane{display:flex;align-items:flex-start;gap:16px;padding:16px 0;border-bottom:1px solid var(--black)}
-.lane-items{display:flex;flex-wrap:wrap;gap:14px;flex:1;min-width:0;align-items:center;min-height:112px}
+.lane{display:flex;align-items:flex-start;gap:26px;padding:16px 0;border-bottom:1px solid var(--black)}
+.lane-items{display:flex;flex-wrap:wrap;gap:24px;flex:1;min-width:0;align-items:center;min-height:112px}
 .person{position:relative;flex:0 0 170px;min-height:112px;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:12px 18px;border-radius:var(--r-lg);background:var(--ocean);color:var(--mint);cursor:pointer}
 .person.active{background:var(--black);color:var(--mint)}
 .person:hover{outline:3px solid var(--black);outline-offset:2px}
 .pname{font-size:24px;font-weight:700;line-height:1.1;overflow-wrap:anywhere}
 .pcount{position:absolute;top:-12px;left:-12px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--black);color:var(--mint);font-weight:700;font-size:18px}
 .person.active .pcount{background:var(--ocean)}
-/* the remove button sits inside the name card's corner, clear of the first supply's number */
-.person .pdel{position:absolute;top:8px;right:8px;width:32px;height:32px;font-size:16px;display:none;background:var(--black);color:var(--mint)}
-.person.active .pdel{background:var(--mint);color:var(--black)}
-body.teacher .person{padding-right:48px}
+.person .pdel{position:absolute;top:-12px;right:-12px;width:32px;height:32px;font-size:16px;display:none;background:var(--black);color:var(--mint)}
 body.teacher .person .pdel{display:grid}
 .slot{position:relative;width:clamp(96px,10vw,128px);aspect-ratio:1;border-radius:var(--r-lg);border:2px dashed var(--ocean);display:grid;place-items:center;padding:10px;min-width:0}
 .slot.filled{border:none;background:var(--ocean);color:var(--mint)}
