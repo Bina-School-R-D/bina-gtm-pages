@@ -282,7 +282,7 @@ body:not(.stage-collect) #scene{gap:24px}
 .more[open] summary{background:var(--mint);color:var(--black)}
 .more .menu{position:absolute;right:0;bottom:calc(100% + 8px);display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:var(--r-lg);background:var(--black);min-width:220px;z-index:5}
 /* More, Hide and the speaker sit at the right end of the panel; volume is left to the computer */
-.drow .more{margin-left:auto}
+#hideBtn{margin-left:auto}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
@@ -332,6 +332,7 @@ body:not(.stage-collect) #scene{gap:24px}
       <input id="addInput" maxlength="40" placeholder="Type a supply, e.g. teddy bear, then press Enter">
       <button class="dbtn primary" type="submit" id="addBtn">Add supply</button>
     </form>
+    <button class="dbtn" type="button" id="hideBtn" title="Shortcut: T">Hide controls</button>
     <details class="more" id="moreMenu">
       <summary class="dbtn">More</summary>
       <div class="menu">
@@ -339,7 +340,6 @@ body:not(.stage-collect) #scene{gap:24px}
         <button class="dbtn" type="button" id="resetBtn">Reset game</button>
       </div>
     </details>
-    <button class="dbtn" type="button" id="hideBtn" title="Shortcut: T">Hide controls</button>
     <span class="dgroup sound">
       <button class="iconbtn" type="button" id="sndMute" aria-pressed="false" aria-label="Mute sound" title="Mute sound"></button>
     </span>
