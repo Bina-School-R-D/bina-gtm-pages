@@ -673,7 +673,8 @@ function render() {
   else { delete tn.dataset.reveal; tn.removeAttribute("role"); tn.removeAttribute("tabindex"); tn.removeAttribute("title"); }
   $("#totalL").textContent = S.stage === "collect" ? (total === 1 ? "Supply collected" : "Supplies collected") : "Total supplies in the centre";
   $("#stageSub").textContent = { collect: "Challenge 1 · Collecting supplies", sort: "Challenge 2 · Soft or hard?", count: "Challenge 3 · Counting", team: "Challenge 4 · The Team Solution" }[S.stage];
-  $(".tally").hidden = S.stage === "team";
+  // the total card belongs to the counting exercise, so it only shows in Challenge 3
+  $(".tally").hidden = S.stage !== "count";
   $("#teamRow").hidden = S.stage !== "team";
   // in the Team challenge the supply box sits on the Team row, after the investigator box
   const af = $("#addForm"), anchor = S.stage === "team" ? $("#personForm") : $("#drawer .seg");
