@@ -712,7 +712,7 @@ function render() {
     }
   } else {
     const ban = document.createElement("div"); ban.className = "banner";
-    if (S.stage === "sort") ban.textContent = "Investigators! We need to organise our supplies. Can you help us sort them into soft and hard objects?";
+    if (S.stage === "sort") ban.append("Investigators! We need to organise our supplies.", document.createElement("br"), "Can you help us sort them into soft and hard objects?");
     else {
       const qa = answer();
       if (!qa) ban.textContent = "Let's count our supplies!";
