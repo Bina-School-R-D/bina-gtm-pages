@@ -329,7 +329,7 @@ body:not(.stage-collect) #scene{gap:24px}
     </div>
     <form id="addForm" autocomplete="off">
       <label class="sr" for="addInput">Supply name</label>
-      <input id="addInput" maxlength="40" placeholder="Type a supply, e.g. teddy bear, then press Enter">
+      <input id="addInput" maxlength="40" placeholder="Type a supply, e.g. teddy bear">
       <button class="dbtn primary" type="submit" id="addBtn">Add supply</button>
     </form>
     <button class="dbtn" type="button" id="hideBtn" title="Shortcut: T">Hide controls</button>
@@ -691,7 +691,7 @@ function render() {
   ["collect", "sort", "count", "team"].forEach(k => document.body.classList.toggle("stage-" + k, S.stage === k));
   $("#statusRow").hidden = !statusVisible();
   $("#drawer").hidden = !S.teacher; $("#teacherTab").hidden = !!S.teacher;
-  $("#addInput").placeholder = S.stage === "team" ? (T().active ? "New supply for " + personName(T().active) + ", then press Enter" : "Add a new supply, then press Enter") : S.stage === "collect" ? "Type a supply, e.g. teddy bear, then press Enter" : "Add another supply, then press Enter";
+  $("#addInput").placeholder = S.stage === "team" ? (T().active ? "New supply for " + personName(T().active) + "" : "Add a new supply") : S.stage === "collect" ? "Type a supply, e.g. teddy bear" : "Add another supply";
 
   const st = $("#stage"); st.replaceChildren();
   const wrap = document.createElement("div"); wrap.style.cssText = "display:flex;flex-direction:column;gap:30px";
