@@ -166,7 +166,6 @@ body.teacher .item .tools{display:flex}
 .iconbtn.hotspot::before,.iconbtn.hotspot::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--mint);animation:ripple 2s ease-out infinite;pointer-events:none}
 .iconbtn.hotspot::after{animation-delay:1s}
 @keyframes ripple{from{transform:scale(1);opacity:.7}to{transform:scale(1.8);opacity:0}}
-#volRange{width:110px;accent-color:var(--lagoon)}
 #aiStatus{font-size:16px;color:var(--mint);max-width:60ch}
 #aiStatus.bad{font-weight:700}
 #teacherTab{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:41}
@@ -282,7 +281,8 @@ body:not(.stage-collect) #scene{gap:24px}
 .more summary::-webkit-details-marker{display:none}
 .more[open] summary{background:var(--mint);color:var(--black)}
 .more .menu{position:absolute;right:0;bottom:calc(100% + 8px);display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:var(--r-lg);background:var(--black);min-width:220px;z-index:5}
-@media (max-width:700px){#volRange{display:none}}
+/* More, Hide and the speaker sit at the right end of the panel; volume is left to the computer */
+.drow .more{margin-left:auto}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
@@ -332,11 +332,6 @@ body:not(.stage-collect) #scene{gap:24px}
       <input id="addInput" maxlength="40" placeholder="Type a supply, e.g. teddy bear, then press Enter">
       <button class="dbtn primary" type="submit" id="addBtn">Add supply</button>
     </form>
-    <span class="dgroup sound">
-      <button class="iconbtn" type="button" id="sndMute" aria-pressed="false" aria-label="Mute sound" title="Mute sound"></button>
-      <label class="sr" for="volRange">Volume</label>
-      <input type="range" id="volRange" min="0" max="100" value="70">
-    </span>
     <details class="more" id="moreMenu">
       <summary class="dbtn">More</summary>
       <div class="menu">
@@ -345,6 +340,9 @@ body:not(.stage-collect) #scene{gap:24px}
       </div>
     </details>
     <button class="dbtn" type="button" id="hideBtn" title="Shortcut: T">Hide controls</button>
+    <span class="dgroup sound">
+      <button class="iconbtn" type="button" id="sndMute" aria-pressed="false" aria-label="Mute sound" title="Mute sound"></button>
+    </span>
   </div>
   <div class="drow" id="countRow" hidden>
     <span class="dlabel">Ask</span>
@@ -1173,7 +1171,7 @@ ro.observe($("#drawer"));
 new MutationObserver(() => document.documentElement.style.setProperty("--drawer-h", ($("#drawer").hidden ? 0 : $("#drawer").offsetHeight) + "px")).observe($("#drawer"), { attributes: true, attributeFilter: ["hidden"] });
 
 /* ---------------- sound: everything is synthesised live with Web Audio ---------------- */
-S.audio = { muted: true, vol: S.audio && S.audio.vol != null ? S.audio.vol : 70 };
+S.audio = { muted: true, vol: 80 };
 const A = { ctx: null };
 function audio() {
   if (!A.ctx) {
@@ -1333,7 +1331,6 @@ function applySound() {
   m.setAttribute("aria-pressed", String(S.audio.muted)); m.classList.toggle("hotspot", S.audio.muted && !everUnmuted); m.setAttribute("aria-label", label); m.title = label;
   m.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/>' +
     (S.audio.muted ? '<path d="m16 9 6 6M22 9l-6 6"/>' : '<path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>') + '</svg>';
-  $("#volRange").value = S.audio.vol;
 }
 // one switch: rainforest sounds, music and effects all play unless muted
 function syncSound() {
@@ -1341,7 +1338,6 @@ function syncSound() {
   applySound();
 }
 $("#sndMute").addEventListener("click", () => { S.audio.muted = !S.audio.muted; if (!S.audio.muted) everUnmuted = true; persist(); syncSound(); });
-$("#volRange").addEventListener("input", e => { S.audio.vol = +e.target.value; if (A.master) A.master.gain.setTargetAtTime(S.audio.vol / 100, A.ctx.currentTime, .05); persist(); });
 applySound();
 
 
