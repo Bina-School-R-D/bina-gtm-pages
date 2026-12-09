@@ -1171,7 +1171,7 @@ ro.observe($("#drawer"));
 new MutationObserver(() => document.documentElement.style.setProperty("--drawer-h", ($("#drawer").hidden ? 0 : $("#drawer").offsetHeight) + "px")).observe($("#drawer"), { attributes: true, attributeFilter: ["hidden"] });
 
 /* ---------------- sound: everything is synthesised live with Web Audio ---------------- */
-S.audio = { muted: true, vol: 80 };
+S.audio = { muted: true, vol: 50 };
 const A = { ctx: null };
 function audio() {
   if (!A.ctx) {
