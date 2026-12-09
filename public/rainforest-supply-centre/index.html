@@ -1046,7 +1046,7 @@ function renderTeam(wrap) {
     card.dataset.zone = "person:" + p.id; card.dataset.person = p.id; card.tabIndex = 0; card.setAttribute("role", "button");
     card.setAttribute("aria-pressed", String(t.active === p.id)); card.style.setProperty("--pc", personCol(p.id));
     const nm = document.createElement("div"); nm.className = "pname"; nm.textContent = p.name; card.append(nm);
-    if (t.show && mine.length) { const k = document.createElement("span"); k.className = "pcount"; k.textContent = mine.length; card.append(k); }
+    // no number badge on name cards: only supplies are counted (each person's total is in the addition line)
     const x = document.createElement("button"); x.type = "button"; x.className = "tbtn del pdel"; x.dataset.unperson = p.id; x.textContent = "×"; x.setAttribute("aria-label", "Remove " + p.name);
     card.append(x);
     const row = document.createElement("div"); row.className = "lane-items";
