@@ -408,7 +408,9 @@ let sample = undefined; // undefined = connecting, null = unavailable, fn = read
 let blocked = null;     // permanent block reason
 const queue = []; let running = 0; const MAX = 2;
 
-function setStatus(msg, bad) { const el = $("#aiStatus"); el.textContent = msg; el.classList.toggle("bad", !!bad); }
+// the status line only appears when something needs the teacher's attention
+const statusVisible = () => S.stage === "collect" && $("#aiStatus").classList.contains("bad");
+function setStatus(msg, bad) { const el = $("#aiStatus"); el.textContent = msg; el.classList.toggle("bad", !!bad); $("#statusRow").hidden = !statusVisible(); }
 
 (async () => {
   try { sample = window.claude ? await window.claude.use("sample") : null; } catch { sample = null; }
@@ -689,7 +691,7 @@ function render() {
   $("#revealBtn").disabled = !S.q;
   document.body.classList.toggle("teacher", !!S.teacher);
   ["collect", "sort", "count", "team"].forEach(k => document.body.classList.toggle("stage-" + k, S.stage === k));
-  $("#statusRow").hidden = S.stage !== "collect";
+  $("#statusRow").hidden = !statusVisible();
   $("#drawer").hidden = !S.teacher; $("#teacherTab").hidden = !!S.teacher;
   $("#addInput").placeholder = S.stage === "team" ? (T().active ? "New supply for " + personName(T().active) + ", then press Enter" : "Add a new supply, then press Enter") : S.stage === "collect" ? "Type a supply, e.g. teddy bear, then press Enter" : "Add another supply, then press Enter";
 
