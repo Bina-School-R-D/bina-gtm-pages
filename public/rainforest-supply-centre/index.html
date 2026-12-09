@@ -1070,9 +1070,9 @@ function renderTeam(wrap) {
   const idx = new Map(order.map((c, i) => [c.id, i]));
   const inv = document.createElement("section"); inv.className = "habitat zone"; inv.dataset.zone = "team"; inv.tabIndex = -1;
   inv.innerHTML = '<span class="zone-label">Team inventory</span>';
-  if (!t.people.length) {
+  if (!t.people.length && !S.teacher) { // the teacher sees no hint here; the panel's name field says what to do
     const e = document.createElement("div"); e.className = "lane-empty";
-    e.textContent = S.teacher ? "Add each investigator in the teacher panel, starting with yourself." : "Our investigators will appear here.";
+    e.textContent = "Our investigators will appear here.";
     inv.append(e);
   }
   const incomingFor = id => (curFlyJob && curFlyJob.p === id ? 1 : 0) + flyQ.filter(f => f.p === id).length;
