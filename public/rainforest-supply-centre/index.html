@@ -678,6 +678,8 @@ function render() {
   // in the Team challenge the supply box sits on the Team row, after the investigator box
   const af = $("#addForm"), anchor = S.stage === "team" ? $("#personForm") : $("#drawer .seg");
   if (af.previousElementSibling !== anchor) { const had = document.activeElement === $("#addInput"); anchor.after(af); if (had) $("#addInput").focus(); }
+  // counting uses the supplies already sorted, so there is no supply box in Challenge 3
+  af.hidden = S.stage === "count";
   if (S.stage === "team") {
     const t = T(); $("#tgtInput").value = t.target;
     $("#countBtn").textContent = counting.timer ? "Stop counting" : "Count together"; $("#countBtn").disabled = !t.contribs.length;
