@@ -266,6 +266,9 @@ body:not(.stage-collect) #scene{gap:24px}
 .sortgrid{display:flex;flex-direction:column;gap:24px}
 @media (min-width:1000px){
   .sortgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start}
+  /* Team: supplies to contribute on the left, team inventory on the right, like Sort */
+  .sortgrid.team .pool{order:-1}
+  .sortgrid.team .pool .grid{--w:150px}
   .sortgrid.solo{display:block}
   .sortgrid .tarp .grid,.sortgrid .crate .grid{--w:150px}
 }
@@ -1119,7 +1122,10 @@ function renderTeam(wrap) {
     for (let k = 0; k < stillNeed; k++) { const e = document.createElement("div"); e.className = "slot"; ns.append(e); }
     need.append(ns); inv.append(need);
   }
-  wrap.append(inv);
+  // inventory and the supplies to contribute side by side on wide screens (CSS puts the pool first), so both stay in view while dragging
+  const tg = document.createElement("div"); tg.className = "sortgrid team";
+  tg.append(inv);
+  wrap.append(tg);
 
   // supplies still to contribute
   const pool = document.createElement("section"); pool.className = "tarp zone pool"; pool.dataset.zone = "pool"; pool.tabIndex = -1;
@@ -1130,7 +1136,7 @@ function renderTeam(wrap) {
   pool.append(hint);
   const avail = S.items.filter(i => !inTeam(i.id) && i.id !== curFly && !flyQ.some(f => f.id === i.id));
   pool.append(zoneGrid(avail, "pool", S.items.length ? "Every supply is in the team inventory! Add more in the teacher panel." : "No supplies yet. Add some in the teacher panel.", false));
-  wrap.append(pool);
+  tg.append(pool);
 }
 
 /* team controls */
