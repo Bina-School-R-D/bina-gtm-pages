@@ -199,7 +199,10 @@ body.teacher .item .tools{display:flex}
 .pname{font-size:24px;font-weight:700;line-height:1.1;overflow-wrap:anywhere}
 .pcount{position:absolute;top:-12px;left:-12px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--black);color:var(--mint);font-weight:700;font-size:18px}
 .person.active .pcount{background:var(--ocean)}
-.person .pdel{position:absolute;top:-12px;right:-12px;width:32px;height:32px;font-size:16px;display:none;background:var(--black);color:var(--mint)}
+/* the remove button sits inside the name card's corner, clear of the first supply's number */
+.person .pdel{position:absolute;top:8px;right:8px;width:32px;height:32px;font-size:16px;display:none;background:var(--black);color:var(--mint)}
+.person.active .pdel{background:var(--mint);color:var(--black)}
+body.teacher .person{padding-right:48px}
 body.teacher .person .pdel{display:grid}
 .slot{position:relative;width:clamp(96px,10vw,128px);aspect-ratio:1;border-radius:var(--r-lg);border:2px dashed var(--ocean);display:grid;place-items:center;padding:10px;min-width:0}
 .slot.filled{border:none;background:var(--ocean);color:var(--mint)}
