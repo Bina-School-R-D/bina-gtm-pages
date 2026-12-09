@@ -69,6 +69,9 @@ header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-be
 /* instruction / question: mint card, black text, deep ocean answer */
 .banner{background:var(--mint);color:var(--black);border-radius:var(--r-lg);padding:20px 24px;font-size:24px;font-weight:700;line-height:1.25;text-wrap:balance}
 .banner .ans{display:block;margin-top:10px;color:var(--ocean)}
+/* the answer "?" box at the end of the question, styled like the count "?" boxes */
+.banner button.ans{font:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.banner .qmark{display:inline-grid;place-items:center;width:1.3em;height:1.3em;vertical-align:middle;margin-left:.1em;padding:0;box-sizing:border-box;font:inherit;line-height:1;color:inherit;background:none;border:2px dashed currentColor;border-radius:var(--r-sm);opacity:.7;cursor:pointer;animation:nudge 2.4s ease-in-out infinite}
 
 /* ---------- supply card (mint card by default; colours switch with the surface) ---------- */
 .item{--ib:var(--mint);--if:var(--black);--bb:var(--ocean);--bf:var(--mint);--db:var(--ocean);--df:var(--mint);
@@ -367,7 +370,6 @@ body:not(.stage-collect) #scene{gap:24px}
         <option value="fewer">Which has fewer?</option>
         <option value="away">Take one away</option>
       </select>
-      <button class="dbtn answer" type="button" id="revealBtn">Show answer</button>
     </span>
     <span class="dgroup end" id="endGroup">
       <button class="dbtn" type="button" id="hideBtn" title="Shortcut: T">Hide controls</button>
@@ -718,8 +720,6 @@ function render() {
   $("#askGroup").hidden = S.stage !== "count";
   // in Team they sit at the end of the Team row; elsewhere at the end of the main row
   { const eg = $("#endGroup"), host = S.stage === "team" ? $("#teamRow") : $("#drawer .drow"); if (eg.parentElement !== host) host.append(eg); }
-  $("#revealBtn").textContent = S.revealed ? "Hide answer" : "Show answer";
-  $("#revealBtn").disabled = !S.q;
   document.body.classList.toggle("teacher", !!S.teacher);
   ["collect", "sort", "count", "team"].forEach(k => document.body.classList.toggle("stage-" + k, S.stage === k));
   $("#statusRow").hidden = !statusVisible();
@@ -745,15 +745,16 @@ function render() {
     }
   } else {
     const ban = document.createElement("div"); ban.className = "banner";
-    if (S.stage === "sort") ban.append("Can you help us sort them into soft and hard objects?");
+    if (S.stage === "sort") ban.append("Can you help us sort our supplies into soft and hard objects?");
     else {
       const qa = answer();
       if (!qa) ban.textContent = "Let's count our supplies!";
       else {
-        ban.textContent = qa.q;
-        const a = document.createElement("span"); a.className = "ans" + (S.revealed ? "" : " hidden-ans");
-        a.textContent = S.revealed ? qa.a : ".";
-        if (S.revealed) ban.append(a);
+        ban.textContent = qa.q + " ";
+        const a = document.createElement("button"); a.type = "button"; a.dataset.answer = "1";
+        if (S.revealed) { a.className = "ans"; a.textContent = qa.a; a.title = "Tap to hide the answer"; }
+        else { a.className = "qmark"; a.textContent = "?"; a.title = "Tap to show the answer"; a.setAttribute("aria-label", "Show the answer"); }
+        ban.append(a);
       }
     }
     wrap.append(ban);
@@ -1132,12 +1133,18 @@ function renderTeam(wrap) {
   // supplies still to contribute
   const pool = document.createElement("section"); pool.className = "tarp zone pool"; pool.dataset.zone = "pool"; pool.tabIndex = -1;
   pool.innerHTML = '<span class="zone-label">Supplies to contribute</span>';
-  const hint = document.createElement("div"); hint.className = "pool-hint";
-  const act = t.active && personName(t.active);
-  hint.textContent = teamMsg || (act ? `Tap a supply to add it for ${act}, or drag it onto any investigator.` : (t.people.length ? "Tap an investigator, then tap the supplies they bring." : "Add investigators first, then bring in their supplies."));
-  pool.append(hint);
   const avail = S.items.filter(i => !inTeam(i.id) && i.id !== curFly && !flyQ.some(f => f.id === i.id));
-  pool.append(zoneGrid(avail, "pool", S.items.length ? "Every supply is in the team inventory! Add more in the teacher panel." : "No supplies yet. Add some in the teacher panel.", false));
+  // the "tap a supply" hint only makes sense when there is a supply to tap
+  if (teamMsg || avail.length) {
+    const hint = document.createElement("div"); hint.className = "pool-hint";
+    const act = t.active && personName(t.active);
+    hint.textContent = teamMsg || (act ? `Tap a supply to add it for ${act}, or drag it onto any investigator.` : (t.people.length ? "Tap an investigator, then tap the supplies they bring." : "Add investigators first, then bring in their supplies."));
+    pool.append(hint);
+  }
+  const emptyMsg = S.items.length
+    ? (S.teacher ? "All our supplies are in the team inventory! Type a new one in the supply box below." : "All our supplies are in the team inventory!")
+    : (S.teacher ? "No supplies yet. Type one in the supply box below." : "Our supplies will appear here.");
+  pool.append(zoneGrid(avail, "pool", emptyMsg, false));
   tg.append(pool);
 }
 
@@ -1177,7 +1184,8 @@ $("#qSelect").addEventListener("change", e => {
   if (S.q !== "away") S.items.forEach(i => { if (i.place === "aside") i.place = S.lastPlace?.[i.id] || "unsorted"; });
   persist(); render();
 });
-$("#revealBtn").addEventListener("click", () => { S.revealed = !S.revealed; persist(); render(); });
+// the question in the banner ends with a "?" box: tap it to show the answer, tap the answer to hide it again
+document.addEventListener("click", e => { if (!e.target.closest("[data-answer]")) return; S.revealed = !S.revealed; sfx(S.revealed ? "reveal" : "hide"); persist(); render(); });
 $("#hideBtn").addEventListener("click", () => { S.teacher = false; persist(); render(); });
 $("#teacherTab").addEventListener("click", () => { S.teacher = true; persist(); render(); });
 $("#fsBtn").addEventListener("click", async () => {
