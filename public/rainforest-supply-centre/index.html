@@ -248,6 +248,42 @@ body.teacher .slot .sdel{display:grid}
 @keyframes float{0%,100%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(6px,-10px) rotate(5deg)}}
 @keyframes flap{from{transform:scaleX(-1)}to{transform:scaleX(-.78)}}
 
+/* ---------- UX pass ---------- */
+/* 1. compact header outside Collect; tray beside crates from 1000px */
+body:not(.stage-collect) .sign h1{font-size:40px}
+body:not(.stage-collect) .tally{padding:12px 24px}
+body:not(.stage-collect) .tally .n{font-size:48px}
+body:not(.stage-collect) .tally .l{font-size:20px}
+body:not(.stage-collect) #scene{gap:24px}
+.sortgrid{display:flex;flex-direction:column;gap:24px}
+@media (min-width:1000px){
+  .sortgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start}
+  .sortgrid.solo{display:block}
+  .sortgrid .tarp .grid{--w:150px}
+}
+/* 6. bigger supply names */
+.item .name{font-size:var(--fs,24px);font-weight:700}
+.tarp .grid,.crate .grid,.aside .grid,.pool .grid{--w:170px;--fs:24px}
+/* 3. card buttons only on hover or keyboard focus where there is a mouse; touch screens keep them */
+@media (hover:hover){
+  body.teacher .item .tools,body.teacher .slot .sdel,body.teacher .person .pdel{opacity:0;transition:opacity .15s}
+  body.teacher .item:hover .tools,body.teacher .item:focus-within .tools,body.teacher .item.selected .tools,
+  body.teacher .slot:hover .sdel,body.teacher .slot:focus-within .sdel,
+  body.teacher .person:hover .pdel,body.teacher .person:focus-within .pdel{opacity:1}
+}
+/* 4. first-letter placeholder when pictures can't be drawn */
+.pic .initial{font-size:96px;font-weight:700;line-height:1;color:var(--bb)}
+/* 2. undo bar */
+#toast{position:fixed;left:50%;bottom:calc(var(--drawer-h) + 16px);transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:16px;padding:8px 8px 8px 20px;border-radius:var(--r-lg);background:var(--mint);color:var(--black);font-size:18px;font-weight:700}
+/* 7. one-row teacher panel with a More menu */
+#statusRow #aiStatus{max-width:none}
+.more{position:relative}
+.more summary{list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more[open] summary{background:var(--mint);color:var(--black)}
+.more .menu{position:absolute;right:0;bottom:calc(100% + 8px);display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:var(--r-lg);background:var(--black);min-width:220px;z-index:5}
+@media (max-width:700px){#volRange{display:none}}
+
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 
@@ -296,6 +332,19 @@ body.teacher .slot .sdel{display:grid}
       <input id="addInput" maxlength="40" placeholder="Type a supply, e.g. teddy bear, then press Enter">
       <button class="dbtn primary" type="submit" id="addBtn">Add supply</button>
     </form>
+    <span class="dgroup sound">
+      <button class="iconbtn" type="button" id="sndMute" aria-pressed="false" aria-label="Mute sound" title="Mute sound"></button>
+      <label class="sr" for="volRange">Volume</label>
+      <input type="range" id="volRange" min="0" max="100" value="70">
+    </span>
+    <details class="more" id="moreMenu">
+      <summary class="dbtn">More</summary>
+      <div class="menu">
+        <button class="dbtn" type="button" id="fsBtn">Full screen</button>
+        <button class="dbtn" type="button" id="resetBtn">Reset game</button>
+      </div>
+    </details>
+    <button class="dbtn" type="button" id="hideBtn" title="Shortcut: T">Hide controls</button>
   </div>
   <div class="drow" id="countRow" hidden>
     <span class="dlabel">Ask</span>
@@ -322,22 +371,11 @@ body.teacher .slot .sdel{display:grid}
     <button class="dbtn answer" type="button" id="countBtn">Count together</button>
     <button class="dbtn" type="button" id="undoBtn">Undo</button>
   </div>
-  <div class="drow">
+  <div class="drow" id="statusRow">
     <span id="aiStatus" role="status">Connecting the drawing assistant…</span>
-    <span class="spacer"></span>
-    <span class="dgroup sound">
-      <span class="dlabel">Sound</span>
-      <button class="iconbtn" type="button" id="sndMute" aria-pressed="false" aria-label="Mute sound" title="Mute sound"></button>
-      <label class="sr" for="volRange">Volume</label>
-      <input type="range" id="volRange" min="0" max="100" value="70">
-    </span>
-    <span class="dgroup">
-      <button class="dbtn" type="button" id="resetBtn">Reset game</button>
-      <button class="dbtn" type="button" id="fsBtn">Full screen</button>
-      <button class="dbtn" type="button" id="hideBtn" title="Shortcut: T">Hide teacher controls</button>
-    </span>
   </div>
 </div>
+<div id="toast" hidden role="status"><span id="toastMsg"></span><button class="dbtn" type="button" id="toastUndo">Undo</button></div>
 <button class="dbtn" type="button" id="teacherTab" hidden>Teacher controls (T)</button>
 
 <div id="celebrate" hidden role="dialog" aria-live="assertive">
@@ -375,8 +413,8 @@ function setStatus(msg, bad) { const el = $("#aiStatus"); el.textContent = msg; 
 (async () => {
   try { sample = window.claude ? await window.claude.use("sample") : null; } catch { sample = null; }
   if (!sample) {
-    blocked = "AI drawing needs this page opened in Claude (claude.ai or the Claude app). Supplies show their name only until then.";
-    setStatus(blocked, true);
+    blocked = "Pictures are drawn only when this game is opened in Claude. Here, each supply shows its first letter and name.";
+    setStatus(blocked, false);
   } else setStatus("Drawings are made live by Claude. The first drawing asks you to allow it.");
   setTimeout(pumpAll, 0); // after the whole script has initialised
 })();
@@ -481,12 +519,28 @@ function dupItem(id) {
   S.items.splice(i + 1, 0, { id: uid(), name: src.name, place: src.place, r: tilt() }); sfx("add");
   persist(); render();
 }
+let lastRemoved = null, toastTimer = 0;
 function delItem(id) {
   const before = unsortedCount();
+  const index = S.items.findIndex(x => x.id === id); if (index < 0) return;
+  const item = S.items[index];
+  const contribs = S.team ? (S.team.contribs || []).map((c, i) => ({ c, i })).filter(x => x.c.id === id) : [];
   S.items = S.items.filter(x => x.id !== id); sfx("remove");
   if (S.team) S.team.contribs = (S.team.contribs || []).filter(c => c.id !== id);
   if (selectedId === id) selectedId = null;
   persist(); render(); checkDone(before);
+  // a removed supply can be brought back for a few seconds
+  lastRemoved = { item, index, contribs };
+  $("#toastMsg").textContent = "Removed " + item.name;
+  $("#toast").hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { $("#toast").hidden = true; lastRemoved = null; }, 8000);
+}
+function undoRemove() {
+  const r = lastRemoved; if (!r) return;
+  S.items.splice(Math.min(r.index, S.items.length), 0, r.item);
+  if (r.contribs.length) { S.team.contribs = S.team.contribs || []; r.contribs.forEach(x => S.team.contribs.splice(Math.min(x.i, S.team.contribs.length), 0, x.c)); }
+  lastRemoved = null; clearTimeout(toastTimer); $("#toast").hidden = true;
+  sfx("add"); persist(); render();
 }
 function moveItem(id, place) {
   if (S.stage === "team") return teamDrop(id, place);
@@ -530,6 +584,9 @@ function itemEl(it, opts = {}) {
     const s = document.createElement("div"); s.className = "sketching"; pic.append(s);
     const m = document.createElement("div"); m.className = "msg"; m.textContent = "Drawing…"; pic.append(m);
     pic.style.gridTemplateRows = "1fr auto";
+  } else if (sample !== undefined && (!sample || blocked)) {
+    // no drawing assistant here: show the first letter big, so the card still reads as an object
+    const ini = document.createElement("div"); ini.className = "initial"; ini.textContent = (it.name.trim()[0] || "?").toUpperCase(); pic.append(ini);
   } else {
     const m = document.createElement("div"); m.className = "msg";
     m.textContent = failed[key] || (sample === undefined ? "Getting ready…" : "No drawing yet");
@@ -631,6 +688,8 @@ function render() {
   $("#revealBtn").textContent = S.revealed ? "Hide answer" : "Show answer";
   $("#revealBtn").disabled = !S.q;
   document.body.classList.toggle("teacher", !!S.teacher);
+  ["collect", "sort", "count", "team"].forEach(k => document.body.classList.toggle("stage-" + k, S.stage === k));
+  $("#statusRow").hidden = S.stage !== "collect";
   $("#drawer").hidden = !S.teacher; $("#teacherTab").hidden = !!S.teacher;
   $("#addInput").placeholder = S.stage === "team" ? (T().active ? "New supply for " + personName(T().active) + ", then press Enter" : "Add a new supply, then press Enter") : S.stage === "collect" ? "Type a supply, e.g. teddy bear, then press Enter" : "Add another supply, then press Enter";
 
@@ -666,16 +725,19 @@ function render() {
     }
     wrap.append(ban);
 
+    // unsorted tray and crates side by side on wide screens, so both stay in view while sorting
+    const sg = document.createElement("div"); sg.className = "sortgrid";
     const uns = S.items.filter(i => i.place === "unsorted");
     if (S.stage === "sort" || uns.length) {
       const tarp = document.createElement("section"); tarp.className = "tarp zone"; tarp.dataset.zone = "unsorted"; tarp.tabIndex = -1;
       tarp.innerHTML = '<span class="zone-label">Unsorted supplies</span>';
       tarp.append(zoneGrid(uns, "unsorted", S.items.length ? "All sorted! Drag a supply back here to think again." : "No supplies yet. Add some below.", false));
-      wrap.append(tarp);
-    }
+      sg.append(tarp);
+    } else sg.classList.add("solo");
     const crates = document.createElement("div"); crates.className = "crates";
     crates.append(crateEl("soft"), crateEl("hard"));
-    wrap.append(crates);
+    sg.append(crates);
+    wrap.append(sg);
 
     const aside = S.items.filter(i => i.place === "aside");
     if (S.stage === "count" && (S.q === "away" || aside.length)) {
@@ -729,6 +791,8 @@ function celebrate(big, sub) {
   };
   rafId = requestAnimationFrame(step);
 }
+$("#toastUndo").addEventListener("click", undoRemove);
+document.addEventListener("click", e => { const m = $("#moreMenu"); if (m.open && !m.contains(e.target)) m.open = false; });
 $("#celebrate").addEventListener("click", () => { $("#celebrate").hidden = true; cancelAnimationFrame(rafId); });
 
 /* ---------------- pointer drag + click-to-place ---------------- */
