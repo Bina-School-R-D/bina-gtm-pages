@@ -69,7 +69,7 @@ header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-be
 .banner .ans{display:block;margin-top:10px;color:var(--ocean)}
 
 /* ---------- supply card (mint card by default; colours switch with the surface) ---------- */
-.item{--ib:var(--mint);--if:var(--black);--bb:var(--ocean);--bf:var(--mint);
+.item{--ib:var(--mint);--if:var(--black);--bb:var(--ocean);--bf:var(--mint);--db:var(--ocean);--df:var(--mint);
   position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;width:var(--w,190px);padding:16px 12px 14px;
   background:var(--ib);color:var(--if);border-radius:var(--r-lg);border:none;
   cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .15s}
@@ -82,7 +82,7 @@ header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-be
 .item .tools{position:absolute;top:-14px;right:-10px;display:none;gap:6px}
 body.teacher .item .tools{display:flex}
 .tbtn{width:36px;height:36px;border-radius:50%;border:none;background:var(--bb,var(--ocean));color:var(--bf,var(--mint));font-size:18px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center}
-.tbtn.del{background:var(--if,var(--black));color:var(--ib,var(--mint))}
+.tbtn.del{background:var(--db,var(--ocean));color:var(--df,var(--mint))}
 .tbtn:hover{background:var(--dragon);color:var(--black)}
 .sketching{width:64%;aspect-ratio:1;border-radius:50%;border:4px dashed currentColor;opacity:.35;animation:spin 3s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -115,7 +115,9 @@ body.teacher .item .tools{display:flex}
 .crate .inside{padding:28px 24px 24px;flex:1;min-height:200px}
 .crate .inside .empty-note{font-size:18px}
 /* cards on grape are black (its solid colour); cards on deep ocean are mint */
-.crate.soft .item{--ib:var(--black);--if:var(--mint);--bb:var(--lagoon);--bf:var(--black)}
+/* card buttons: deep ocean on dark panels, mint on the grape crate, black on the deep ocean crate, so they never blend into what's around them */
+.crate.soft .item{--ib:var(--black);--if:var(--mint);--bb:var(--mint);--bf:var(--black);--db:var(--mint);--df:var(--black)}
+.crate.hard .item{--bb:var(--black);--bf:var(--mint);--db:var(--black);--df:var(--mint)}
 .zone.target{outline:3px dashed var(--lagoon);outline-offset:4px}
 .zone.over{outline:4px solid var(--lagoon);outline-offset:4px;transform:scale(1.01)}
 .crate.winner{outline:6px solid var(--lagoon);outline-offset:4px}
