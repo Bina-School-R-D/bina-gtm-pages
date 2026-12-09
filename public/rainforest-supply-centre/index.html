@@ -269,6 +269,8 @@ body:not(.stage-collect) #scene{gap:24px}
   /* Team: supplies to contribute on the left, team inventory on the right, like Sort */
   .sortgrid.team .pool{order:-1}
   .sortgrid.team .pool .grid{--w:150px}
+  /* the supplies column follows the page while the teacher scrolls the inventory; it scrolls inside itself if it is taller than the space above the panel */
+  .sortgrid.team .pool{position:sticky;top:16px;max-height:calc(100vh - var(--drawer-h) - 32px);overflow-y:auto;overscroll-behavior:contain}
   .sortgrid.solo{display:block}
   .sortgrid .tarp .grid,.sortgrid .crate .grid{--w:150px}
 }
