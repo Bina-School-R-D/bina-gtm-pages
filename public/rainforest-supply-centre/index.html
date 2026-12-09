@@ -609,7 +609,7 @@ function itemEl(it, opts = {}) {
 
 function zoneGrid(items, place, emptyText, numbered) {
   const g = document.createElement("div"); g.className = "grid";
-  if (!items.length) { const e = document.createElement("div"); e.className = "empty-note"; e.textContent = emptyText; g.append(e); }
+  if (!items.length && emptyText) { const e = document.createElement("div"); e.className = "empty-note"; e.textContent = emptyText; g.append(e); }
   items.forEach((it, i) => g.append(itemEl(it, { draggable: true, num: numbered ? i + 1 : 0 })));
   return g;
 }
@@ -636,7 +636,7 @@ function crateEl(kind) {
   const hint = document.createElement("div"); hint.className = "hint";
   hint.textContent = kind === "soft" ? "Squishy, bendy, cosy" : "Firm, solid, doesn't squash";
   const inside = document.createElement("div"); inside.className = "inside";
-  inside.append(zoneGrid(items, kind, "Drop supplies here", S.stage === "count" && isShown(kind)));
+  inside.append(zoneGrid(items, kind, "", S.stage === "count" && isShown(kind)));
   c.append(st, hint, inside);
   if (S.stage === "count" && S.revealed && (S.q === "more" || S.q === "fewer")) {
     const s = countOf("soft"), h = countOf("hard");
