@@ -156,8 +156,10 @@ body.teacher .item .tools{display:flex}
 #tgtInput{width:64px;text-align:center;padding:0 4px}
 /* no Add buttons: Enter adds; a small key tag stays visible while typing */
 #addForm,#personForm{position:relative}
-#addInput,#personInput{padding-right:104px}
-.enter-tag{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:14px;font-weight:700;line-height:1;color:var(--mint);opacity:.75;border:1px solid var(--mint);border-radius:6px;padding:5px 8px}
+/* the Enter chip is a solid black key with no outline, shown only once typing starts (the hint says "press Enter" before that) */
+#addInput:not(:placeholder-shown),#personInput:not(:placeholder-shown){padding-right:104px}
+.enter-tag{position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:14px;font-weight:700;line-height:1;color:var(--mint);background:var(--black);border-radius:6px;padding:7px 10px}
+#addInput:placeholder-shown + .enter-tag,#personInput:placeholder-shown + .enter-tag{display:none}
 .stepper{display:inline-flex;align-items:center;gap:6px;font-size:16px;font-weight:700}
 .stepper .dbtn{min-width:48px;padding:0;font-size:20px}
 #personForm{display:flex;gap:8px;flex:1 1 300px;min-width:0}
