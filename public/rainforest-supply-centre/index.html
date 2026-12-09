@@ -699,7 +699,7 @@ function render() {
   if (S.stage === "team") renderTeam(wrap);
   else if (S.stage === "collect") {
     const ban = document.createElement("div"); ban.className = "banner";
-    ban.textContent = total ? "What did you find on your scavenger hunt?" : "Investigators! Show us the supplies you found at home.";
+    ban.textContent = total ? "What did you find around you?" : "Investigators! Show us the supplies you found at home.";
     wrap.append(ban);
     if (!total) {
       const e = document.createElement("div"); e.className = "empty";
