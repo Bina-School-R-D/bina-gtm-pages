@@ -656,7 +656,7 @@ function crateEl(kind) {
     btn.title = shown ? "Tap to hide the number" : "Tap to reveal the number";
     btn.setAttribute("aria-label", shown ? kind + " count " + items.length + ", tap to hide" : "Reveal how many " + kind + " objects");
     cnt.replaceWith(btn);
-  } else cnt.textContent = items.length;
+  } else cnt.remove(); // counting happens in Challenge 3, so Sort shows no numbers
   const hint = document.createElement("div"); hint.className = "hint";
   hint.textContent = kind === "soft" ? "Squishy, bendy, cosy" : "Firm, solid, doesn't squash";
   const inside = document.createElement("div"); inside.className = "inside";
