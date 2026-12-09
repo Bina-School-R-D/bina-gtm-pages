@@ -367,7 +367,6 @@ body:not(.stage-collect) #scene{gap:24px}
       <button class="dbtn primary" type="submit" id="personBtn">Add investigator</button>
     </form>
     <button class="dbtn answer" type="button" id="countBtn">Count together</button>
-    <button class="dbtn" type="button" id="undoBtn">Undo</button>
   </div>
   <div class="drow" id="statusRow">
     <span id="aiStatus" role="status">Connecting the drawing assistant…</span>
@@ -519,7 +518,16 @@ function dupItem(id) {
   S.items.splice(i + 1, 0, { id: uid(), name: src.name, place: src.place, r: tilt() }); sfx("add");
   persist(); render();
 }
-let lastRemoved = null, toastTimer = 0;
+let undoFn = null, toastTimer = 0;
+// shows "Removed … · Undo" for 8 seconds; Undo runs the given restore function
+function showUndo(msg, restore) {
+  undoFn = restore; $("#toastMsg").textContent = msg; $("#toast").hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { $("#toast").hidden = true; undoFn = null; }, 8000);
+}
+function runUndo() {
+  const f = undoFn; undoFn = null; clearTimeout(toastTimer); $("#toast").hidden = true;
+  if (f) { f(); sfx("add"); persist(); render(); }
+}
 function delItem(id) {
   const before = unsortedCount();
   const index = S.items.findIndex(x => x.id === id); if (index < 0) return;
@@ -530,17 +538,10 @@ function delItem(id) {
   if (selectedId === id) selectedId = null;
   persist(); render(); checkDone(before);
   // a removed supply can be brought back for a few seconds
-  lastRemoved = { item, index, contribs };
-  $("#toastMsg").textContent = "Removed " + item.name;
-  $("#toast").hidden = false;
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => { $("#toast").hidden = true; lastRemoved = null; }, 8000);
-}
-function undoRemove() {
-  const r = lastRemoved; if (!r) return;
-  S.items.splice(Math.min(r.index, S.items.length), 0, r.item);
-  if (r.contribs.length) { S.team.contribs = S.team.contribs || []; r.contribs.forEach(x => S.team.contribs.splice(Math.min(x.i, S.team.contribs.length), 0, x.c)); }
-  lastRemoved = null; clearTimeout(toastTimer); $("#toast").hidden = true;
-  sfx("add"); persist(); render();
+  showUndo("Removed " + item.name, () => {
+    S.items.splice(Math.min(index, S.items.length), 0, item);
+    if (contribs.length) { S.team.contribs = S.team.contribs || []; contribs.forEach(x => S.team.contribs.splice(Math.min(x.i, S.team.contribs.length), 0, x.c)); }
+  });
 }
 function moveItem(id, place) {
   if (S.stage === "team") return teamDrop(id, place);
@@ -680,7 +681,6 @@ function render() {
   if (S.stage === "team") {
     const t = T(); $("#tgtInput").value = t.target;
     $("#countBtn").textContent = counting.timer ? "Stop counting" : "Count together"; $("#countBtn").disabled = !t.contribs.length;
-    $("#undoBtn").disabled = !teamHist.length;
   }
   document.querySelectorAll("[data-stage]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.stage === S.stage)));
   document.querySelectorAll("[data-q]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.q === S.q)));
@@ -791,7 +791,7 @@ function celebrate(big, sub) {
   };
   rafId = requestAnimationFrame(step);
 }
-$("#toastUndo").addEventListener("click", undoRemove);
+$("#toastUndo").addEventListener("click", runUndo);
 document.addEventListener("click", e => { const m = $("#moreMenu"); if (m.open && !m.contains(e.target)) m.open = false; });
 $("#celebrate").addEventListener("click", () => { $("#celebrate").hidden = true; cancelAnimationFrame(rafId); });
 
@@ -977,9 +977,18 @@ function addPerson(name) {
   snap(); const id = uid(); T().people.push({ id, name }); T().active = id; sfx("add"); persist(); render();
 }
 function removePerson(id) {
-  snap(); const t = T();
+  const t = T(), pIndex = t.people.findIndex(p => p.id === id); if (pIndex < 0) return;
+  const person = t.people[pIndex], wasActive = t.active === id;
+  const theirs = t.contribs.map((c, i) => ({ c, i })).filter(x => x.c.p === id);
   t.people = t.people.filter(p => p.id !== id); t.contribs = t.contribs.filter(c => c.p !== id);
-  if (t.active === id) t.active = null; stopCounting(); sfx("remove"); persist(); render();
+  if (wasActive) t.active = null; stopCounting(); sfx("remove"); persist(); render();
+  // bring the investigator and their supplies back (skipping any supply used elsewhere since)
+  showUndo("Removed " + person.name, () => {
+    const tt = T(); if (tt.people.some(p => p.id === id)) return;
+    tt.people.splice(Math.min(pIndex, tt.people.length), 0, person);
+    theirs.forEach(x => { if (S.items.some(i => i.id === x.c.id) && !tt.contribs.some(c => c.id === x.c.id)) tt.contribs.splice(Math.min(x.i, tt.contribs.length), 0, x.c); });
+    if (wasActive) tt.active = id; stopCounting();
+  });
 }
 function undoTeam() {
   const last = teamHist.pop(); if (!last) return;
@@ -1103,7 +1112,6 @@ $("#tgtPlus").addEventListener("click", () => setTarget(T().target + 1));
 $("#tgtInput").addEventListener("change", e => setTarget(e.target.value));
 $("#personForm").addEventListener("submit", e => { e.preventDefault(); addPerson($("#personInput").value); $("#personInput").value = ""; $("#personInput").focus(); });
 $("#countBtn").addEventListener("click", countTogether);
-$("#undoBtn").addEventListener("click", undoTeam);
 document.addEventListener("click", e => {
   if (S.stage !== "team") return;
   const u = e.target.closest("[data-unteam]"); if (u) { e.stopPropagation(); removeContrib(u.dataset.unteam); return; }
