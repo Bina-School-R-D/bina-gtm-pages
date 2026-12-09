@@ -57,6 +57,7 @@ header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-be
 .tally .n{font-size:64px;font-weight:700;line-height:1;color:var(--ocean);font-variant-numeric:tabular-nums;border:0;border-radius:var(--r-sm);padding:0;text-align:center}
 /* only the hidden "?" gets a dashed box; a revealed number takes just its own width, so left and right padding match */
 /* the hidden "?" sits in a square box */
+.crate .stamp .count.is-hidden-num{display:grid;place-items:center;width:1.3em;height:1.3em;min-width:0;padding:0;box-sizing:border-box}
 .tally .n.is-hidden-num{border:2px dashed currentColor;padding:0;display:grid;place-items:center;width:1.3em;height:1.3em;box-sizing:border-box}
 .tally .l{font-size:24px;font-weight:700;line-height:1.15;max-width:8em}
 [data-reveal]{cursor:pointer;border:none;font:inherit;color:inherit;background:none;padding:0}
