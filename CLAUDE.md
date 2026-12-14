@@ -26,6 +26,8 @@ Akis and Lorraine describe the page they need; Claude Code builds it here.
 
 **Source of truth:** the Figma bina Foundation Library, published as the *bina Foundation* design system: https://claude.ai/artifact/QCWK6m47YnCzuwQSem3cov. Assets (logos, landscapes, collages, people) are in the Notion **Brand Assets** library: https://app.notion.com/p/415a363fa1074cfc95c02c00f46b31fa. The old white/yellow/pink theme and the October dark palette (turquoise, cream) are **retired**: nothing from them carries over.
 
+**Images rule:** for anything we build, find images in the Notion Brand Assets library first (https://app.notion.com/p/thebinaschool/415a363fa1074cfc95c02c00f46b31fa?v=40ca520a69f3813b823e000cbc9ff115). It is the one approved source; never pull images from the web.
+
 Tokens live in `src/styles/global.css`. Tailwind's default palette is **switched off** (`--color-*: initial`), so only bina colors generate classes.
 
 | Token | Hex | Role |
