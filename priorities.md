@@ -22,7 +22,7 @@ Now (after the Akis + Noam call, 2026-12-08): hero (title → the 5 Why bina car
 - **Text can't be selected** on the page (Akis): not investigated yet.
 - Open (Akis): name real locations or say "selected locations"; keep the closing block's 2 buttons? All links in a new tab, or only the week cards?
 
-## /local — Toronto page (`live: false`, localhost only)
+## /local — Toronto page (`live: true`: public on go.bina.school since #72, but `noindex` until these checks pass)
 
 Confirm before the page goes live (details in `_openQuestions` of `local-markets.json` / `testimonials.json`):
 - **Toronto pods**: the hero call-out names them, the Community section still marks the pod PENDING.
